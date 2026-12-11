@@ -31,6 +31,10 @@ function getIntroStageServerSnapshot(): IntroStage {
   return "done";
 }
 
+function clamp01(val: number) {
+  return Math.min(1, Math.max(0, val));
+}
+
 export default function HomeExperience() {
   const introStage = useSyncExternalStore(
     subscribeIntroStage,
@@ -38,30 +42,63 @@ export default function HomeExperience() {
     getIntroStageServerSnapshot
   );
   const [replayKey, setReplayKey] = useState(0);
+
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const dimLayerRef = useRef<HTMLDivElement>(null);
+  const heroContentRef = useRef<HTMLDivElement>(null);
+  const aboutContentRef = useRef<HTMLDivElement>(null);
 
   const showLoader = introStage !== "done";
   const revealed = introStage !== "pending";
 
-  // Smoothly darken the pinned furnace video as user scrolls from Hero into About Us
+  // Scroll choreography:
+  // 1. Hero headline & button fade out while transitioning downward (0 -> 0.38)
+  // 2. Once Hero is completely out of screen, About Us moves in (0.42 -> 0.80)
+  // 3. Furnace video darkens smoothly for legibility
   useEffect(() => {
     let rafId = 0;
-    const updateDim = () => {
-      if (dimLayerRef.current) {
-        const vh = window.innerHeight || 800;
-        const progress = Math.min(1, Math.max(0, window.scrollY / (vh * 0.85)));
-        dimLayerRef.current.style.opacity = String(0.18 + progress * 0.46);
+
+    const updateOnScroll = () => {
+      const container = scrollContainerRef.current;
+      const dimLayer = dimLayerRef.current;
+      const heroEl = heroContentRef.current;
+      const aboutEl = aboutContentRef.current;
+
+      if (container && dimLayer && heroEl && aboutEl) {
+        const scrollable = Math.max(
+          1,
+          container.offsetHeight - window.innerHeight
+        );
+        const p = clamp01(window.scrollY / scrollable);
+
+        // Darken furnace video smoothly
+        dimLayer.style.opacity = String(0.18 + p * 0.48);
+
+        // Hero transitions down & fades out completely before About Us enters
+        const heroOut = clamp01(p / 0.38);
+        const heroEase = heroOut * heroOut * (3 - 2 * heroOut);
+        heroEl.style.opacity = String(1 - heroEase);
+        heroEl.style.transform = `translate3d(0, ${heroEase * 96}px, 0)`;
+        heroEl.style.pointerEvents = heroEase > 0.85 ? "none" : "auto";
+
+        // About Us moves up & fades in only after Hero is out
+        const aboutIn = clamp01((p - 0.42) / 0.38);
+        const aboutEase = 1 - Math.pow(1 - aboutIn, 3);
+        aboutEl.style.opacity = String(aboutEase);
+        aboutEl.style.transform = `translate3d(0, ${(1 - aboutEase) * 84}px, 0)`;
+        aboutEl.style.pointerEvents = aboutEase > 0.2 ? "auto" : "none";
       }
+
       rafId = 0;
     };
 
     const onScroll = () => {
       if (!rafId) {
-        rafId = requestAnimationFrame(updateDim);
+        rafId = requestAnimationFrame(updateOnScroll);
       }
     };
 
-    updateDim();
+    updateOnScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     return () => {
@@ -89,7 +126,7 @@ export default function HomeExperience() {
   };
 
   const handleReplay = () => {
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     document.documentElement.dataset.introPending = "1";
     setReplayKey((prev) => prev + 1);
     window.dispatchEvent(new Event(INTRO_EVENT));
@@ -106,16 +143,16 @@ export default function HomeExperience() {
       )}
 
       <div
-        className={`site-main-shell relative min-h-screen bg-[#0c0805] text-white transition-all duration-700 ease-out ${
-          revealed ? "opacity-100" : "opacity-0 scale-[0.97]"
+        className={`site-main-shell relative min-h-screen bg-[#0c0805] text-white transition-opacity duration-700 ease-out ${
+          revealed ? "opacity-100" : "opacity-0"
         }`}
       >
         <HeroNavbar onReplayIntro={handleReplay} />
 
-        {/* Shared Sticky Looping Furnace Video + Scrolling Foreground Sections */}
-        <div className="relative">
-          {/* Sticky Fullscreen Video Backdrop */}
+        {/* 240vh Scroll Stage with Sticky 100vh Viewport */}
+        <div ref={scrollContainerRef} className="relative h-[240vh]">
           <div className="sticky top-0 h-screen w-full overflow-hidden">
+            {/* Looping Furnace Background Video */}
             <video
               autoPlay
               loop
@@ -128,22 +165,22 @@ export default function HomeExperience() {
               <source src="/videos/furnace-loop.mp4" type="video/mp4" />
             </video>
 
-            {/* Subtle top/bottom gradient scrim for legibility */}
+            {/* Subtle top/bottom gradient scrim */}
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/70" />
 
-            {/* Scroll-driven darkening layer as About Us glides over the fire */}
+            {/* Scroll-driven darkening layer */}
             <div
               ref={dimLayerRef}
               className="pointer-events-none absolute inset-0 bg-[#080905] will-change-[opacity]"
               style={{ opacity: 0.18 }}
             />
-          </div>
 
-          {/* Foreground Sections scrolling over the pinned furnace video */}
-          <div className="relative z-10 -mt-[100vh]">
-            {/* Section 1: Hero */}
-            <section className="flex min-h-screen flex-col justify-end">
-              <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-8 px-6 pb-24 pt-28 sm:px-10 sm:pb-24 md:flex-row md:items-end">
+            {/* Section 1: Hero (fades out by transitioning downward on scroll) */}
+            <section className="pointer-events-none absolute inset-0 flex flex-col justify-end">
+              <div
+                ref={heroContentRef}
+                className="pointer-events-auto mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-8 px-6 pb-24 pt-28 will-change-[transform,opacity] sm:px-10 sm:pb-24 md:flex-row md:items-end"
+              >
                 <h1 className="max-w-2xl text-4xl font-medium leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.75rem]">
                   Where Sacred Fire
                   <br />
@@ -164,12 +201,16 @@ export default function HomeExperience() {
               </div>
             </section>
 
-            {/* Section 2: About Us (moves up over the looping furnace video) */}
+            {/* Section 2: About Us (moves in only after Hero is out of screen) */}
             <section
               id="about-us"
-              className="flex min-h-screen items-center py-24"
+              className="pointer-events-none absolute inset-0 flex items-center"
             >
-              <div className="mx-auto w-full max-w-5xl px-6 sm:px-10">
+              <div
+                ref={aboutContentRef}
+                className="mx-auto w-full max-w-5xl px-6 will-change-[transform,opacity] sm:px-10"
+                style={{ opacity: 0, transform: "translate3d(0, 84px, 0)" }}
+              >
                 <div className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.22em] text-white/90">
                   <span className="inline-block h-2 w-2 rounded-full bg-white" />
                   <span>About Us</span>

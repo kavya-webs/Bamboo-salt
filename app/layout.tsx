@@ -3,6 +3,7 @@ import { FIRST_VISIT_ONLY_LOADER, INTRO_STORAGE_KEY } from "@/lib/introConfig";
 import { CartProvider } from "@/components/CartProvider";
 import CartDrawer from "@/components/CartDrawer";
 import FloatingContactFab from "@/components/FloatingContactFab";
+import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col bg-[#faf8f0] text-[#14230d]">
         <CartProvider>
+          <SmoothScroll />
           {children}
           <CartDrawer />
           <FloatingContactFab />
