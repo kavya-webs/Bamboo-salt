@@ -64,3 +64,44 @@ html[data-intro-pending="1"] .floating-contact-fab {
   opacity: 0;
   pointer-events: none;
 }
+
+@keyframes bambooSway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(4px, -8px, 0) rotate(4deg);
+  }
+}
+
+@keyframes crystalFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(-4px, -12px, 0) scale(1.12);
+    opacity: 0.85;
+  }
+}
+
+@keyframes journeyMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-bamboo-sway {
+  animation: bambooSway 5.5s ease-in-out infinite;
+}
+
+.animate-crystal-float {
+  animation: crystalFloat 4.2s ease-in-out infinite;
+}
+
+.animate-journey-marquee {
+  animation: journeyMarquee 24s linear infinite;
+}

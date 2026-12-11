@@ -10,6 +10,7 @@ import {
 } from "@/lib/introConfig";
 import BambooLoadingScreen from "./BambooLoadingScreen";
 import HeroNavbar from "./HeroNavbar";
+import ProcessJourneySection from "./ProcessJourneySection";
 
 type IntroStage = "pending" | "revealing" | "done";
 
@@ -70,7 +71,9 @@ export default function HomeExperience() {
           1,
           container.offsetHeight - window.innerHeight
         );
-        const p = clamp01(window.scrollY / scrollable);
+        const rect = container.getBoundingClientRect();
+        const scrolledPastTop = Math.max(0, -rect.top);
+        const p = clamp01(scrolledPastTop / scrollable);
 
         // Darken furnace video smoothly
         dimLayer.style.opacity = String(0.18 + p * 0.48);
@@ -227,6 +230,9 @@ export default function HomeExperience() {
             </section>
           </div>
         </div>
+
+        {/* Section 3: The 9X Bamboo Salt Process Journey */}
+        <ProcessJourneySection />
       </div>
     </>
   );
