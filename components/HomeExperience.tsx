@@ -1,27 +1,15 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Droplets,
-  Flame,
-  Leaf,
-  ShieldCheck,
-  Sparkles,
-  Trees,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   FIRST_VISIT_ONLY_LOADER,
   INTRO_EVENT,
   INTRO_STORAGE_KEY,
 } from "@/lib/introConfig";
-import { BAMBOO_SALT_PRODUCTS } from "@/lib/products";
 import BambooLoadingScreen from "./BambooLoadingScreen";
-import ProductCard from "./ProductCard";
-import SiteFooter from "./SiteFooter";
-import SiteNavbar from "./SiteNavbar";
+import HeroNavbar from "./HeroNavbar";
 
 type IntroStage = "pending" | "revealing" | "done";
 
@@ -43,25 +31,6 @@ function getIntroStageServerSnapshot(): IntroStage {
   return "done";
 }
 
-const FAQS = [
-  {
-    q: "What is the difference between 3X, 6X, and 9X Roasted Bamboo Salt?",
-    a: "Each tier indicates how many times sun-dried sea salt is packed into fresh 3-year bamboo trunks, sealed with mineral clay, and roasted over pinewood. 3X (800°C) is light and crisp for daily culinary and oral use; 6X (1,000°C) deepens alkalinity and savory umami; 9X (1,350°C+) undergoes molten purple fusion for maximum mineral synergy and alkaline pH.",
-  },
-  {
-    q: "Should I choose Powder or Granules?",
-    a: "Choose Powder if you want instant dissolution in warm water, tea, smoothies, baking, or gentle tooth brushing. Choose Granules if you prefer crunchy finishing crystals for plating dishes, simmering broths, or slow-dissolving mineral rituals.",
-  },
-  {
-    q: "Why does 9X Roasted Bamboo Salt turn purple?",
-    a: "On the ninth firing, pinewood resin raises kiln temperatures above 1,350°C—past the melting point of salt. As the molten salt cools and solidifies inside the bamboo ash matrix, natural mineral transformations give the core crystals their prized amethyst-purple hue.",
-  },
-  {
-    q: "Is bamboo salt pure and free from microplastics?",
-    a: "Yes. Every batch begins with traditional solar-evaporated sea salt cured for 3 years to drain bittern, then purified across repeated high-temperature firings inside natural clay and bamboo with zero bleaching or synthetic additives.",
-  },
-];
-
 export default function HomeExperience() {
   const introStage = useSyncExternalStore(
     subscribeIntroStage,
@@ -69,9 +38,38 @@ export default function HomeExperience() {
     getIntroStageServerSnapshot
   );
   const [replayKey, setReplayKey] = useState(0);
+  const dimLayerRef = useRef<HTMLDivElement>(null);
 
   const showLoader = introStage !== "done";
   const revealed = introStage !== "pending";
+
+  // Smoothly darken the pinned furnace video as user scrolls from Hero into About Us
+  useEffect(() => {
+    let rafId = 0;
+    const updateDim = () => {
+      if (dimLayerRef.current) {
+        const vh = window.innerHeight || 800;
+        const progress = Math.min(1, Math.max(0, window.scrollY / (vh * 0.85)));
+        dimLayerRef.current.style.opacity = String(0.18 + progress * 0.46);
+      }
+      rafId = 0;
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateDim);
+      }
+    };
+
+    updateDim();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   const handleRevealStart = () => {
     if (FIRST_VISIT_ONLY_LOADER) {
@@ -91,6 +89,7 @@ export default function HomeExperience() {
   };
 
   const handleReplay = () => {
+    window.scrollTo({ top: 0 });
     document.documentElement.dataset.introPending = "1";
     setReplayKey((prev) => prev + 1);
     window.dispatchEvent(new Event(INTRO_EVENT));
@@ -107,341 +106,86 @@ export default function HomeExperience() {
       )}
 
       <div
-        className={`site-main-shell flex min-h-screen flex-col bg-[#faf8f0] text-[#14230d] transition-all duration-700 ease-out ${
-          revealed ? "opacity-100 scale-100" : "opacity-0 scale-[0.97]"
+        className={`site-main-shell relative min-h-screen bg-[#0c0805] text-white transition-all duration-700 ease-out ${
+          revealed ? "opacity-100" : "opacity-0 scale-[0.97]"
         }`}
       >
-        <SiteNavbar onReplayIntro={handleReplay} />
+        <HeroNavbar onReplayIntro={handleReplay} />
 
-        {/* 1. Sunlit Bamboo Forest Hero */}
-        <section className="relative overflow-hidden bg-[#0c1907] text-[#f7f3da]">
-          <div className="absolute inset-0">
-            <Image
-              src="/images/forest-backdrop.webp"
-              alt="Sunlit emerald bamboo forest"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-center opacity-55"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0c1907]/75 via-[#0c1907]/55 to-[#0c1907]" />
+        {/* Shared Sticky Looping Furnace Video + Scrolling Foreground Sections */}
+        <div className="relative">
+          {/* Sticky Fullscreen Video Backdrop */}
+          <div className="sticky top-0 h-screen w-full overflow-hidden">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              poster="/images/furnace-poster.webp"
+              className="h-full w-full object-cover"
+            >
+              <source src="/videos/furnace-loop.mp4" type="video/mp4" />
+            </video>
+
+            {/* Subtle top/bottom gradient scrim for legibility */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/70" />
+
+            {/* Scroll-driven darkening layer as About Us glides over the fire */}
             <div
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(circle at 28% 18%, rgba(203,233,112,0.22) 0%, rgba(12,25,7,0) 55%)",
-              }}
+              ref={dimLayerRef}
+              className="pointer-events-none absolute inset-0 bg-[#080905] will-change-[opacity]"
+              style={{ opacity: 0.18 }}
             />
           </div>
 
-          <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl space-y-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#cbe970]/30 bg-[#14290b]/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#cbe970] backdrop-blur-xs">
-                <Trees className="h-3.5 w-3.5" />
-                Wild Bamboo • Pinewood Kiln Roasted
-              </span>
+          {/* Foreground Sections scrolling over the pinned furnace video */}
+          <div className="relative z-10 -mt-[100vh]">
+            {/* Section 1: Hero */}
+            <section className="flex min-h-screen flex-col justify-end">
+              <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-8 px-6 pb-24 pt-28 sm:px-10 sm:pb-24 md:flex-row md:items-end">
+                <h1 className="max-w-2xl text-4xl font-medium leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.75rem]">
+                  Where Sacred Fire
+                  <br />
+                  Purifies Wild Bamboo
+                </h1>
 
-              <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight text-[#f8f4df] sm:text-5xl lg:text-6xl">
-                Sacred Fire. Wild Bamboo.{" "}
-                <span className="text-[#cbe970]">Pure Mineral Salt.</span>
-              </h1>
-
-              <p className="max-w-xl text-base leading-relaxed text-[#dce2c8] sm:text-lg">
-                Sun-dried West Sea solar salt sealed inside 3-year bamboo culms
-                with Hwangto clay and roasted three, six, or nine times over
-                pinewood. Choose silky <strong>Powder</strong> or crisp{" "}
-                <strong>Granules</strong> inside each roast.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                <a
-                  href="#collection"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#f6efcb] px-6 py-3.5 text-sm font-semibold text-[#0c1907] shadow-lg transition-all hover:bg-[#cbe970]"
-                >
-                  Explore 3X, 6X & 9X Salt
-                  <ArrowRight className="h-4 w-4" />
-                </a>
                 <Link
-                  href="/craft"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#cbe970]/35 bg-[#11230a]/70 px-6 py-3.5 text-sm font-semibold text-[#f7f3da] backdrop-blur-xs transition-colors hover:border-[#cbe970] hover:text-[#cbe970]"
+                  href="/shop"
+                  className="group inline-flex w-fit items-stretch shadow-2xl"
                 >
-                  Discover the Craft
+                  <span className="flex items-center bg-[#f6efcb] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#0c1907] transition-colors group-hover:bg-white sm:px-7">
+                    Explore Collection
+                  </span>
+                  <span className="flex items-center justify-center border border-l-0 border-[#f6efcb]/40 bg-[#0c1907]/85 px-4 py-4 text-[#f6efcb] backdrop-blur-xs transition-colors group-hover:bg-[#193310]">
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
                 </Link>
               </div>
-            </div>
+            </section>
 
-            {/* Hero Feature Highlight Card */}
-            <div className="w-full max-w-md rounded-3xl border border-[#cbe970]/25 bg-[#102109]/80 p-6 backdrop-blur-md">
-              <div className="mb-4 flex items-center justify-between border-b border-[#cbe970]/15 pb-3">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#cbe970]">
-                  Three Roasts • Two Forms
-                </span>
-                <span className="rounded-full bg-[#cbe970]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#cbe970]">
-                  Small Batch
-                </span>
-              </div>
-              <div className="space-y-3.5 text-sm">
-                <div className="flex items-center justify-between rounded-2xl bg-[#18300e]/75 px-4 py-3">
-                  <div>
-                    <p className="font-semibold text-[#f8f4df]">3X Roasted</p>
-                    <p className="text-xs text-[#b9c6a3]">800°C • Everyday Balance</p>
-                  </div>
-                  <span className="text-xs font-semibold text-[#cbe970]">
-                    Powder / Granules
-                  </span>
-                </div>
-                <div className="flex items-center justify-between rounded-2xl bg-[#18300e]/75 px-4 py-3">
-                  <div>
-                    <p className="font-semibold text-[#f8f4df]">6X Roasted</p>
-                    <p className="text-xs text-[#b9c6a3]">1,000°C • Cellular Vitality</p>
-                  </div>
-                  <span className="text-xs font-semibold text-[#cbe970]">
-                    Powder / Granules
-                  </span>
-                </div>
-                <div className="flex items-center justify-between rounded-2xl border border-[#cbe970]/30 bg-[#1e3a12]/80 px-4 py-3">
-                  <div>
-                    <p className="font-semibold text-[#f8f4df]">
-                      9X Master Purple
-                    </p>
-                    <p className="text-xs text-[#b9c6a3]">
-                      1,350°C+ • Molten Fusion
-                    </p>
-                  </div>
-                  <span className="text-xs font-semibold text-[#cbe970]">
-                    Powder / Granules
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Trust Ribbon */}
-          <div className="relative border-t border-[#cbe970]/15 bg-[#091405]/85">
-            <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-5 py-4 text-xs text-[#cdd5bc] sm:grid-cols-4 sm:px-8">
-              <div className="flex items-center gap-2">
-                <Leaf className="h-4 w-4 text-[#cbe970]" />
-                <span>3-Year Wild Bamboo</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Flame className="h-4 w-4 text-[#cbe970]" />
-                <span>Pinewood Kiln Fired</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Droplets className="h-4 w-4 text-[#cbe970]" />
-                <span>Alkaline pH 9.6 – 11.2</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-[#cbe970]" />
-                <span>Zero Bleach or Microplastics</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 2. The 3 Main Products Collection */}
-        <section id="collection" className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
-          <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-xl space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4c881c]">
-                Signature Collection
-              </span>
-              <h2 className="text-3xl font-semibold tracking-tight text-[#14230d] sm:text-4xl">
-                Three Sacred Roasts, Crafted to Order
-              </h2>
-              <p className="text-sm leading-relaxed text-[#4c5d41] sm:text-base">
-                Every roast is available in both <strong>Powder</strong> and{" "}
-                <strong>Granules</strong> directly inside each listing below.
-              </p>
-            </div>
-            <Link
-              href="/shop"
-              className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#2e5810] transition-colors hover:text-[#0c1907]"
+            {/* Section 2: About Us (moves up over the looping furnace video) */}
+            <section
+              id="about-us"
+              className="flex min-h-screen items-center py-24"
             >
-              Compare All Specs
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="grid gap-7 lg:grid-cols-3">
-            {BAMBOO_SALT_PRODUCTS.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </section>
-
-        {/* 3. Powder vs Granules Form Guide */}
-        <section
-          id="forms"
-          className="border-y border-[#14230d]/10 bg-[#f2efe1] py-20"
-        >
-          <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-            <div className="mb-10 max-w-2xl space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4c881c]">
-                Choose Your Texture
-              </span>
-              <h2 className="text-3xl font-semibold tracking-tight text-[#14230d]">
-                Powder Form vs. Granules Form
-              </h2>
-              <p className="text-sm leading-relaxed text-[#4c5d41] sm:text-base">
-                All three roasts (3X, 6X, and 9X) carry identical mineral
-                potency across both forms—select the texture that fits your
-                daily ritual.
-              </p>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-2">
-              <div className="rounded-3xl border border-[#14230d]/10 bg-white p-8 shadow-xs">
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#e9f2d6] px-3 py-1 text-xs font-semibold text-[#284c0e]">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Powder Form
+              <div className="mx-auto w-full max-w-5xl px-6 sm:px-10">
+                <div className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.22em] text-white/90">
+                  <span className="inline-block h-2 w-2 rounded-full bg-white" />
+                  <span>About Us</span>
                 </div>
-                <h3 className="text-xl font-semibold text-[#14230d]">
-                  Silky Micro-Milled Dispersion
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4c5d41]">
-                  Stone-milled to dissolve effortlessly in seconds—zero grit,
-                  smooth mineral resonance.
-                </p>
-                <ul className="mt-5 space-y-2.5 text-sm text-[#2c3f21]">
-                  <li>• Morning warm mineral water, lemon elixirs & matcha</li>
-                  <li>• Daily remineralizing tooth & gum care</li>
-                  <li>• Seamless blending in dressings, soups & baking</li>
-                </ul>
-              </div>
 
-              <div className="rounded-3xl border border-[#14230d]/10 bg-white p-8 shadow-xs">
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#0c1907] px-3 py-1 text-xs font-semibold text-[#f6efcb]">
-                  <Flame className="h-3.5 w-3.5 text-[#cbe970]" />
-                  Granules Form
-                </div>
-                <h3 className="text-xl font-semibold text-[#14230d]">
-                  Crisp Hand-Cracked Crystals
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4c5d41]">
-                  Natural kiln-forged shards prized for slow dissolution, tactile
-                  crunch, and dramatic plating.
-                </p>
-                <ul className="mt-5 space-y-2.5 text-sm text-[#2c3f21]">
-                  <li>• Traditional slow-melt crystal wellness practice</li>
-                  <li>• Finishing roasted vegetables, steaks & artisan bread</li>
-                  <li>• Bone broths, herbal infusions & traditional ferments</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. Craft Progression Banner */}
-        <section className="relative overflow-hidden bg-[#0c1907] py-20 text-[#f7f3da]">
-          <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2">
-            <div className="space-y-5">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#cbe970]">
-                Hwangto Clay & Pinewood Fire
-              </span>
-              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                Up to 30 Days of Transformation Inside Wild Bamboo
-              </h2>
-              <p className="text-sm leading-relaxed text-[#cdd4be] sm:text-base">
-                True bamboo salt cannot be rushed. Starting with three-year
-                sun-dried West Sea solar salt, our artisans pack each batch into
-                fresh bamboo tubes, cap them with iron-rich red clay, and fire
-                them with pinewood until impurities burn away and forest minerals
-                fuse into the crystals.
-              </p>
-
-              <div className="grid grid-cols-3 gap-3 pt-2">
-                <div className="rounded-2xl border border-[#cbe970]/20 bg-[#15290d] p-4">
-                  <p className="text-lg font-semibold text-[#cbe970]">3X</p>
-                  <p className="mt-0.5 text-xs text-[#cdd4be]">800°C • 9 Days</p>
-                </div>
-                <div className="rounded-2xl border border-[#cbe970]/20 bg-[#15290d] p-4">
-                  <p className="text-lg font-semibold text-[#cbe970]">6X</p>
-                  <p className="mt-0.5 text-xs text-[#cdd4be]">1,000°C • 18 Days</p>
-                </div>
-                <div className="rounded-2xl border border-[#cbe970]/35 bg-[#1c3611] p-4">
-                  <p className="text-lg font-semibold text-[#cbe970]">9X</p>
-                  <p className="mt-0.5 text-xs text-[#cdd4be]">1,350°C+ • Purple</p>
-                </div>
-              </div>
-
-              <div className="pt-2">
-                <Link
-                  href="/craft"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#f6efcb] px-6 py-3 text-sm font-semibold text-[#0c1907] transition-colors hover:bg-[#cbe970]"
-                >
-                  Read the Full Firing Process
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-[#cbe970]/20 bg-[#13260b]">
-              <Image
-                src="/images/craft-kiln.webp"
-                alt="Traditional bamboo trunks packed with sea salt and red clay in pinewood kiln"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* 5. Bulk / Wholesale CTA & FAQ */}
-        <section className="mx-auto w-full max-w-6xl px-5 pt-16 sm:px-8">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#14230d]/10 bg-[#f2efe1] p-7 sm:flex-row sm:items-center sm:p-10">
-            <div className="max-w-xl space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4c881c]">
-                Restaurants • Clinics • Retailers
-              </span>
-              <h2 className="text-2xl font-semibold tracking-tight text-[#14230d] sm:text-3xl">
-                Ordering Bamboo Salt in Bulk?
-              </h2>
-              <p className="text-sm leading-relaxed text-[#4c5d41]">
-                Request wholesale pricing, sample kits, and 1 kg–25 kg packaging
-                across 3X, 6X, and 9X Powder or Granules.
-              </p>
-            </div>
-            <Link
-              href="/bulk-orders"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0c1907] px-6 py-3.5 text-sm font-semibold text-[#f6efcb] transition-colors hover:bg-[#1e3a12]"
-            >
-              Bulk Order Inquiry
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </section>
-
-        {/* 6. FAQ */}
-        <section className="mx-auto w-full max-w-4xl px-5 py-20 sm:px-8">
-          <div className="mb-10 text-center">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4c881c]">
-              Questions & Rituals
-            </span>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#14230d]">
-              Everything About Bamboo Salt
-            </h2>
-          </div>
-
-          <div className="space-y-4">
-            {FAQS.map((item) => (
-              <div
-                key={item.q}
-                className="rounded-2xl border border-[#14230d]/10 bg-white p-6 shadow-xs"
-              >
-                <h3 className="text-base font-semibold text-[#14230d]">
-                  {item.q}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4c5d41]">
-                  {item.a}
+                <p className="mt-6 text-2xl font-normal leading-[1.24] tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
+                  Welcome to Bam, where ancient Korean alchemy meets wild
+                  emerald bamboo. Sun-dried West Sea salt is sealed inside
+                  mature bamboo, capped with mineral clay, and roasted up to
+                  nine times over roaring pinewood fire until pure alkaline
+                  vitality emerges.
                 </p>
               </div>
-            ))}
+            </section>
           </div>
-        </section>
-
-        <SiteFooter />
+        </div>
       </div>
     </>
   );
