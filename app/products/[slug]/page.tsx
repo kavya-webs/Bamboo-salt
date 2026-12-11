@@ -20,10 +20,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) {
-    return { title: "Product Not Found — Bam" };
+    return { title: "Product Not Found — Bamu" };
   }
   return {
-    title: `${product.name} — Bam`,
+    title: `${product.name} — Bamu`,
     description: product.shortDescription,
   };
 }

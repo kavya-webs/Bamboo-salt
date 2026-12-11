@@ -15,9 +15,9 @@ import SiteNavbar from "@/components/SiteNavbar";
 import { CONTACT_CONFIG } from "@/lib/contactConfig";
 
 export const metadata: Metadata = {
-  title: "Bulk Orders & Wholesale Contact — Bam Bamboo Salt",
+  title: "Bulk Orders & Wholesale Contact — Bamu Bamboo Salt",
   description:
-    "Inquire for wholesale and bulk quantities of Bam 3X, 6X, and 9X Roasted Bamboo Salt in Powder or Granules.",
+    "Inquire for wholesale and bulk quantities of Bamu 3X, 6X, and 9X Roasted Bamboo Salt in Powder or Granules.",
 };
 
 const BULK_TIERS = [

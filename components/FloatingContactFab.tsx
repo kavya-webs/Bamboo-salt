@@ -102,7 +102,7 @@ export default function FloatingContactFab() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        aria-label={open ? "Close contact menu" : "Connect with Bam"}
+        aria-label={open ? "Close contact menu" : "Connect with Bamu"}
         className="inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-[#cbe970]/45 bg-[#0c1907] px-4 py-3 text-xs font-semibold text-[#f6efcb] shadow-xl transition-all hover:border-[#cbe970] hover:bg-[#162d0d] active:scale-95 sm:text-sm"
       >
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#cbe970] text-[#0c1907]">

@@ -41,7 +41,7 @@ export default function CartDrawer() {
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="h-5 w-5 text-[#cbe970]" />
             <h2 className="text-base font-semibold tracking-tight">
-              Your Bam Bag ({totalCount})
+              Your Bamu Bag ({totalCount})
             </h2>
           </div>
           <button

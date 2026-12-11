@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Menu, RotateCcw, ShoppingBag, X } from "lucide-react";
+import BamuLogo from "./BamuLogo";
 import { useCart } from "./CartProvider";
 
 interface HeroNavbarProps {
@@ -17,7 +17,7 @@ const MENU_LINKS = [
   { href: "/products/9x-roasted-bamboo-salt", label: "9X Master Purple" },
   { href: "/craft", label: "Our Craft" },
   { href: "/bulk-orders", label: "Bulk Orders" },
-  { href: "/about", label: "About Bam" },
+  { href: "/about", label: "About Bamu" },
 ];
 
 export default function HeroNavbar({ onReplayIntro }: HeroNavbarProps) {
@@ -38,16 +38,9 @@ export default function HeroNavbar({ onReplayIntro }: HeroNavbarProps) {
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 py-5 sm:px-10 sm:py-6">
           <Link
             href="/"
-            className="flex items-center gap-2 transition-opacity hover:opacity-85"
+            className="flex items-center gap-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] transition-opacity hover:opacity-85"
           >
-            <Image
-              src="/images/bam-logo.png"
-              alt="Bam"
-              width={417}
-              height={197}
-              priority
-              className="h-7 w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:h-8"
-            />
+            <BamuLogo />
           </Link>
 
           <div className="flex items-center gap-3">
@@ -88,13 +81,7 @@ export default function HeroNavbar({ onReplayIntro }: HeroNavbarProps) {
           >
             <div>
               <div className="flex items-center justify-between border-b border-[#cbe970]/15 pb-5">
-                <Image
-                  src="/images/bam-logo.png"
-                  alt="Bam"
-                  width={417}
-                  height={197}
-                  className="h-7 w-auto object-contain"
-                />
+                <BamuLogo />
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}

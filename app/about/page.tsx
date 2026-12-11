@@ -6,9 +6,9 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteNavbar from "@/components/SiteNavbar";
 
 export const metadata: Metadata = {
-  title: "About Bam — Forest-Born Mineral Salt",
+  title: "About Bamu — Forest-Born Mineral Salt",
   description:
-    "Learn about Bam's commitment to pure small-batch roasted bamboo salt, sustainable bamboo harvesting, and uncompromising purity.",
+    "Learn about Bamu's commitment to pure small-batch roasted bamboo salt, sustainable bamboo harvesting, and uncompromising purity.",
 };
 
 const PILLARS = [
@@ -38,7 +38,7 @@ export default function AboutPage() {
         <div className="absolute inset-0">
           <Image
             src="/images/forest-backdrop.webp"
-            alt="Bam emerald bamboo forest"
+            alt="Bamu emerald bamboo forest"
             fill
             sizes="100vw"
             className="object-cover opacity-35"
@@ -48,13 +48,13 @@ export default function AboutPage() {
 
         <div className="relative mx-auto w-full max-w-4xl px-5 text-center sm:px-8">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#cbe970]">
-            The Bam Philosophy
+            The Bamu Philosophy
           </span>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
             Bringing Ancient Forest Alchemy to Everyday Rituals
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#cdd4be] sm:text-base">
-            Bam was founded on a simple conviction: the salt you put into your
+            Bamu was founded on a simple conviction: the salt you put into your
             body every morning should nourish like a living mineral tonic—clean,
             alkaline, and touched only by bamboo, clay, and pinewood fire.
           </p>
@@ -88,7 +88,7 @@ export default function AboutPage() {
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3b6e12]">
               <CheckCircle2 className="h-4 w-4" />
-              Ready to Experience Bam?
+              Ready to Experience Bamu?
             </div>
             <h3 className="text-2xl font-semibold tracking-tight text-[#14230d]">
               Explore 3X, 6X, and 9X in Powder or Granules

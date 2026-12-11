@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import BamuLogo from "./BamuLogo";
 
-const IMAGE_ASPECT = 1672 / 941;
-const LOGO_WIDTH_RATIO = 450 / 1672;
 const TOTAL_DURATION = 3.0;
 
 interface BambooLoadingScreenProps {
@@ -98,7 +96,6 @@ export default function BambooLoadingScreen({
   const frondBRRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const logoWrapRef = useRef<HTMLDivElement>(null);
-  const [logoSizePx, setLogoSizePx] = useState<number | null>(null);
 
   const onRevealStartRef = useRef(onRevealStart);
   const onCompleteRef = useRef(onComplete);
@@ -106,18 +103,6 @@ export default function BambooLoadingScreen({
     onRevealStartRef.current = onRevealStart;
     onCompleteRef.current = onComplete;
   }, [onRevealStart, onComplete]);
-
-  useEffect(() => {
-    const updateLogoSize = () => {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const coverWidth = Math.max(vw, vh * IMAGE_ASPECT);
-      setLogoSizePx(Math.min(coverWidth * LOGO_WIDTH_RATIO, vw * 0.72));
-    };
-    updateLogoSize();
-    window.addEventListener("resize", updateLogoSize);
-    return () => window.removeEventListener("resize", updateLogoSize);
-  }, []);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -478,7 +463,7 @@ export default function BambooLoadingScreen({
   return (
     <div
       ref={containerRef}
-      aria-label="Loading Bam"
+      aria-label="Loading Bamu"
       className="fixed inset-0 z-50 overflow-hidden bg-[#0c1907] select-none"
     >
       {/* Layer 1: GPU-composited Forest Backdrop */}
@@ -580,28 +565,17 @@ export default function BambooLoadingScreen({
         }}
       />
 
-      {/* Layer 6: Center Bam Logo (Pop-in + Jiggle, then Zoom Reveal) */}
+      {/* Layer 6: Center Bamu Logo (Pop-in + Jiggle, then Zoom Reveal) */}
       <div
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
         style={{ transform: "translate(0%, -1.5%)" }}
       >
         <div
           ref={logoWrapRef}
-          className="relative flex items-center justify-center will-change-transform"
-          style={{
-            opacity: 0,
-            width: logoSizePx ? `${logoSizePx}px` : "min(27vw, 72vw)",
-          }}
+          className="relative flex items-center justify-center will-change-transform drop-shadow-[0_6px_24px_rgba(246,240,180,0.35)]"
+          style={{ opacity: 0 }}
         >
-          <Image
-            src="/images/bam-logo.png"
-            alt="Bam"
-            width={417}
-            height={197}
-            priority
-            draggable={false}
-            className="h-auto w-full object-contain drop-shadow-[0_6px_24px_rgba(246,240,180,0.35)]"
-          />
+          <BamuLogo variant="loader" />
         </div>
       </div>
     </div>

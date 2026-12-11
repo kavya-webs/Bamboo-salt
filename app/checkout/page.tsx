@@ -22,7 +22,7 @@ export default function CheckoutPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const orderCode = `BAM-${Math.floor(100000 + Math.random() * 900000)}`;
+    const orderCode = `BAMU-${Math.floor(100000 + Math.random() * 900000)}`;
     setSubmittedOrderId(orderCode);
     clearCart();
   };
@@ -44,7 +44,7 @@ export default function CheckoutPage() {
               Thank You{fullName ? `, ${fullName.split(" ")[0]}` : ""}
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-[#4c5d41]">
-              Your small-batch Bam Bamboo Salt order{" "}
+              Your small-batch Bamu Bamboo Salt order{" "}
               <strong className="text-[#14230d]">{submittedOrderId}</strong> has
               been recorded for confirmation.
             </p>
@@ -67,7 +67,7 @@ export default function CheckoutPage() {
           <div className="mx-auto max-w-lg rounded-3xl border border-[#14230d]/10 bg-white p-10 text-center shadow-xs">
             <ShoppingBag className="mx-auto mb-4 h-8 w-8 text-[#4c881c]" />
             <h1 className="text-2xl font-semibold tracking-tight">
-              Your Bam Bag is Empty
+              Your Bamu Bag is Empty
             </h1>
             <p className="mt-2 text-sm text-[#4c5d41]">
               Select 3X, 6X, or 9X Roasted Bamboo Salt in Powder or Granules

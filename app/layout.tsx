@@ -7,7 +7,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Bam — Artisanal Roasted Bamboo Salt",
+  title: "Bamu — Artisanal Roasted Bamboo Salt",
   description:
     "Sun-dried sea salt purified inside wild 3-year bamboo and pinewood kilns. Explore 3X, 6X, and 9X Roasted Bamboo Salt in Powder and Granules.",
 };

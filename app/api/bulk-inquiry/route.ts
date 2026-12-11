@@ -52,7 +52,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const referenceId = `BAM-BLK-${Math.floor(100000 + Math.random() * 900000)}`;
+    const referenceId = `BAMU-BLK-${Math.floor(100000 + Math.random() * 900000)}`;
 
     return Response.json({
       ok: true,

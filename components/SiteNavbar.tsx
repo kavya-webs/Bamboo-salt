@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Menu, RotateCcw, ShoppingBag, X } from "lucide-react";
+import BamuLogo from "./BamuLogo";
 import { useCart } from "./CartProvider";
 
 interface SiteNavbarProps {
@@ -29,13 +29,7 @@ export default function SiteNavbar({ onReplayIntro }: SiteNavbarProps) {
           href="/"
           className="flex items-center gap-2.5 transition-opacity hover:opacity-90"
         >
-          <Image
-            src="/images/bam-logo.png"
-            alt="Bam"
-            width={417}
-            height={197}
-            className="h-7 w-auto object-contain sm:h-8"
-          />
+          <BamuLogo />
           <span className="hidden border-l border-[#cbe970]/25 pl-2.5 text-[11px] uppercase tracking-[0.22em] text-[#cbe970]/80 sm:inline">
             Bamboo Salt
           </span>

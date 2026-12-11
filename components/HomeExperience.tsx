@@ -52,8 +52,9 @@ export default function HomeExperience() {
   const revealed = introStage !== "pending";
 
   // Scroll choreography:
-  // 1. Hero headline & button fade out while transitioning downward (0 -> 0.38)
-  // 2. Once Hero is completely out of screen, About Us moves in (0.42 -> 0.80)
+  // 1. Hero headline & button fade out while transitioning downward (0 -> 0.35)
+  // 2. Once Hero is out of screen, About Us scrolls up physically from below the
+  //    screen (100vh -> 0vh, full opacity, no fade-in) and sticks at center (0.76 -> 1.0)
   // 3. Furnace video darkens smoothly for legibility
   useEffect(() => {
     let rafId = 0;
@@ -75,18 +76,17 @@ export default function HomeExperience() {
         dimLayer.style.opacity = String(0.18 + p * 0.48);
 
         // Hero transitions down & fades out completely before About Us enters
-        const heroOut = clamp01(p / 0.38);
+        const heroOut = clamp01(p / 0.35);
         const heroEase = heroOut * heroOut * (3 - 2 * heroOut);
         heroEl.style.opacity = String(1 - heroEase);
         heroEl.style.transform = `translate3d(0, ${heroEase * 96}px, 0)`;
         heroEl.style.pointerEvents = heroEase > 0.85 ? "none" : "auto";
 
-        // About Us moves up & fades in only after Hero is out
-        const aboutIn = clamp01((p - 0.42) / 0.38);
-        const aboutEase = 1 - Math.pow(1 - aboutIn, 3);
-        aboutEl.style.opacity = String(aboutEase);
-        aboutEl.style.transform = `translate3d(0, ${(1 - aboutEase) * 84}px, 0)`;
-        aboutEl.style.pointerEvents = aboutEase > 0.2 ? "auto" : "none";
+        // About Us travels from below the screen (100vh) to center (0vh) and sticks
+        const aboutIn = clamp01((p - 0.36) / 0.40);
+        aboutEl.style.opacity = "1";
+        aboutEl.style.transform = `translate3d(0, ${(1 - aboutIn) * 100}vh, 0)`;
+        aboutEl.style.pointerEvents = aboutIn > 0.35 ? "auto" : "none";
       }
 
       rafId = 0;
@@ -149,8 +149,8 @@ export default function HomeExperience() {
       >
         <HeroNavbar onReplayIntro={handleReplay} />
 
-        {/* 240vh Scroll Stage with Sticky 100vh Viewport */}
-        <div ref={scrollContainerRef} className="relative h-[240vh]">
+        {/* 260vh Scroll Stage with Sticky 100vh Viewport */}
+        <div ref={scrollContainerRef} className="relative h-[260vh]">
           <div className="sticky top-0 h-screen w-full overflow-hidden">
             {/* Looping Furnace Background Video */}
             <video
@@ -201,15 +201,15 @@ export default function HomeExperience() {
               </div>
             </section>
 
-            {/* Section 2: About Us (moves in only after Hero is out of screen) */}
+            {/* Section 2: About Us (scrolls up from below screen to center, then sticks) */}
             <section
               id="about-us"
               className="pointer-events-none absolute inset-0 flex items-center"
             >
               <div
                 ref={aboutContentRef}
-                className="mx-auto w-full max-w-5xl px-6 will-change-[transform,opacity] sm:px-10"
-                style={{ opacity: 0, transform: "translate3d(0, 84px, 0)" }}
+                className="mx-auto w-full max-w-5xl px-6 will-change-transform sm:px-10"
+                style={{ opacity: 1, transform: "translate3d(0, 100vh, 0)" }}
               >
                 <div className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.22em] text-white/90">
                   <span className="inline-block h-2 w-2 rounded-full bg-white" />
@@ -217,7 +217,7 @@ export default function HomeExperience() {
                 </div>
 
                 <p className="mt-6 text-2xl font-normal leading-[1.24] tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
-                  Welcome to Bam, where ancient Korean alchemy meets wild
+                  Welcome to Bamu, where ancient Korean alchemy meets wild
                   emerald bamboo. Sun-dried West Sea salt is sealed inside
                   mature bamboo, capped with mineral clay, and roasted up to
                   nine times over roaring pinewood fire until pure alkaline

@@ -6,9 +6,9 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteNavbar from "@/components/SiteNavbar";
 
 export const metadata: Metadata = {
-  title: "Our Craft — Bam Bamboo Salt",
+  title: "Our Craft — Bamu Bamboo Salt",
   description:
-    "Discover the 5-stage traditional Jugyeom firing ritual behind Bam 3X, 6X, and 9X Roasted Bamboo Salt.",
+    "Discover the 5-stage traditional Jugyeom firing ritual behind Bamu 3X, 6X, and 9X Roasted Bamboo Salt.",
 };
 
 const STAGES = [
@@ -65,7 +65,7 @@ export default function CraftPage() {
               Forged by Forest, Clay & Pinewood Fire
             </h1>
             <p className="text-sm leading-relaxed text-[#cdd4be] sm:text-base">
-              Every jar of Bam begins in quiet coastal salt pans and matures
+              Every jar of Bamu begins in quiet coastal salt pans and matures
               over weeks inside emerald bamboo forests—absorbing trace forest
               minerals through repeated high-heat pinewood firings.
             </p>

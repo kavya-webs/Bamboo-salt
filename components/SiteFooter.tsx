@@ -1,18 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
+import BamuLogo from "./BamuLogo";
 
 export default function SiteFooter() {
   return (
     <footer className="border-t border-[#cbe970]/15 bg-[#0c1907] text-[#e4e6cf]">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
         <div className="space-y-4">
-          <Image
-            src="/images/bam-logo.png"
-            alt="Bam"
-            width={417}
-            height={197}
-            className="h-8 w-auto object-contain"
-          />
+          <BamuLogo />
           <p className="max-w-xs text-sm leading-relaxed text-[#b9c4a6]">
             Sun-dried West Sea solar salt purified inside mature 3-year wild
             bamboo and pinewood kilns—available in 3X, 6X, and Master 9X roasts.
@@ -85,7 +79,7 @@ export default function SiteFooter() {
                 href="/about"
                 className="transition-colors hover:text-[#f6efcb]"
               >
-                About Bam & Purity
+                About Bamu & Purity
               </Link>
             </li>
             <li>
@@ -122,7 +116,7 @@ export default function SiteFooter() {
 
       <div className="border-t border-[#cbe970]/10">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-2 px-5 py-5 text-xs text-[#9ba889] sm:flex-row sm:items-center sm:px-8">
-          <span>&copy; 2026 Bam Bamboo Salt. Crafted from Forest & Fire.</span>
+          <span>&copy; 2026 Bamu Bamboo Salt. Crafted from Forest & Fire.</span>
           <span>Powder & Granules • 3X / 6X / 9X</span>
         </div>
       </div>
