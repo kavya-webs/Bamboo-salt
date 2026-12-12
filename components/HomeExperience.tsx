@@ -9,8 +9,12 @@ import {
   INTRO_STORAGE_KEY,
 } from "@/lib/introConfig";
 import BambooLoadingScreen from "./BambooLoadingScreen";
+import FaqSection from "./FaqSection";
+import GalleryWallSection from "./GalleryWallSection";
 import HeroNavbar from "./HeroNavbar";
 import ProcessJourneySection from "./ProcessJourneySection";
+import ProductShowcaseSection from "./ProductShowcaseSection";
+import RevealFooter from "./RevealFooter";
 
 type IntroStage = "pending" | "revealing" | "done";
 
@@ -146,93 +150,108 @@ export default function HomeExperience() {
       )}
 
       <div
-        className={`site-main-shell relative min-h-screen bg-[#0c0805] text-white transition-opacity duration-700 ease-out ${
+        className={`site-main-shell relative min-h-screen bg-[#2f3e2b] text-white transition-opacity duration-700 ease-out ${
           revealed ? "opacity-100" : "opacity-0"
         }`}
       >
         <HeroNavbar onReplayIntro={handleReplay} />
 
-        {/* 310vh Scroll Stage for calm, unhurried Hero -> About transition */}
-        <div ref={scrollContainerRef} className="relative h-[310vh]">
-          <div className="sticky top-0 h-screen w-full overflow-hidden">
-            {/* Looping Furnace Background Video */}
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              poster="/images/furnace-poster.webp"
-              className="h-full w-full object-cover"
-            >
-              <source src="/videos/furnace-loop.mp4" type="video/mp4" />
-            </video>
-
-            {/* Subtle top/bottom gradient scrim */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/70" />
-
-            {/* Scroll-driven darkening layer */}
-            <div
-              ref={dimLayerRef}
-              className="pointer-events-none absolute inset-0 bg-[#080905] will-change-[opacity]"
-              style={{ opacity: 0.18 }}
-            />
-
-            {/* Section 1: Hero (fades out by transitioning downward on scroll) */}
-            <section className="pointer-events-none absolute inset-0 flex flex-col justify-end">
-              <div
-                ref={heroContentRef}
-                className="pointer-events-auto mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-8 px-6 pb-24 pt-28 will-change-[transform,opacity] sm:px-10 sm:pb-24 md:flex-row md:items-end"
+        {/* Foreground Curtain Wrapper (z-10) ending cleanly at FAQs to reveal Footer behind */}
+        <div className="relative z-10 bg-[#faf8f0] shadow-[0_24px_60px_rgba(0,0,0,0.4)]">
+          {/* 310vh Scroll Stage for calm, unhurried Hero -> About transition */}
+          <div ref={scrollContainerRef} className="relative h-[310vh] bg-[#0c0805]">
+            <div className="sticky top-0 h-screen w-full overflow-hidden">
+              {/* Looping Furnace Background Video */}
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                poster="/images/furnace-poster.webp"
+                className="h-full w-full object-cover"
               >
-                <h1 className="max-w-2xl text-4xl font-medium leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.75rem]">
-                  Where Sacred Fire
-                  <br />
-                  Purifies Wild Bamboo
-                </h1>
+                <source src="/videos/furnace-loop.mp4" type="video/mp4" />
+              </video>
 
-                <Link
-                  href="/shop"
-                  className="group inline-flex w-fit items-stretch shadow-2xl"
+              {/* Subtle top/bottom gradient scrim */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/70" />
+
+              {/* Scroll-driven darkening layer */}
+              <div
+                ref={dimLayerRef}
+                className="pointer-events-none absolute inset-0 bg-[#080905] will-change-[opacity]"
+                style={{ opacity: 0.18 }}
+              />
+
+              {/* Section 1: Hero (fades out by transitioning downward on scroll) */}
+              <section className="pointer-events-none absolute inset-0 flex flex-col justify-end">
+                <div
+                  ref={heroContentRef}
+                  className="pointer-events-auto mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-8 px-6 pb-24 pt-28 will-change-[transform,opacity] sm:px-10 sm:pb-24 md:flex-row md:items-end"
                 >
-                  <span className="flex items-center bg-[#f6efcb] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#0c1907] transition-colors group-hover:bg-white sm:px-7">
-                    Explore Collection
-                  </span>
-                  <span className="flex items-center justify-center border border-l-0 border-[#f6efcb]/40 bg-[#0c1907]/85 px-4 py-4 text-[#f6efcb] backdrop-blur-xs transition-colors group-hover:bg-[#193310]">
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </Link>
-              </div>
-            </section>
+                  <h1 className="max-w-2xl text-4xl font-medium leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.75rem]">
+                    Where Sacred Fire
+                    <br />
+                    Purifies Wild Bamboo
+                  </h1>
 
-            {/* Section 2: About Us (scrolls up from below screen to center, then sticks) */}
-            <section
-              id="about-us"
-              className="pointer-events-none absolute inset-0 flex items-center"
-            >
-              <div
-                ref={aboutContentRef}
-                className="mx-auto w-full max-w-5xl px-6 will-change-transform sm:px-10"
-                style={{ opacity: 1, transform: "translate3d(0, 100vh, 0)" }}
-              >
-                <div className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.22em] text-white/90">
-                  <span className="inline-block h-2 w-2 rounded-full bg-white" />
-                  <span>About Us</span>
+                  <Link
+                    href="/shop"
+                    className="group inline-flex w-fit items-stretch shadow-2xl"
+                  >
+                    <span className="flex items-center bg-[#f6efcb] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#0c1907] transition-colors group-hover:bg-white sm:px-7">
+                      Explore Collection
+                    </span>
+                    <span className="flex items-center justify-center border border-l-0 border-[#f6efcb]/40 bg-[#0c1907]/85 px-4 py-4 text-[#f6efcb] backdrop-blur-xs transition-colors group-hover:bg-[#193310]">
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </Link>
                 </div>
+              </section>
 
-                <p className="mt-6 text-2xl font-normal leading-[1.24] tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
-                  Welcome to Bamu, where ancient Korean alchemy meets wild
-                  emerald bamboo. Sun-dried West Sea salt is sealed inside
-                  mature bamboo, capped with mineral clay, and roasted up to
-                  nine times over roaring pinewood fire until pure alkaline
-                  vitality emerges.
-                </p>
-              </div>
-            </section>
+              {/* Section 2: About Us (scrolls up from below screen to center, then sticks) */}
+              <section
+                id="about-us"
+                className="pointer-events-none absolute inset-0 flex items-center"
+              >
+                <div
+                  ref={aboutContentRef}
+                  className="mx-auto w-full max-w-5xl px-6 will-change-transform sm:px-10"
+                  style={{ opacity: 1, transform: "translate3d(0, 100vh, 0)" }}
+                >
+                  <div className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.22em] text-white/90">
+                    <span className="inline-block h-2 w-2 rounded-full bg-white" />
+                    <span>About Us</span>
+                  </div>
+
+                  <p className="mt-6 text-2xl font-normal leading-[1.24] tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
+                    Welcome to Bamu, where ancient Korean alchemy meets wild
+                    emerald bamboo. Sun-dried West Sea salt is sealed inside
+                    mature bamboo, capped with mineral clay, and roasted up to
+                    nine times over roaring pinewood fire until pure alkaline
+                    vitality emerges.
+                  </p>
+                </div>
+              </section>
+            </div>
           </div>
+
+          {/* Section 3: The 9X Bamboo Salt Process Journey */}
+          <ProcessJourneySection />
+
+          {/* Section 4: Bamboo Salt Products Showcase (3X, 6X, 9X, 12X) */}
+          <ProductShowcaseSection />
+
+          {/* Section 5: Living Bamboo & Fire Gallery */}
+          <GalleryWallSection />
+
+          {/* Section 6: Frequently Asked Questions */}
+          <FaqSection />
         </div>
 
-        {/* Section 3: The 9X Bamboo Salt Process Journey */}
-        <ProcessJourneySection />
+        {/* Section 7: Curtain-Reveal Footer sitting behind homepage */}
+        <RevealFooter />
       </div>
     </>
   );

@@ -12,7 +12,7 @@ export interface FormDetails {
 export interface BambooSaltProduct {
   slug: string;
   id: string;
-  roastLevel: 3 | 6 | 9;
+  roastLevel: 3 | 6 | 9 | 12;
   badge: string;
   name: string;
   subtitle: string;
@@ -34,7 +34,7 @@ export interface BambooSaltProduct {
 export const BAMBOO_SALT_PRODUCTS: BambooSaltProduct[] = [
   {
     slug: "3x-roasted-bamboo-salt",
-    id: "bam-3x",
+    id: "bamu-3x",
     roastLevel: 3,
     badge: "3X Roasted",
     name: "3X Roasted Bamboo Salt",
@@ -42,7 +42,7 @@ export const BAMBOO_SALT_PRODUCTS: BambooSaltProduct[] = [
     shortDescription:
       "Sun-dried sea salt packed in wild 3-year bamboo, sealed in red clay, and roasted three times over resinous pinewood for clean daily alkalinity.",
     longDescription:
-      "Our 3X Roasted Bamboo Salt bridges culinary clarity and daily mineral wellness. Over three successive kiln firings reaching 800°C, natural bamboo sap and yellow clay minerals infuse into pure Korean West Sea solar salt, stripping away harsh bitterness while leaving a soft, lightly sweet mineral finish.",
+      "Our 3X Roasted Bamboo Salt bridges culinary clarity and daily mineral wellness. Over three successive kiln firings reaching 800°C, natural bamboo sap and yellow clay minerals infuse into pure West Sea solar salt, stripping away harsh bitterness while leaving a soft, lightly sweet mineral finish.",
     image: "/images/product-3x.webp",
     accentColor: "#94c93b",
     mineralTone: "Warm Ivory-Alabaster",
@@ -87,7 +87,7 @@ export const BAMBOO_SALT_PRODUCTS: BambooSaltProduct[] = [
   },
   {
     slug: "6x-roasted-bamboo-salt",
-    id: "bam-6x",
+    id: "bamu-6x",
     roastLevel: 6,
     badge: "6X Roasted",
     name: "6X Roasted Bamboo Salt",
@@ -140,7 +140,7 @@ export const BAMBOO_SALT_PRODUCTS: BambooSaltProduct[] = [
   },
   {
     slug: "9x-roasted-bamboo-salt",
-    id: "bam-9x",
+    id: "bamu-9x",
     roastLevel: 9,
     badge: "9X Master Purple",
     name: "9X Roasted Bamboo Salt",
@@ -189,6 +189,59 @@ export const BAMBOO_SALT_PRODUCTS: BambooSaltProduct[] = [
       "9 kiln cycles culminating in 1,350°C+ molten pine-resin fusion",
       "Peak 11.2 alkaline pH & strongest natural ORP mineral activity",
       "Hand-sorted purple crystal core, packed in UV-protective glass",
+    ],
+  },
+  {
+    slug: "12x-roasted-bamboo-salt",
+    id: "bamu-12x",
+    roastLevel: 12,
+    badge: "12X Sovereign Reserve",
+    name: "12X Roasted Bamboo Salt",
+    subtitle: "Ultra-Rare 12-Cycle Alchemy • Sovereign Mineral Core",
+    shortDescription:
+      "Our rarest small-batch collector roast—re-packed and fired twelve times up to 1,500°C+ for maximum ORP potency and deep royal-violet crystal density.",
+    longDescription:
+      "12X Roasted Bamboo Salt extends the traditional nine-fold discipline across three additional cycles of fresh wild bamboo, Hwangto clay, and high-draft pine resin firing. Each extra fusion deepens the violet crystalline lattice, intensifies trace mineral bio-availability, and yields an exceptionally smooth, lingering alkaline finish reserved for dedicated practitioners.",
+    image: "/images/product-12x.webp",
+    accentColor: "#d7b56d",
+    mineralTone: "Deep Royal Amethyst",
+    mineralHex: "#6f5378",
+    peakTemp: "1,500°C+",
+    alkalinePh: "11.6 pH",
+    firingDays: "40+ Days",
+    flavorProfile: "Velvety, concentrated mineral depth with zero harshness",
+    prices: {
+      "150g": 88,
+      "300g": 158,
+    },
+    forms: {
+      powder: {
+        id: "powder",
+        label: "Powder",
+        shortNote: "Micro-ground sovereign purple powder for daily tonics.",
+        texture: "Velvety deep-violet mineral powder",
+        bestFor: [
+          "Concentrated morning alkaline hydration rituals",
+          "Herbalist tonics, restoratives & warm teas",
+          "Precision finishing dust for tasting menus",
+        ],
+      },
+      granules: {
+        id: "granules",
+        label: "Granules",
+        shortNote: "Dense hand-selected sovereign purple crystal shards.",
+        texture: "Vitreous royal-purple molten crystals",
+        bestFor: [
+          "Slow-dissolving restorative crystal practice",
+          "Long-steeped medicinal teas & broths",
+          "Rare collector's cellar & apothecary reserve",
+        ],
+      },
+    },
+    highlights: [
+      "12 full cycles of fresh bamboo packing & pinewood kiln fusion",
+      "Ultra-alkaline 11.6 pH with maximum trace mineral saturation",
+      "Strictly limited seasonal harvest packed in UV-shielded glass",
     ],
   },
 ];

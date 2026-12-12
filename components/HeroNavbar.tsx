@@ -15,6 +15,7 @@ const MENU_LINKS = [
   { href: "/products/3x-roasted-bamboo-salt", label: "3X Roasted" },
   { href: "/products/6x-roasted-bamboo-salt", label: "6X Roasted" },
   { href: "/products/9x-roasted-bamboo-salt", label: "9X Master Purple" },
+  { href: "/products/12x-roasted-bamboo-salt", label: "12X Sovereign Reserve" },
   { href: "/craft", label: "Our Craft" },
   { href: "/bulk-orders", label: "Bulk Orders" },
   { href: "/about", label: "About Bamu" },
@@ -23,6 +24,14 @@ const MENU_LINKS = [
 export default function HeroNavbar({ onReplayIntro }: HeroNavbarProps) {
   const { totalCount, openCart } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 120);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -34,7 +43,13 @@ export default function HeroNavbar({ onReplayIntro }: HeroNavbarProps) {
 
   return (
     <>
-      <header className="fixed left-0 right-0 top-0 z-40">
+      <header
+        className={`fixed left-0 right-0 top-0 z-40 transition-colors duration-300 ${
+          scrolled
+            ? "border-b border-[#cbe970]/15 bg-[#0c1907]/85 backdrop-blur-md"
+            : "bg-transparent"
+        }`}
+      >
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 py-5 sm:px-10 sm:py-6">
           <Link
             href="/"

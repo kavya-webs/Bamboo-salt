@@ -10,6 +10,8 @@ const VARIANT_OPTIONS = [
   "6X Roasted — Granules",
   "9X Roasted (Purple) — Powder",
   "9X Roasted (Purple) — Granules",
+  "12X Roasted (Sovereign) — Powder",
+  "12X Roasted (Sovereign) — Granules",
 ];
 
 const VOLUME_TIERS = [

@@ -16,7 +16,7 @@ export interface CartItem {
   productId: string;
   slug: string;
   name: string;
-  roastLevel: 3 | 6 | 9;
+  roastLevel: 3 | 6 | 9 | 12;
   form: SaltForm;
   size: PackSize;
   unitPrice: number;
