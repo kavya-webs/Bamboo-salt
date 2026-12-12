@@ -9,23 +9,23 @@ import { BAMBU_PROCESS_STEPS } from "@/lib/processSteps";
 const SVG_W = 1000;
 const SVG_H = 2200;
 
-// Smooth symmetrical S-curve down the center corridor on desktop (x: 380 <-> 620)
+// Wide S-curve wrapping cleanly outside each [Text + Image] pair (x=80 left <-> x=920 right)
 const JOURNEY_PATH_D = [
-  "M 500 30",
-  "C 500 130, 380 140, 380 260",
-  "C 380 430, 620 500, 620 690",
-  "C 620 880, 380 930, 380 1120",
-  "C 380 1310, 620 1360, 620 1550",
-  "C 620 1740, 380 1790, 380 1960",
-  "C 380 2070, 500 2090, 500 2170",
+  "M 500 20",
+  "C 500 110, 80 80, 80 260",
+  "C 80 480, 920 470, 920 690",
+  "C 920 910, 80 900, 80 1120",
+  "C 80 1340, 920 1330, 920 1550",
+  "C 920 1770, 80 1760, 80 1960",
+  "C 80 2110, 500 2090, 500 2175",
 ].join(" ");
 
 const STEP_NODES = [
-  { xPct: 38, yPct: 260 / 22 }, // 11.82%
-  { xPct: 62, yPct: 690 / 22 }, // 31.36%
-  { xPct: 38, yPct: 1120 / 22 }, // 50.91%
-  { xPct: 62, yPct: 1550 / 22 }, // 70.45%
-  { xPct: 38, yPct: 1960 / 22 }, // 89.09%
+  { xPct: 8, yPct: 260 / 22 }, // 11.82% (full left)
+  { xPct: 92, yPct: 690 / 22 }, // 31.36% (full right)
+  { xPct: 8, yPct: 1120 / 22 }, // 50.91% (full left)
+  { xPct: 92, yPct: 1550 / 22 }, // 70.45% (full right)
+  { xPct: 8, yPct: 1960 / 22 }, // 89.09% (full left)
 ];
 
 const STEP_ICONS = [Sparkles, Layers, Flame, Gem, Leaf];
@@ -255,7 +255,7 @@ export default function ProcessJourneySection() {
       {/* Winding Journey Track (Desktop S-Curve / Mobile Left Vertical Rail) */}
       <div
         ref={trackRef}
-        className="relative mx-auto mt-10 max-w-6xl px-5 sm:px-10 md:mt-2 md:h-[2150px]"
+        className="relative mx-auto mt-10 max-w-6xl px-5 sm:px-10 md:mt-2 md:h-[2500px]"
       >
         {/* Mobile Vertical Left Rail */}
         <div
@@ -350,7 +350,11 @@ export default function ProcessJourneySection() {
             return (
               <div
                 key={item.step}
-                className={`relative transition-all duration-700 md:absolute md:left-0 md:right-0 md:[top:var(--desktop-top)] md:-translate-y-1/2 ${
+                className={`relative transition-all duration-700 md:absolute md:top-[var(--desktop-top)] md:-translate-y-1/2 ${
+                  isTextLeft
+                    ? "md:left-[21%] md:right-[6%]"
+                    : "md:left-[6%] md:right-[21%]"
+                } ${
                   isActive
                     ? "translate-y-0 opacity-100"
                     : "opacity-90 md:translate-y-6 md:opacity-25"
@@ -361,13 +365,13 @@ export default function ProcessJourneySection() {
                   } as React.CSSProperties
                 }
               >
-                <div className="grid items-center gap-5 md:grid-cols-12 md:gap-8">
-                  {/* Text Column (order-2 on mobile so image comes first; alternates on desktop) */}
+                <div className="grid items-center gap-5 md:grid-cols-12 md:gap-10">
+                  {/* Text Column (order-2 on mobile; left-aligned on odd steps, right-aligned on even steps) */}
                   <div
-                    className={`relative order-2 space-y-2.5 md:order-none md:space-y-3 ${
+                    className={`relative order-2 space-y-2.5 md:space-y-3 ${
                       isTextLeft
-                        ? "md:col-span-4 md:col-start-1"
-                        : "md:order-2 md:col-span-4 md:col-start-9"
+                        ? "md:order-1 md:col-span-6 md:text-left"
+                        : "md:order-2 md:col-span-6 md:text-right"
                     }`}
                   >
                     {/* Mobile Rail Milestone Dot aligned with step number */}
@@ -380,7 +384,11 @@ export default function ProcessJourneySection() {
                       }`}
                     />
 
-                    <div className="flex flex-wrap items-center gap-2.5">
+                    <div
+                      className={`flex flex-wrap items-center gap-2.5 ${
+                        isTextLeft ? "md:justify-start" : "md:justify-end"
+                      }`}
+                    >
                       <span className="text-xs font-semibold tracking-[0.2em] text-[#d7b56d] tabular-nums">
                         {item.step}
                       </span>
@@ -389,7 +397,7 @@ export default function ProcessJourneySection() {
                       </span>
                     </div>
 
-                    <h3 className="text-3xl font-medium tracking-tight text-white sm:text-4xl">
+                    <h3 className="text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
                       {item.title}
                     </h3>
 
@@ -402,15 +410,12 @@ export default function ProcessJourneySection() {
                     </p>
                   </div>
 
-                  {/* Center S-Curve Corridor Spacer on Desktop */}
-                  <div className="hidden md:col-span-4 md:col-start-5 md:block" />
-
-                  {/* Image Column (order-1 on mobile so image sits above text like reference) */}
+                  {/* Image Column (order-1 on mobile; right on odd steps, left on even steps) */}
                   <div
-                    className={`order-1 md:order-none ${
+                    className={`order-1 ${
                       isTextLeft
-                        ? "md:col-span-4 md:col-start-9"
-                        : "md:order-1 md:col-span-4 md:col-start-1"
+                        ? "md:order-2 md:col-span-6"
+                        : "md:order-1 md:col-span-6"
                     }`}
                   >
                     <div

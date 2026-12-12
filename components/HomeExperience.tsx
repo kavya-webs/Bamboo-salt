@@ -152,8 +152,8 @@ export default function HomeExperience() {
       >
         <HeroNavbar onReplayIntro={handleReplay} />
 
-        {/* 260vh Scroll Stage with Sticky 100vh Viewport */}
-        <div ref={scrollContainerRef} className="relative h-[260vh]">
+        {/* 310vh Scroll Stage for calm, unhurried Hero -> About transition */}
+        <div ref={scrollContainerRef} className="relative h-[310vh]">
           <div className="sticky top-0 h-screen w-full overflow-hidden">
             {/* Looping Furnace Background Video */}
             <video
