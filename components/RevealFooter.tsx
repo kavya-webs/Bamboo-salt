@@ -6,11 +6,12 @@ import { CONTACT_CONFIG } from "@/lib/contactConfig";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
+  { label: "Shop", href: "/shop" },
+  { label: "Insights", href: "/insights" },
+  { label: "FAQs", href: "/faqs" },
   { label: "About", href: "/about" },
-  { label: "Products", href: "/shop" },
-  { label: "Gallery", href: "/#gallery" },
-  { label: "Craft", href: "/craft" },
-  { label: "Bulk Orders", href: "/bulk-orders" },
+  { label: "Contact", href: "/contact" },
+  { label: "Inquiry Meeting", href: "/inquiry" },
 ];
 
 const PRODUCT_LINKS = [
@@ -39,7 +40,7 @@ export default function RevealFooter() {
   };
 
   return (
-    <footer className="sticky bottom-0 z-0 overflow-hidden bg-[#2f3e2b] text-[#e8ece1]">
+    <footer className="sticky bottom-0 z-0 overflow-hidden bg-[#263623] text-[#e8ece1]">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col px-6 pb-20 pt-12 sm:px-10 sm:pt-16 md:pb-4">
         {/* Mobile Giant Brand Wordmark at Top (matches mobile screenshot) */}
         <div className="mb-10 select-none text-center md:hidden">

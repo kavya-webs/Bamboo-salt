@@ -111,3 +111,33 @@ html[data-intro-pending="1"] .floating-contact-fab {
 .animate-gallery-ltr {
   animation: galleryLoopLtr 34s linear infinite;
 }
+
+@keyframes saltShimmer {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.96) rotate(0deg);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.06) rotate(12deg);
+  }
+}
+
+@keyframes emberPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.08);
+  }
+}
+
+.animate-salt-shimmer {
+  animation: saltShimmer 5s ease-in-out infinite;
+}
+
+.animate-ember-pulse {
+  animation: emberPulse 6.5s ease-in-out infinite;
+}

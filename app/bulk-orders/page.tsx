@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Link from "next/link";
 import {
+  Calendar,
   Clock,
   FileCheck2,
   Mail,
@@ -9,9 +10,10 @@ import {
   Phone,
   ShieldCheck,
 } from "lucide-react";
+import { BambooNodeDivider } from "@/components/BambooSaltMotifs";
 import BulkInquiryForm from "@/components/BulkInquiryForm";
-import SiteFooter from "@/components/SiteFooter";
-import SiteNavbar from "@/components/SiteNavbar";
+import PageHero from "@/components/PageHero";
+import PageShell from "@/components/PageShell";
 import { CONTACT_CONFIG } from "@/lib/contactConfig";
 
 export const metadata: Metadata = {
@@ -40,41 +42,17 @@ const BULK_TIERS = [
 
 export default function BulkOrdersPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#faf8f0] text-[#14230d]">
-      <SiteNavbar />
-
-      {/* Bamboo Forest Hero */}
-      <section className="relative overflow-hidden bg-[#0c1907] py-16 text-[#f7f3da] sm:py-20">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/forest-backdrop.webp"
-            alt="Sunlit emerald bamboo forest"
-            fill
-            sizes="100vw"
-            className="object-cover opacity-35"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0c1907]/70 to-[#0c1907]" />
-        </div>
-
-        <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#cbe970]/30 bg-[#14290b]/80 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#cbe970]">
-            Wholesale & Trade Desk
-          </span>
-          <h1 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
-            Bulk Orders & Commercial Bamboo Salt Supply
-          </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#cdd4be] sm:text-base">
-            Direct kiln-to-kitchen supply for culinary teams, herbalists,
-            wellness clinics, specialty grocers, and food makers. Available
-            across <strong>3X</strong>, <strong>6X</strong>, and{" "}
-            <strong>9X Roasted Bamboo Salt</strong> in both{" "}
-            <strong>Powder</strong> and <strong>Granules</strong>.
-          </p>
-        </div>
-      </section>
+    <PageShell topTheme="dark">
+      <PageHero
+        eyebrow="Wholesale & Trade Desk"
+        title="Bulk Orders & Commercial Bamboo Salt Supply"
+        description="Direct kiln-to-kitchen supply for culinary teams, herbalists, wellness clinics, and specialty grocers across 3X, 6X, 9X, and 12X Bamboo Salt in Powder and Granules."
+      />
 
       {/* Main Content Grid */}
-      <main className="mx-auto grid w-full max-w-6xl flex-1 gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:items-start">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-14 sm:px-8">
+        <BambooNodeDivider className="mb-10" />
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
         {/* Left Info Column */}
         <div className="space-y-6 lg:col-span-5">
           {/* Volume Tiers */}
@@ -168,6 +146,14 @@ export default function BulkOrdersPage() {
                 Lab-screened for zero heavy metals or microplastics
               </span>
             </div>
+
+            <Link
+              href="/inquiry"
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#e8cd8b] px-4 py-2.5 text-xs font-semibold text-[#09160d] transition-colors hover:bg-[#cbe970]"
+            >
+              <Calendar className="h-4 w-4" />
+              Book Trade Consultation via Calendly
+            </Link>
           </div>
         </div>
 
@@ -175,9 +161,8 @@ export default function BulkOrdersPage() {
         <div className="lg:col-span-7">
           <BulkInquiryForm />
         </div>
+        </div>
       </main>
-
-      <SiteFooter />
-    </div>
+    </PageShell>
   );
 }

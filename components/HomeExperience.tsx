@@ -9,6 +9,7 @@ import {
   INTRO_STORAGE_KEY,
 } from "@/lib/introConfig";
 import BambooLoadingScreen from "./BambooLoadingScreen";
+import { BambooStalkDecor, SaltCrystalCluster } from "./BambooSaltMotifs";
 import FaqSection from "./FaqSection";
 import GalleryWallSection from "./GalleryWallSection";
 import HeroNavbar from "./HeroNavbar";
@@ -174,8 +175,17 @@ export default function HomeExperience() {
                 <source src="/videos/furnace-loop.mp4" type="video/mp4" />
               </video>
 
-              {/* Subtle top/bottom gradient scrim */}
+              {/* Subtle top/bottom gradient scrim & floating mineral crystals */}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/70" />
+              <BambooStalkDecor
+                tone="dark"
+                side="right"
+                className="pointer-events-none absolute -bottom-10 right-2 hidden h-72 w-48 opacity-25 md:block"
+              />
+              <SaltCrystalCluster
+                tone="dark"
+                className="pointer-events-none absolute left-8 top-24 hidden h-20 w-20 opacity-45 md:block"
+              />
 
               {/* Scroll-driven darkening layer */}
               <div

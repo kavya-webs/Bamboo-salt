@@ -1,30 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Minus, Plus } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Minus, Plus } from "lucide-react";
+import { BAMU_FAQS } from "@/lib/faqs";
+import { BambooNodeDivider, BambooStalkDecor } from "./BambooSaltMotifs";
 
-const HOME_FAQS = [
-  {
-    q: "What is the difference between 3X, 6X, 9X, and 12X Roasted Bamboo Salt?",
-    a: "Each number reflects how many times sun-dried West Sea solar salt is packed into fresh 3-year bamboo trunks, sealed in Hwangto clay, and roasted over pinewood. 3X (800°C) offers bright daily salinity; 6X (1,000°C) adds rich smoky umami; 9X (1,350°C+) melts into purple Bamboo Salt Stone; and 12X (1,500°C+) extends that molten fusion for maximum trace mineral density and 11.6 alkaline pH.",
-  },
-  {
-    q: "Should I pick Powder form or Granules form?",
-    a: "Both forms deliver the exact same mineral purity. Choose Powder for instant dissolution in warm morning water, herbal tea, matcha, smoothies, or tooth brushing. Choose Granules for slow-dissolving crystal rituals, gourmet dish finishing, and bone broths.",
-  },
-  {
-    q: "Why does 9X and 12X Bamboo Salt turn purple?",
-    a: "On the ninth through twelfth firings, kiln draft and resinous pinewood push temperatures past 1,350°C–1,500°C, melting the salt into glowing lava. As it cools inside the bamboo-clay matrix, natural mineral and sulfur transformations give the hardened stone its prized amethyst-purple hue.",
-  },
-  {
-    q: "How do I use Bamu Bamboo Salt daily?",
-    a: "Stir 1/4 teaspoon of 3X or 6X Powder into warm water or finish roasted vegetables with Granules. For higher alkaline support, dissolve 9X or 12X Powder in warm water on an empty stomach or allow a single granule to dissolve slowly on the tongue.",
-  },
-  {
-    q: "Do you offer wholesale or bulk kiln orders?",
-    a: "Yes—visit our Bulk Orders page to request 1 kg pouches, 5 kg buckets, 25 kg drums, or tasting sample kits across 3X, 6X, 9X, and 12X in Powder and Granules.",
-  },
-];
+const HOME_FAQS = BAMU_FAQS.filter((item) => item.featuredOnHome);
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -32,11 +14,24 @@ export default function FaqSection() {
   return (
     <section
       id="faqs"
-      className="scroll-mt-20 border-t border-[#14230d]/10 bg-[#faf8f0] pb-24 pt-16 text-[#14230d] sm:pb-32 sm:pt-24"
+      className="relative scroll-mt-20 overflow-hidden border-t border-[#14230d]/10 bg-[#faf8ef] pb-24 pt-16 text-[#14230d] sm:pb-32 sm:pt-24"
     >
-      <div className="mx-auto w-full max-w-4xl px-5 sm:px-8">
+      <BambooStalkDecor
+        tone="light"
+        side="left"
+        className="absolute -bottom-8 -left-10 h-64 w-44 opacity-18"
+      />
+      <BambooStalkDecor
+        tone="light"
+        side="right"
+        className="absolute -bottom-8 -right-10 h-64 w-44 opacity-18"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-4xl px-5 sm:px-8">
+        <BambooNodeDivider className="mb-10" />
+
         <div className="mb-12 text-center">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#4c881c]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#3d6a22]">
             <span>05</span>
             <span className="h-1 w-1 rounded-full bg-[#4c881c]" />
             <span>FAQs</span>
@@ -50,11 +45,11 @@ export default function FaqSection() {
           </p>
         </div>
 
-        <div className="divide-y divide-[#14230d]/12 border-y border-[#14230d]/12">
+        <div className="divide-y divide-[#14230d]/12 border-y border-[#14230d]/12 bg-white/55 px-4 backdrop-blur-[1px] sm:px-6">
           {HOME_FAQS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div key={item.q} className="py-5 sm:py-6">
+              <div key={item.id} className="py-5 sm:py-6">
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
@@ -62,7 +57,7 @@ export default function FaqSection() {
                   className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
                 >
                   <span className="text-base font-medium text-[#14230d] sm:text-lg">
-                    {item.q}
+                    {item.question}
                   </span>
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#14230d]/15 text-[#14230d] transition-colors">
                     {isOpen ? (
@@ -82,13 +77,23 @@ export default function FaqSection() {
                 >
                   <div className="overflow-hidden">
                     <p className="max-w-3xl text-sm leading-relaxed text-[#4c5d41] sm:text-base">
-                      {item.a}
+                      {item.answer}
                     </p>
                   </div>
                 </div>
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-8 flex justify-center">
+          <Link
+            href="/faqs"
+            className="inline-flex items-center gap-2 rounded-full border border-[#14230d]/20 bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#14230d] transition-colors hover:border-[#4c881c] hover:bg-[#f2efe1]"
+          >
+            View All 12 FAQs
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
     </section>

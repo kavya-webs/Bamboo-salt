@@ -1,15 +1,21 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BAMBOO_SALT_PRODUCTS } from "@/lib/products";
+import { BambooNodeDivider, SaltCrystalCluster } from "./BambooSaltMotifs";
 import ProductCard from "./ProductCard";
 
 export default function ProductShowcaseSection() {
   return (
     <section
       id="products"
-      className="scroll-mt-20 border-t border-[#14230d]/10 bg-[#faf8f0] py-20 text-[#14230d] sm:py-28"
+      className="relative scroll-mt-20 overflow-hidden border-t border-[#14230d]/10 bg-[#faf8ef] py-20 text-[#14230d] sm:py-24"
     >
+      <SaltCrystalCluster
+        tone="light"
+        className="pointer-events-none absolute right-8 top-10 hidden h-24 w-24 opacity-40 lg:block"
+      />
       <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-8">
+        <BambooNodeDivider className="mb-12" />
         <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div className="max-w-2xl space-y-2.5">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#4c881c]">

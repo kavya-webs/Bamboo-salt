@@ -7,6 +7,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://bamubamboosalt.com"),
   title: "Bamu — Artisanal Roasted Bamboo Salt",
   description:
     "Sun-dried sea salt purified inside wild 3-year bamboo and pinewood kilns. Explore 3X, 6X, and 9X Roasted Bamboo Salt in Powder and Granules.",
@@ -24,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: introInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-[#faf8f0] text-[#14230d]">
+      <body className="min-h-full flex flex-col bg-[#faf8ef] text-[#14230d]">
         <CartProvider>
           <SmoothScroll />
           {children}

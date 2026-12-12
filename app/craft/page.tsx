@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Flame, Layers, Leaf, Mountain, Sparkles } from "lucide-react";
-import SiteFooter from "@/components/SiteFooter";
-import SiteNavbar from "@/components/SiteNavbar";
+import {
+  BambooNodeDivider,
+  BambooStalkDecor,
+  SaltCrystalCluster,
+} from "@/components/BambooSaltMotifs";
+import PageShell from "@/components/PageShell";
 
 export const metadata: Metadata = {
   title: "Our Craft — Bamu Bamboo Salt",
@@ -51,12 +55,19 @@ const STAGES = [
 
 export default function CraftPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#faf8f0] text-[#14230d]">
-      <SiteNavbar />
-
+    <PageShell topTheme="dark">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-[#0c1907] py-16 text-[#f7f3da] sm:py-24">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2">
+      <section className="relative overflow-hidden border-b border-[#d8b36a]/20 bg-[#09160d] pb-16 pt-28 text-[#f7f3da] sm:pb-20 sm:pt-32">
+        <BambooStalkDecor
+          tone="dark"
+          side="left"
+          className="absolute -bottom-8 -left-6 h-64 w-44 opacity-25"
+        />
+        <SaltCrystalCluster
+          tone="dark"
+          className="absolute right-8 top-20 h-20 w-20 opacity-40"
+        />
+        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2">
           <div className="space-y-5">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#cbe970]">
               Traditional Jugyeom Craft
@@ -95,6 +106,7 @@ export default function CraftPage() {
 
       {/* 5 Stages */}
       <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-16 sm:px-8 sm:py-20">
+        <BambooNodeDivider className="mb-10" />
         <div className="mb-12 text-center">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4c881c]">
             Five Sacred Stages
@@ -133,8 +145,6 @@ export default function CraftPage() {
           })}
         </div>
       </main>
-
-      <SiteFooter />
-    </div>
+    </PageShell>
   );
 }

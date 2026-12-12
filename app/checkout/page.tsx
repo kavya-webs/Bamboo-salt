@@ -5,8 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Lock, ShoppingBag } from "lucide-react";
 import { useCart } from "@/components/CartProvider";
-import SiteFooter from "@/components/SiteFooter";
-import SiteNavbar from "@/components/SiteNavbar";
+import PageShell from "@/components/PageShell";
 
 export default function CheckoutPage() {
   const { items, subtotal, clearCart } = useCart();
@@ -28,10 +27,8 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#faf8f0] text-[#14230d]">
-      <SiteNavbar />
-
-      <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-12 sm:px-8 sm:py-16">
+    <PageShell topTheme="light">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-32">
         {submittedOrderId ? (
           <div className="mx-auto max-w-xl rounded-3xl border border-[#4c881c]/25 bg-white p-8 text-center shadow-sm sm:p-10">
             <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#e3efc9] text-[#284c0e]">
@@ -226,8 +223,6 @@ export default function CheckoutPage() {
           </div>
         )}
       </main>
-
-      <SiteFooter />
-    </div>
+    </PageShell>
   );
 }

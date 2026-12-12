@@ -1,9 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import PageShell from "@/components/PageShell";
 import ProductDetailClient from "@/components/ProductDetailClient";
-import SiteFooter from "@/components/SiteFooter";
-import SiteNavbar from "@/components/SiteNavbar";
 import { BAMBOO_SALT_PRODUCTS, getProductBySlug } from "@/lib/products";
 
 export function generateStaticParams() {
@@ -41,18 +40,18 @@ export default async function ProductPage({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#faf8f0] text-[#14230d]">
-      <SiteNavbar />
-      <Suspense
-        fallback={
-          <div className="mx-auto w-full max-w-6xl flex-1 px-5 py-14 text-sm text-[#4c5d41] sm:px-8">
-            Loading product details...
-          </div>
-        }
-      >
-        <ProductDetailClient product={product} />
-      </Suspense>
-      <SiteFooter />
-    </div>
+    <PageShell topTheme="light">
+      <div className="pt-20">
+        <Suspense
+          fallback={
+            <div className="mx-auto w-full max-w-6xl flex-1 px-5 py-14 text-sm text-[#4c5d41] sm:px-8">
+              Loading product details...
+            </div>
+          }
+        >
+          <ProductDetailClient product={product} />
+        </Suspense>
+      </div>
+    </PageShell>
   );
 }
