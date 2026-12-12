@@ -25,12 +25,41 @@ export default function HeroNavbar({ onReplayIntro }: HeroNavbarProps) {
   const { totalCount, openCart } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 120);
-    onScroll();
+    let lastY = Math.max(0, window.scrollY);
+    const rafId = window.requestAnimationFrame(() => {
+      setScrolled(lastY > 80);
+      setVisible(lastY <= 80);
+    });
+
+    const onScroll = () => {
+      const currentY = Math.max(0, window.scrollY);
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const delta = currentY - lastY;
+
+      setScrolled(currentY > 80);
+
+      if (currentY <= 80) {
+        setVisible(true);
+      } else if (delta > 6) {
+        setVisible(false);
+      } else if (delta < -6 && currentY < maxScroll - 2) {
+        setVisible(true);
+      }
+
+      lastY = currentY;
+    };
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -41,12 +70,18 @@ export default function HeroNavbar({ onReplayIntro }: HeroNavbarProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  const showNavbar = visible || menuOpen;
+
   return (
     <>
       <header
-        className={`fixed left-0 right-0 top-0 z-40 transition-colors duration-300 ${
+        className={`fixed left-0 right-0 top-0 z-40 transition-all duration-300 ${
+          showNavbar
+            ? "translate-y-0 opacity-100"
+            : "-translate-y-full pointer-events-none opacity-0"
+        } ${
           scrolled
-            ? "border-b border-[#cbe970]/15 bg-[#0c1907]/85 backdrop-blur-md"
+            ? "border-b border-[#cbe970]/15 bg-[#0c1907]/90 backdrop-blur-md"
             : "bg-transparent"
         }`}
       >

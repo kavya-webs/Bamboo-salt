@@ -85,3 +85,29 @@ html[data-intro-pending="1"] .floating-contact-fab {
 .animate-journey-marquee {
   animation: journeyMarquee 24s linear infinite;
 }
+
+@keyframes galleryLoopRtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes galleryLoopLtr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-gallery-rtl {
+  animation: galleryLoopRtl 34s linear infinite;
+}
+
+.animate-gallery-ltr {
+  animation: galleryLoopLtr 34s linear infinite;
+}

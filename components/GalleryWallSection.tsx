@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Image from "next/image";
 
-const TOP_STRIP_IMAGES = [
+interface GalleryImage {
+  src: string;
+  alt: string;
+}
+
+const TOP_STRIP_IMAGES: GalleryImage[] = [
   {
     src: "/images/forest-backdrop.webp",
     alt: "Sunlit emerald bamboo forest canopy",
@@ -26,7 +30,7 @@ const TOP_STRIP_IMAGES = [
   },
 ];
 
-const BOTTOM_STRIP_IMAGES = [
+const BOTTOM_STRIP_IMAGES: GalleryImage[] = [
   {
     src: "/images/process-05-grade.webp",
     alt: "Purple bamboo salt stone, granules, and fine powder",
@@ -49,78 +53,64 @@ const BOTTOM_STRIP_IMAGES = [
   },
 ];
 
-export default function GalleryWallSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const topStripRef = useRef<HTMLDivElement>(null);
-  const bottomStripRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let rafId = 0;
-
-    const updateStrips = () => {
-      const sec = sectionRef.current;
-      const topEl = topStripRef.current;
-      const botEl = bottomStripRef.current;
-
-      if (sec && topEl && botEl) {
-        const rect = sec.getBoundingClientRect();
-        const vh = window.innerHeight || 800;
-        // Progress 0..1 while gallery passes through viewport
-        const total = vh + rect.height;
-        const p = Math.min(1, Math.max(0, (vh - rect.top) / Math.max(1, total)));
-        const shift = (p - 0.5) * 140;
-
-        topEl.style.transform = `translate3d(${-shift}px, 0, 0)`;
-        botEl.style.transform = `translate3d(${shift}px, 0, 0)`;
-      }
-
-      rafId = 0;
-    };
-
-    const onScroll = () => {
-      if (!rafId) rafId = requestAnimationFrame(updateStrips);
-    };
-
-    updateStrips();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, []);
-
+function GalleryLoopStrip({
+  images,
+  direction,
+  cardWidthClass,
+  prefix,
+}: {
+  images: GalleryImage[];
+  direction: "rtl" | "ltr";
+  cardWidthClass: string;
+  prefix: string;
+}) {
   return (
-    <section
-      ref={sectionRef}
-      id="gallery"
-      className="scroll-mt-20 overflow-hidden bg-[#faf8f0] py-16 text-[#14230d] sm:py-24"
-    >
-      {/* Row 1: Top Horizontal Photo Strip */}
-      <div className="overflow-hidden">
-        <div
-          ref={topStripRef}
-          className="-mx-24 flex gap-3.5 will-change-transform sm:gap-5"
-        >
-          {[...TOP_STRIP_IMAGES, ...TOP_STRIP_IMAGES.slice(0, 2)].map(
-            (img, idx) => (
+    <div className="overflow-hidden">
+      <div
+        className={`flex w-max will-change-transform ${
+          direction === "rtl" ? "animate-gallery-rtl" : "animate-gallery-ltr"
+        }`}
+      >
+        {[0, 1].map((dup) => (
+          <div
+            key={`${prefix}-set-${dup}`}
+            aria-hidden={dup === 1}
+            className="flex shrink-0 gap-3.5 pr-3.5 sm:gap-5 sm:pr-5"
+          >
+            {images.map((img, idx) => (
               <div
-                key={`top-${idx}`}
-                className="relative aspect-[16/10] w-[58vw] shrink-0 overflow-hidden bg-[#0c1907] sm:w-[36vw] lg:w-[23vw]"
+                key={`${prefix}-${dup}-${idx}`}
+                className={`relative aspect-[16/10] shrink-0 overflow-hidden bg-[#0c1907] ${cardWidthClass}`}
               >
                 <Image
                   src={img.src}
                   alt={img.alt}
                   fill
-                  sizes="(max-width: 640px) 60vw, 24vw"
+                  sizes="(max-width: 640px) 62vw, 24vw"
                   className="object-cover"
                 />
               </div>
-            )
-          )}
-        </div>
+            ))}
+          </div>
+        ))}
       </div>
+    </div>
+  );
+}
+
+export default function GalleryWallSection() {
+  return (
+    <section
+      id="gallery"
+      className="scroll-mt-20 overflow-hidden bg-[#faf8f0] py-16 text-[#14230d] sm:py-24"
+    >
+      {/* Row 1: Top Horizontal Photo Strip (continuous right-to-left loop) */}
+      <GalleryLoopStrip
+        images={TOP_STRIP_IMAGES}
+        direction="rtl"
+        cardWidthClass="w-[58vw] sm:w-[36vw] lg:w-[23vw]"
+        prefix="top"
+      />
 
       {/* Row 2: Middle Feature Band (Left Photo | Center Sand Title Card | Right Photo) */}
       <div className="my-3.5 grid gap-3.5 sm:my-5 sm:gap-5 md:grid-cols-12">
@@ -167,30 +157,13 @@ export default function GalleryWallSection() {
         </div>
       </div>
 
-      {/* Row 3: Bottom Horizontal Photo Strip */}
-      <div className="overflow-hidden">
-        <div
-          ref={bottomStripRef}
-          className="-mx-24 flex gap-3.5 will-change-transform sm:gap-5"
-        >
-          {[...BOTTOM_STRIP_IMAGES, ...BOTTOM_STRIP_IMAGES.slice(0, 2)].map(
-            (img, idx) => (
-              <div
-                key={`bot-${idx}`}
-                className="relative aspect-[16/10] w-[62vw] shrink-0 overflow-hidden bg-[#0c1907] sm:w-[36vw] lg:w-[24vw]"
-              >
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  sizes="(max-width: 640px) 62vw, 24vw"
-                  className="object-cover"
-                />
-              </div>
-            )
-          )}
-        </div>
-      </div>
+      {/* Row 3: Bottom Horizontal Photo Strip (continuous left-to-right loop) */}
+      <GalleryLoopStrip
+        images={BOTTOM_STRIP_IMAGES}
+        direction="ltr"
+        cardWidthClass="w-[62vw] sm:w-[36vw] lg:w-[24vw]"
+        prefix="bot"
+      />
     </section>
   );
 }
