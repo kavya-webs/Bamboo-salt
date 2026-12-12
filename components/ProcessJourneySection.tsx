@@ -9,7 +9,7 @@ import { BAMBU_PROCESS_STEPS } from "@/lib/processSteps";
 const SVG_W = 1000;
 const SVG_H = 2200;
 
-// Smooth symmetrical S-curve down the center corridor (x: 380 <-> 620)
+// Smooth symmetrical S-curve down the center corridor on desktop (x: 380 <-> 620)
 const JOURNEY_PATH_D = [
   "M 500 30",
   "C 500 130, 380 140, 380 260",
@@ -20,7 +20,6 @@ const JOURNEY_PATH_D = [
   "C 380 2070, 500 2090, 500 2170",
 ].join(" ");
 
-// Node coordinates matching each step's exact point along the S-curve
 const STEP_NODES = [
   { xPct: 38, yPct: 260 / 22 }, // 11.82%
   { xPct: 62, yPct: 690 / 22 }, // 31.36%
@@ -36,6 +35,8 @@ export default function ProcessJourneySection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const activePathRef = useRef<SVGPathElement>(null);
   const travelerRef = useRef<HTMLDivElement>(null);
+  const mobileLineRef = useRef<HTMLDivElement>(null);
+  const mobileTravelerRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -45,25 +46,37 @@ export default function ProcessJourneySection() {
       const track = trackRef.current;
       const pathEl = activePathRef.current;
       const traveler = travelerRef.current;
+      const mobileLine = mobileLineRef.current;
+      const mobileTraveler = mobileTravelerRef.current;
 
-      if (track && pathEl) {
+      if (track) {
         const rect = track.getBoundingClientRect();
         const vh = window.innerHeight || 800;
-        // Start drawing when track top reaches 68% viewport height; finish near bottom
         const startY = vh * 0.68;
         const totalDist = Math.max(1, rect.height - vh * 0.15);
         const raw = (startY - rect.top) / totalDist;
         const clamped = Math.min(1, Math.max(0, raw));
 
-        const len = pathEl.getTotalLength();
-        pathEl.style.strokeDasharray = `${len}`;
-        pathEl.style.strokeDashoffset = `${len * (1 - clamped)}`;
+        // Desktop S-curve tracing
+        if (pathEl) {
+          const len = pathEl.getTotalLength();
+          pathEl.style.strokeDasharray = `${len}`;
+          pathEl.style.strokeDashoffset = `${len * (1 - clamped)}`;
 
-        if (traveler) {
-          const pt = pathEl.getPointAtLength(len * clamped);
-          traveler.style.left = `${(pt.x / SVG_W) * 100}%`;
-          traveler.style.top = `${(pt.y / SVG_H) * 100}%`;
-          traveler.style.opacity = clamped > 0.005 ? "1" : "0.85";
+          if (traveler) {
+            const pt = pathEl.getPointAtLength(len * clamped);
+            traveler.style.left = `${(pt.x / SVG_W) * 100}%`;
+            traveler.style.top = `${(pt.y / SVG_H) * 100}%`;
+            traveler.style.opacity = clamped > 0.005 ? "1" : "0.85";
+          }
+        }
+
+        // Mobile vertical left-rail tracing
+        if (mobileLine) {
+          mobileLine.style.height = `${clamped * 100}%`;
+        }
+        if (mobileTraveler) {
+          mobileTraveler.style.top = `${clamped * 100}%`;
         }
 
         setProgress((prev) =>
@@ -88,15 +101,27 @@ export default function ProcessJourneySection() {
     };
   }, []);
 
+  // Pick active step icon for the mobile traveling crest badge
+  const activeStepIdx = Math.min(
+    BAMBU_PROCESS_STEPS.length - 1,
+    Math.max(
+      0,
+      BAMBU_PROCESS_STEPS.reduce(
+        (acc, s, i) => (progress >= s.threshold - 0.08 ? i : acc),
+        0
+      )
+    )
+  );
+  const MobileActiveIcon = STEP_ICONS[activeStepIdx];
+
   return (
     <section
       ref={sectionRef}
       id="process"
-      className="relative overflow-hidden border-t border-white/10 bg-[#080905] pb-20 pt-24 text-white sm:pt-32"
+      className="relative overflow-hidden border-t border-white/10 bg-[#080905] pb-20 pt-20 text-white sm:pt-32"
     >
       {/* Ambient Bamboo & Salt Background Motifs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        {/* Soft forest & kiln ambient glows */}
         <div
           className="absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
           style={{
@@ -105,7 +130,7 @@ export default function ProcessJourneySection() {
           }}
         />
 
-        {/* Floating Bamboo Leaf Sprigs */}
+        {/* Floating Bamboo Leaf Sprigs (Desktop) */}
         <svg
           viewBox="0 0 120 180"
           className="animate-bamboo-sway absolute left-3 top-[16%] hidden h-36 w-24 text-[#cbe970]/20 lg:block"
@@ -199,13 +224,21 @@ export default function ProcessJourneySection() {
       </div>
 
       {/* Section Header */}
-      <div className="relative mx-auto max-w-4xl px-6 text-center">
+      <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-6">
+        {/* Top vertical dashed stem on mobile matching reference */}
+        <div className="mx-auto mb-5 flex flex-col items-center md:hidden">
+          <span className="h-8 border-l border-dashed border-[#d7b56d]/45" />
+          <span className="mt-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#d7b56d]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#d7b56d]" />
+          </span>
+        </div>
+
         <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.24em] text-[#d7b56d]">
           <span>02</span>
           <span className="h-1 w-1 rounded-full bg-[#d7b56d]" />
           <span>Process</span>
         </div>
-        <h2 className="mt-4 text-4xl font-medium tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+        <h2 className="mt-4 text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
           How 9X Bamboo Salt Moves
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#a8ad9d] sm:text-base">
@@ -213,17 +246,42 @@ export default function ProcessJourneySection() {
           pinewood fire.
         </p>
 
-        {/* Starting Crest Badge */}
-        <div className="mx-auto mt-10 flex h-14 w-14 items-center justify-center rounded-full border border-[#d7b56d]/45 bg-[#18170f] text-[#d7b56d] shadow-[0_0_28px_rgba(215,181,109,0.22)]">
+        {/* Starting Crest Badge (Desktop) */}
+        <div className="mx-auto mt-10 hidden h-14 w-14 items-center justify-center rounded-full border border-[#d7b56d]/45 bg-[#18170f] text-[#d7b56d] shadow-[0_0_28px_rgba(215,181,109,0.22)] md:flex">
           <Leaf className="h-5 w-5" />
         </div>
       </div>
 
-      {/* S-Curve Winding Track & Alternating Milestones */}
+      {/* Winding Journey Track (Desktop S-Curve / Mobile Left Vertical Rail) */}
       <div
         ref={trackRef}
-        className="relative mx-auto mt-2 max-w-6xl px-6 sm:px-10 md:h-[2150px]"
+        className="relative mx-auto mt-10 max-w-6xl px-5 sm:px-10 md:mt-2 md:h-[2150px]"
       >
+        {/* Mobile Vertical Left Rail */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-6 left-9 top-2 w-px md:hidden"
+        >
+          {/* Faint dashed guide rail */}
+          <div className="absolute inset-0 border-l border-dashed border-[#d7b56d]/30" />
+
+          {/* Scroll-drawn solid glowing golden rail */}
+          <div
+            ref={mobileLineRef}
+            className="absolute left-0 top-0 w-[2px] -translate-x-[0.5px] bg-[#d7b56d] shadow-[0_0_10px_rgba(215,181,109,0.6)]"
+            style={{ height: "0%" }}
+          />
+
+          {/* Mobile Traveling Circular Crest Badge */}
+          <div
+            ref={mobileTravelerRef}
+            className="absolute left-0 z-20 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#f6efcb]/80 bg-[#d7b56d] text-[#14130a] shadow-[0_0_22px_rgba(215,181,109,0.65)]"
+            style={{ top: "0%" }}
+          >
+            <MobileActiveIcon className="h-4 w-4" />
+          </div>
+        </div>
+
         {/* Desktop S-Curve SVG Layer */}
         <svg
           viewBox={`0 0 ${SVG_W} ${SVG_H}`}
@@ -231,7 +289,6 @@ export default function ProcessJourneySection() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 hidden h-full w-full md:block"
         >
-          {/* Faint Dashed Guide Path */}
           <path
             d={JOURNEY_PATH_D}
             fill="none"
@@ -239,7 +296,6 @@ export default function ProcessJourneySection() {
             strokeWidth="2"
             strokeDasharray="6 8"
           />
-          {/* Scroll-Drawn Glowing Path */}
           <path
             ref={activePathRef}
             d={JOURNEY_PATH_D}
@@ -253,7 +309,7 @@ export default function ProcessJourneySection() {
           />
         </svg>
 
-        {/* Traveling Circular Crest Badge riding along the S-Curve */}
+        {/* Desktop Traveling Circular Crest Badge */}
         <div
           ref={travelerRef}
           aria-hidden="true"
@@ -285,7 +341,7 @@ export default function ProcessJourneySection() {
         })}
 
         {/* 5 Milestone Rows */}
-        <div className="relative z-10 flex flex-col gap-16 pt-12 md:block md:h-full md:pt-0">
+        <div className="relative z-10 flex flex-col gap-16 pl-12 md:block md:h-full md:pl-0">
           {BAMBU_PROCESS_STEPS.map((item, idx) => {
             const isActive = progress >= item.threshold - 0.06;
             const node = STEP_NODES[idx];
@@ -294,10 +350,10 @@ export default function ProcessJourneySection() {
             return (
               <div
                 key={item.step}
-                className={`relative border-l border-[#d7b56d]/25 pl-6 transition-all duration-700 md:absolute md:left-0 md:right-0 md:[top:var(--desktop-top)] md:-translate-y-1/2 md:border-l-0 md:pl-0 ${
+                className={`relative transition-all duration-700 md:absolute md:left-0 md:right-0 md:[top:var(--desktop-top)] md:-translate-y-1/2 ${
                   isActive
                     ? "translate-y-0 opacity-100"
-                    : "md:translate-y-6 md:opacity-25"
+                    : "opacity-90 md:translate-y-6 md:opacity-25"
                 }`}
                 style={
                   {
@@ -305,16 +361,26 @@ export default function ProcessJourneySection() {
                   } as React.CSSProperties
                 }
               >
-                <div className="grid items-center gap-6 md:grid-cols-12 md:gap-8">
-                  {/* Text Column */}
+                <div className="grid items-center gap-5 md:grid-cols-12 md:gap-8">
+                  {/* Text Column (order-2 on mobile so image comes first; alternates on desktop) */}
                   <div
-                    className={`space-y-3 ${
+                    className={`relative order-2 space-y-2.5 md:order-none md:space-y-3 ${
                       isTextLeft
                         ? "md:col-span-4 md:col-start-1"
                         : "md:order-2 md:col-span-4 md:col-start-9"
                     }`}
                   >
-                    <div className="flex items-center gap-2.5">
+                    {/* Mobile Rail Milestone Dot aligned with step number */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -left-8 top-1.5 flex h-3 w-3 -translate-x-1/2 items-center justify-center rounded-full border transition-all duration-300 md:hidden ${
+                        isActive
+                          ? "border-[#d7b56d] bg-[#d7b56d] shadow-[0_0_10px_rgba(215,181,109,0.8)]"
+                          : "border-[#d7b56d]/40 bg-[#080905]"
+                      }`}
+                    />
+
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <span className="text-xs font-semibold tracking-[0.2em] text-[#d7b56d] tabular-nums">
                         {item.step}
                       </span>
@@ -339,9 +405,9 @@ export default function ProcessJourneySection() {
                   {/* Center S-Curve Corridor Spacer on Desktop */}
                   <div className="hidden md:col-span-4 md:col-start-5 md:block" />
 
-                  {/* Image Column */}
+                  {/* Image Column (order-1 on mobile so image sits above text like reference) */}
                   <div
-                    className={`${
+                    className={`order-1 md:order-none ${
                       isTextLeft
                         ? "md:col-span-4 md:col-start-9"
                         : "md:order-1 md:col-span-4 md:col-start-1"
@@ -351,14 +417,14 @@ export default function ProcessJourneySection() {
                       className={`group relative aspect-[16/10] overflow-hidden rounded-2xl border transition-all duration-700 ${
                         isActive
                           ? "scale-100 border-[#d7b56d]/35 shadow-[0_18px_50px_rgba(0,0,0,0.65)]"
-                          : "scale-[0.96] border-white/10"
+                          : "scale-[0.98] border-white/15 md:scale-[0.96] md:border-white/10"
                       }`}
                     >
                       <Image
                         src={item.image}
                         alt={item.imageAlt}
                         fill
-                        sizes="(max-width: 768px) 100vw, 34vw"
+                        sizes="(max-width: 768px) 90vw, 34vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
@@ -371,7 +437,7 @@ export default function ProcessJourneySection() {
         </div>
       </div>
 
-      {/* Kinetic Journey Marquee (mirrors reference bottom band) */}
+      {/* Kinetic Journey Marquee */}
       <div className="relative mt-20 overflow-hidden border-y border-white/10 py-6">
         <div className="animate-journey-marquee flex w-max items-center gap-10 whitespace-nowrap text-3xl font-normal tracking-tight text-white/90 sm:text-5xl">
           <span>From sea to sacred purple</span>
