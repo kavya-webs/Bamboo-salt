@@ -16,6 +16,7 @@ import HeroNavbar from "./HeroNavbar";
 import ProcessJourneySection from "./ProcessJourneySection";
 import ProductShowcaseSection from "./ProductShowcaseSection";
 import RevealFooter from "./RevealFooter";
+import ReviewsSection from "./ReviewsSection";
 
 type IntroStage = "pending" | "revealing" | "done";
 
@@ -250,13 +251,16 @@ export default function HomeExperience() {
           {/* Section 3: The 9X Bamboo Salt Process Journey */}
           <ProcessJourneySection />
 
-          {/* Section 4: Bamboo Salt Products Showcase (3X, 6X, 9X, 12X) */}
+          {/* Section 4: Bamboo Salt Products Hierarchy (6X, 12X Royal Center, 9X) */}
           <ProductShowcaseSection />
 
-          {/* Section 5: Living Bamboo & Fire Gallery */}
+          {/* Section 5: Retail & Bulk Customer Reviews + Verified Submission */}
+          <ReviewsSection />
+
+          {/* Section 6: Living Bamboo & Fire Gallery */}
           <GalleryWallSection />
 
-          {/* Section 6: Frequently Asked Questions */}
+          {/* Section 7: Frequently Asked Questions */}
           <FaqSection />
         </div>
 

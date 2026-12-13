@@ -32,7 +32,7 @@ export default function FaqSection() {
 
         <div className="mb-12 text-center">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#3d6a22]">
-            <span>05</span>
+            <span>06</span>
             <span className="h-1 w-1 rounded-full bg-[#4c881c]" />
             <span>FAQs</span>
           </div>
