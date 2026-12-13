@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: introInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-[#f4f3ee] text-[#304e42]">
+      <body className="min-h-full flex flex-col bg-[#faf8ef] text-[#14230d]">
         <CartProvider>
           <SmoothScroll />
           {children}

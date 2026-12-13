@@ -44,7 +44,7 @@ export default async function ProductPage({
       <div className="pt-20">
         <Suspense
           fallback={
-            <div className="mx-auto w-full max-w-6xl flex-1 px-5 py-14 text-sm text-[#355a42] sm:px-8">
+            <div className="mx-auto w-full max-w-6xl flex-1 px-5 py-14 text-sm text-[#4c5d41] sm:px-8">
               Loading product details...
             </div>
           }

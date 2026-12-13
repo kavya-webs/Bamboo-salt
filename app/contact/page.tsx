@@ -80,22 +80,22 @@ export default function ContactPage() {
                 href={dept.href}
                 target={dept.external ? "_blank" : undefined}
                 rel={dept.external ? "noopener noreferrer" : undefined}
-                className="group flex flex-col justify-between rounded-3xl border border-[#304e42]/15 bg-white p-6 shadow-xs transition-all hover:-translate-y-1 hover:border-[#52805a] hover:shadow-md"
+                className="group flex flex-col justify-between rounded-3xl border border-[#14230d]/12 bg-white p-6 shadow-xs transition-all hover:-translate-y-1 hover:border-[#4c881c]/45 hover:shadow-md"
               >
                 <div>
-                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#304e42] text-[#dad7ce]">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#09160d] text-[#e8cd8b]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#52805a]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#4c6930]">
                     {dept.label}
                   </p>
-                  <p className="mt-1.5 break-all text-sm font-semibold text-[#304e42]">
+                  <p className="mt-1.5 break-all text-sm font-semibold text-[#14230d]">
                     {dept.value}
                   </p>
-                  <p className="mt-1 text-xs text-[#355a42]">{dept.sub}</p>
+                  <p className="mt-1 text-xs text-[#566b46]">{dept.sub}</p>
                 </div>
 
-                <span className="mt-5 inline-flex items-center text-xs font-semibold text-[#304e42] group-hover:underline">
+                <span className="mt-5 inline-flex items-center text-xs font-semibold text-[#2d5715] group-hover:underline">
                   {dept.cta} &rarr;
                 </span>
               </a>
@@ -106,8 +106,8 @@ export default function ContactPage() {
         {/* Form + Corporate Addresses */}
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-3xl border border-[#a1b18c]/35 bg-[#304e42] p-7 text-[#f4f3ee]">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a1b18c]">
+            <div className="rounded-3xl border border-[#d8b36a]/25 bg-[#09160d] p-7 text-[#f7f3da]">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e8cd8b]">
                 Locations & Kilns
               </span>
               <h2 className="mt-2 text-2xl font-semibold">
@@ -116,46 +116,46 @@ export default function ContactPage() {
 
               <ul className="mt-6 space-y-5 text-sm">
                 <li className="flex items-start gap-3">
-                  <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-[#a1b18c]" />
+                  <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-[#e8cd8b]" />
                   <div>
-                    <p className="font-semibold text-[#f4f3ee]">
+                    <p className="font-semibold text-[#f7f3da]">
                       North America Distribution Office
                     </p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-[#dad7ce]">
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#b9c6a3]">
                       {CONTACT_CONFIG.headquarters}
                     </p>
                   </div>
                 </li>
 
                 <li className="flex items-start gap-3">
-                  <Flame className="mt-0.5 h-5 w-5 shrink-0 text-[#a1b18c]" />
+                  <Flame className="mt-0.5 h-5 w-5 shrink-0 text-[#cbe970]" />
                   <div>
-                    <p className="font-semibold text-[#f4f3ee]">
+                    <p className="font-semibold text-[#f7f3da]">
                       Traditional Pinewood Kilns
                     </p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-[#dad7ce]">
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#b9c6a3]">
                       {CONTACT_CONFIG.kilnOrigin}
                     </p>
                   </div>
                 </li>
 
                 <li className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#a1b18c]" />
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#e8cd8b]" />
                   <div>
-                    <p className="font-semibold text-[#f4f3ee]">
+                    <p className="font-semibold text-[#f7f3da]">
                       Press & Media Desk
                     </p>
-                    <p className="mt-0.5 text-xs text-[#dad7ce]">
+                    <p className="mt-0.5 text-xs text-[#b9c6a3]">
                       {CONTACT_CONFIG.pressEmail}
                     </p>
                   </div>
                 </li>
 
                 <li className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#a1b18c]" />
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#e8cd8b]" />
                   <div>
-                    <p className="font-semibold text-[#f4f3ee]">Office Hours</p>
-                    <p className="mt-0.5 text-xs text-[#dad7ce]">
+                    <p className="font-semibold text-[#f7f3da]">Office Hours</p>
+                    <p className="mt-0.5 text-xs text-[#b9c6a3]">
                       {CONTACT_CONFIG.hours}
                     </p>
                   </div>
@@ -163,12 +163,12 @@ export default function ContactPage() {
               </ul>
 
               <div className="mt-7 border-t border-white/15 pt-5">
-                <p className="text-xs text-[#dad7ce]">
+                <p className="text-xs text-[#cdd6c0]">
                   Prefer a live video walkthrough with our trade team?
                 </p>
                 <Link
                   href="/inquiry"
-                  className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#dad7ce] px-5 py-2.5 text-xs font-semibold text-[#304e42] transition-colors hover:bg-[#a1b18c]"
+                  className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#e8cd8b] px-5 py-2.5 text-xs font-semibold text-[#09160d] transition-colors hover:bg-[#cbe970]"
                 >
                   <Calendar className="h-4 w-4" />
                   Book Meeting via Calendly

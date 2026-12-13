@@ -11,13 +11,13 @@ export function BambooNodeDivider({
   className = "",
 }: MotifToneProps) {
   const lineColor =
-    tone === "dark" ? "bg-[#a1b18c]/30" : "bg-[#304e42]/18";
+    tone === "dark" ? "bg-[#d8b36a]/25" : "bg-[#284225]/15";
   const nodeColor =
-    tone === "dark" ? "bg-[#a1b18c]/70" : "bg-[#52805a]/65";
+    tone === "dark" ? "bg-[#cbe970]/60" : "bg-[#4c6f38]/55";
   const crystalStroke =
-    tone === "dark" ? "#dad7ce" : "#355a42";
+    tone === "dark" ? "#e8cd8b" : "#3a5a2c";
   const crystalFill =
-    tone === "dark" ? "rgba(161,177,140,0.22)" : "rgba(82,128,90,0.14)";
+    tone === "dark" ? "rgba(232,205,139,0.18)" : "rgba(76,136,28,0.12)";
 
   return (
     <div
@@ -75,8 +75,8 @@ export function BambooStalkDecor({
   side = "right",
   className = "",
 }: MotifToneProps & { side?: "left" | "right" }) {
-  const stalkColor = tone === "dark" ? "#a1b18c" : "#355a42";
-  const leafColor = tone === "dark" ? "#dad7ce" : "#52805a";
+  const stalkColor = tone === "dark" ? "#cbe970" : "#2f4e27";
+  const leafColor = tone === "dark" ? "#e8cd8b" : "#4c881c";
 
   return (
     <svg
@@ -125,8 +125,8 @@ export function SaltCrystalCluster({
   tone = "dark",
   className = "",
 }: MotifToneProps) {
-  const stroke = tone === "dark" ? "#dad7ce" : "#355a42";
-  const sageStroke = tone === "dark" ? "#a1b18c" : "#52805a";
+  const stroke = tone === "dark" ? "#e8cd8b" : "#3d5c38";
+  const amethystStroke = tone === "dark" ? "#c3a3e8" : "#7d56af";
 
   return (
     <div
@@ -140,10 +140,10 @@ export function SaltCrystalCluster({
       >
         <polygon
           points="56,14 82,34 74,68 40,68 30,36"
-          fill={tone === "dark" ? "rgba(218,215,206,0.10)" : "rgba(53,90,66,0.06)"}
+          fill={tone === "dark" ? "rgba(232,205,139,0.08)" : "rgba(61,92,56,0.06)"}
           stroke={stroke}
           strokeWidth="1.2"
-          opacity="0.65"
+          opacity="0.6"
         />
         <polyline
           points="30,36 56,46 82,34"
@@ -161,17 +161,17 @@ export function SaltCrystalCluster({
           opacity="0.45"
         />
 
-        {/* Smaller Bamboo Sage Crystal Prism */}
+        {/* Smaller 9X Amethyst Salt Prism */}
         <polygon
           points="88,68 106,80 100,104 78,104 72,82"
-          fill={tone === "dark" ? "rgba(161,177,140,0.14)" : "rgba(82,128,90,0.09)"}
-          stroke={sageStroke}
+          fill={tone === "dark" ? "rgba(195,163,232,0.12)" : "rgba(125,86,175,0.08)"}
+          stroke={amethystStroke}
           strokeWidth="1.2"
           opacity="0.7"
         />
         <polyline
           points="72,82 88,89 106,80"
-          stroke={sageStroke}
+          stroke={amethystStroke}
           strokeWidth="0.8"
           opacity="0.5"
         />

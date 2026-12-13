@@ -57,7 +57,7 @@ export default function CraftPage() {
   return (
     <PageShell topTheme="dark">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-[#a1b18c]/25 bg-[#304e42] pb-16 pt-28 text-[#f4f3ee] sm:pb-20 sm:pt-32">
+      <section className="relative overflow-hidden border-b border-[#d8b36a]/20 bg-[#09160d] pb-16 pt-28 text-[#f7f3da] sm:pb-20 sm:pt-32">
         <BambooStalkDecor
           tone="dark"
           side="left"
@@ -69,13 +69,13 @@ export default function CraftPage() {
         />
         <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2">
           <div className="space-y-5">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a1b18c]">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#cbe970]">
               Traditional Jugyeom Craft
             </span>
             <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
               Forged by Forest, Clay & Pinewood Fire
             </h1>
-            <p className="text-sm leading-relaxed text-[#dad7ce] sm:text-base">
+            <p className="text-sm leading-relaxed text-[#cdd4be] sm:text-base">
               Every jar of Bamu begins in quiet coastal salt pans and matures
               over weeks inside emerald bamboo forests—absorbing trace forest
               minerals through repeated high-heat pinewood firings.
@@ -83,15 +83,15 @@ export default function CraftPage() {
             <div className="pt-2">
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 rounded-full bg-[#dad7ce] px-6 py-3 text-sm font-semibold text-[#304e42] transition-colors hover:bg-[#a1b18c]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#f6efcb] px-6 py-3 text-sm font-semibold text-[#0c1907] transition-colors hover:bg-[#cbe970]"
               >
-                Shop 3X, 6X, 9X & 12X Salt
+                Shop 3X, 6X & 9X Salt
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
 
-          <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-[#a1b18c]/30 bg-[#355a42]">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-[#cbe970]/25 bg-[#13260b]">
             <Image
               src="/images/craft-kiln.webp"
               alt="Bamboo trunks packed with sea salt and red clay in pinewood kiln"
@@ -108,10 +108,10 @@ export default function CraftPage() {
       <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-16 sm:px-8 sm:py-20">
         <BambooNodeDivider className="mb-10" />
         <div className="mb-12 text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#52805a]">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4c881c]">
             Five Sacred Stages
           </span>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#304e42]">
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#14230d]">
             From Sea Salt to Master Purple Fusion
           </h2>
         </div>
@@ -122,21 +122,21 @@ export default function CraftPage() {
             return (
               <div
                 key={stage.step}
-                className="flex flex-col gap-5 rounded-3xl border border-[#304e42]/12 bg-white p-6 shadow-xs sm:flex-row sm:items-start sm:p-8"
+                className="flex flex-col gap-5 rounded-3xl border border-[#14230d]/10 bg-white p-6 shadow-xs sm:flex-row sm:items-start sm:p-8"
               >
                 <div className="flex shrink-0 items-center gap-3">
-                  <span className="text-2xl font-semibold text-[#52805a] tabular-nums">
+                  <span className="text-2xl font-semibold text-[#4c881c] tabular-nums">
                     {stage.step}
                   </span>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#304e42] text-[#dad7ce]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0c1907] text-[#cbe970]">
                     <Icon className="h-5 w-5" />
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-[#304e42]">
+                  <h3 className="text-lg font-semibold text-[#14230d]">
                     {stage.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#355a42] sm:text-base">
+                  <p className="mt-2 text-sm leading-relaxed text-[#4c5d41] sm:text-base">
                     {stage.description}
                   </p>
                 </div>

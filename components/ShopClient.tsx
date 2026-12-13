@@ -18,9 +18,9 @@ export default function ShopClient() {
   return (
     <div className="space-y-14">
       {/* Controls bar */}
-      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#304e42]/12 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:px-6">
+      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#14230d]/10 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:px-6">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-[#355a42]">
+          <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-[#4c5d41]">
             Roast Level:
           </span>
           {(
@@ -40,8 +40,8 @@ export default function ShopClient() {
                 onClick={() => setRoastFilter(tab.id)}
                 className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   active
-                    ? "bg-[#304e42] text-[#f4f3ee]"
-                    : "bg-[#dad7ce]/55 text-[#304e42] hover:bg-[#a1b18c]/35"
+                    ? "bg-[#0c1907] text-[#f6efcb]"
+                    : "bg-[#f3f1e6] text-[#3a4f2d] hover:bg-[#e5ead4]"
                 }`}
               >
                 {tab.label}
@@ -51,10 +51,10 @@ export default function ShopClient() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#355a42]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#4c5d41]">
             Default Form:
           </span>
-          <div className="inline-flex rounded-full bg-[#dad7ce]/60 p-1">
+          <div className="inline-flex rounded-full bg-[#f3f1e6] p-1">
             {(["powder", "granules"] as const).map((form) => {
               const active = preferredForm === form;
               return (
@@ -64,8 +64,8 @@ export default function ShopClient() {
                   onClick={() => setPreferredForm(form)}
                   className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold capitalize transition-colors ${
                     active
-                      ? "bg-[#52805a] text-[#f4f3ee]"
-                      : "text-[#355a42] hover:text-[#304e42]"
+                      ? "bg-[#4c881c] text-white"
+                      : "text-[#3a4f2d] hover:text-[#0c1907]"
                   }`}
                 >
                   {form}
@@ -88,12 +88,12 @@ export default function ShopClient() {
       </div>
 
       {/* Roast Comparison Matrix */}
-      <div className="overflow-hidden rounded-3xl border border-[#304e42]/15 bg-white shadow-xs">
-        <div className="border-b border-[#dad7ce]/20 bg-[#304e42] px-6 py-5 text-[#f4f3ee]">
+      <div className="overflow-hidden rounded-3xl border border-[#14230d]/12 bg-white shadow-xs">
+        <div className="border-b border-[#14230d]/10 bg-[#0c1907] px-6 py-5 text-[#f7f3da]">
           <h2 className="text-lg font-semibold tracking-tight">
             Roast Comparison — 3X vs. 6X vs. 9X vs. 12X
           </h2>
-          <p className="mt-1 text-xs text-[#dad7ce]">
+          <p className="mt-1 text-xs text-[#b9c6a3]">
             All four roasts are offered in both Powder and Granules inside
             every listing.
           </p>
@@ -101,7 +101,7 @@ export default function ShopClient() {
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[740px] text-left text-sm">
-            <thead className="border-b border-[#304e42]/12 bg-[#dad7ce]/45 text-xs uppercase tracking-wider text-[#304e42]">
+            <thead className="border-b border-[#14230d]/10 bg-[#f6f4ea] text-xs uppercase tracking-wider text-[#3f5332]">
               <tr>
                 <th className="px-6 py-3.5 font-semibold">Metric</th>
                 <th className="px-6 py-3.5 font-semibold">3X Roasted</th>
@@ -110,15 +110,15 @@ export default function ShopClient() {
                 <th className="px-6 py-3.5 font-semibold">12X Sovereign</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#304e42]/10 text-[#355a42]">
+            <tbody className="divide-y divide-[#14230d]/10 text-[#2e3f24]">
               <tr>
                 <td className="px-6 py-3.5 font-medium">Kiln Firings</td>
                 <td className="px-6 py-3.5">3 Cycles (9 Days)</td>
                 <td className="px-6 py-3.5">6 Cycles (18 Days)</td>
-                <td className="px-6 py-3.5 font-semibold text-[#304e42]">
+                <td className="px-6 py-3.5 font-semibold text-[#14230d]">
                   9 Cycles (30+ Days)
                 </td>
-                <td className="px-6 py-3.5 font-semibold text-[#304e42]">
+                <td className="px-6 py-3.5 font-semibold text-[#14230d]">
                   12 Cycles (40+ Days)
                 </td>
               </tr>
@@ -126,10 +126,10 @@ export default function ShopClient() {
                 <td className="px-6 py-3.5 font-medium">Peak Temperature</td>
                 <td className="px-6 py-3.5">~800°C</td>
                 <td className="px-6 py-3.5">~1,000°C</td>
-                <td className="px-6 py-3.5 font-semibold text-[#304e42]">
+                <td className="px-6 py-3.5 font-semibold text-[#14230d]">
                   1,350°C+ (Molten)
                 </td>
-                <td className="px-6 py-3.5 font-semibold text-[#304e42]">
+                <td className="px-6 py-3.5 font-semibold text-[#14230d]">
                   1,500°C+ (Sovereign)
                 </td>
               </tr>
@@ -137,10 +137,10 @@ export default function ShopClient() {
                 <td className="px-6 py-3.5 font-medium">Alkaline pH</td>
                 <td className="px-6 py-3.5">9.6 pH</td>
                 <td className="px-6 py-3.5">10.4 pH</td>
-                <td className="px-6 py-3.5 font-semibold text-[#304e42]">
+                <td className="px-6 py-3.5 font-semibold text-[#14230d]">
                   11.2 pH
                 </td>
-                <td className="px-6 py-3.5 font-semibold text-[#304e42]">
+                <td className="px-6 py-3.5 font-semibold text-[#14230d]">
                   11.6 pH
                 </td>
               </tr>

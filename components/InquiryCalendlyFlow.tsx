@@ -217,12 +217,12 @@ export default function InquiryCalendlyFlow() {
       )}
 
       {/* Two-step progress bar */}
-      <div className="grid grid-cols-2 gap-3 rounded-2xl border border-[#304e42]/12 bg-white p-3 shadow-xs">
+      <div className="grid grid-cols-2 gap-3 rounded-2xl border border-[#14230d]/10 bg-white p-3 shadow-xs">
         <div
           className={`flex items-center gap-3 rounded-xl px-4 py-3 ${
             !calendlyUnlocked
-              ? "bg-[#304e42] text-[#f4f3ee]"
-              : "bg-[#dad7ce] text-[#304e42]"
+              ? "bg-[#09160d] text-[#f7f3da]"
+              : "bg-[#e3efc9] text-[#1c3809]"
           }`}
         >
           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-xs font-bold">
@@ -237,8 +237,8 @@ export default function InquiryCalendlyFlow() {
         <div
           className={`flex items-center gap-3 rounded-xl px-4 py-3 ${
             calendlyUnlocked
-              ? "bg-[#304e42] text-[#f4f3ee]"
-              : "bg-[#f4f3ee] text-[#355a42]"
+              ? "bg-[#09160d] text-[#f7f3da]"
+              : "bg-[#f3f1e6] text-[#4c5d41]"
           }`}
         >
           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-black/10 text-xs font-bold">
@@ -258,16 +258,16 @@ export default function InquiryCalendlyFlow() {
       {!calendlyUnlocked ? (
         <form
           onSubmit={handleUnlockCalendly}
-          className="space-y-5 rounded-3xl border border-[#304e42]/15 bg-white p-6 shadow-sm sm:p-8"
+          className="space-y-5 rounded-3xl border border-[#14230d]/12 bg-white p-6 shadow-sm sm:p-8"
         >
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#52805a]">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3d6a22]">
               Step 1 of 2
             </span>
-            <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#304e42]">
+            <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#14230d]">
               Tell Us About Your Organization
             </h2>
-            <p className="mt-1 text-sm text-[#355a42]">
+            <p className="mt-1 text-sm text-[#4c5d41]">
               Enter your contact information and website below to immediately
               open our Calendly consultation calendar.
             </p>
@@ -275,11 +275,11 @@ export default function InquiryCalendlyFlow() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-[#304e42]">
+              <label className="mb-1.5 block text-xs font-semibold text-[#14230d]">
                 Full Name *
               </label>
               <div className="relative">
-                <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52805a]" />
+                <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#647859]" />
                 <input
                   required
                   type="text"
@@ -288,17 +288,17 @@ export default function InquiryCalendlyFlow() {
                     setForm((prev) => ({ ...prev, name: e.target.value }))
                   }
                   placeholder="Minji Park"
-                  className="w-full rounded-xl border border-[#304e42]/18 bg-[#f4f3ee] py-2.5 pl-10 pr-4 text-sm text-[#304e42] placeholder:text-[#52805a]/70 focus:border-[#52805a] focus:outline-none"
+                  className="w-full rounded-xl border border-[#14230d]/15 bg-[#faf8ef] py-2.5 pl-10 pr-4 text-sm text-[#14230d] placeholder:text-[#7c8c71] focus:border-[#4c881c] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-[#304e42]">
+              <label className="mb-1.5 block text-xs font-semibold text-[#14230d]">
                 Company / Brand Name *
               </label>
               <div className="relative">
-                <Building2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52805a]" />
+                <Building2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#647859]" />
                 <input
                   required
                   type="text"
@@ -307,17 +307,17 @@ export default function InquiryCalendlyFlow() {
                     setForm((prev) => ({ ...prev, company: e.target.value }))
                   }
                   placeholder="Verdant Apothecary Co."
-                  className="w-full rounded-xl border border-[#304e42]/18 bg-[#f4f3ee] py-2.5 pl-10 pr-4 text-sm text-[#304e42] placeholder:text-[#52805a]/70 focus:border-[#52805a] focus:outline-none"
+                  className="w-full rounded-xl border border-[#14230d]/15 bg-[#faf8ef] py-2.5 pl-10 pr-4 text-sm text-[#14230d] placeholder:text-[#7c8c71] focus:border-[#4c881c] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-[#304e42]">
+              <label className="mb-1.5 block text-xs font-semibold text-[#14230d]">
                 Phone Number / WhatsApp *
               </label>
               <div className="relative">
-                <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52805a]" />
+                <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#647859]" />
                 <input
                   required
                   type="tel"
@@ -326,17 +326,17 @@ export default function InquiryCalendlyFlow() {
                     setForm((prev) => ({ ...prev, phone: e.target.value }))
                   }
                   placeholder="+1 (555) 234-8910"
-                  className="w-full rounded-xl border border-[#304e42]/18 bg-[#f4f3ee] py-2.5 pl-10 pr-4 text-sm text-[#304e42] placeholder:text-[#52805a]/70 focus:border-[#52805a] focus:outline-none"
+                  className="w-full rounded-xl border border-[#14230d]/15 bg-[#faf8ef] py-2.5 pl-10 pr-4 text-sm text-[#14230d] placeholder:text-[#7c8c71] focus:border-[#4c881c] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-[#304e42]">
+              <label className="mb-1.5 block text-xs font-semibold text-[#14230d]">
                 Website URL *
               </label>
               <div className="relative">
-                <Globe className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52805a]" />
+                <Globe className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#647859]" />
                 <input
                   required
                   type="text"
@@ -345,7 +345,7 @@ export default function InquiryCalendlyFlow() {
                     setForm((prev) => ({ ...prev, website: e.target.value }))
                   }
                   placeholder="https://yourcompany.com"
-                  className="w-full rounded-xl border border-[#304e42]/18 bg-[#f4f3ee] py-2.5 pl-10 pr-4 text-sm text-[#304e42] placeholder:text-[#52805a]/70 focus:border-[#52805a] focus:outline-none"
+                  className="w-full rounded-xl border border-[#14230d]/15 bg-[#faf8ef] py-2.5 pl-10 pr-4 text-sm text-[#14230d] placeholder:text-[#7c8c71] focus:border-[#4c881c] focus:outline-none"
                 />
               </div>
             </div>
@@ -353,11 +353,11 @@ export default function InquiryCalendlyFlow() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-[#304e42]">
+              <label className="mb-1.5 block text-xs font-semibold text-[#14230d]">
                 Work Email (optional)
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52805a]" />
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#647859]" />
                 <input
                   type="email"
                   value={form.email}
@@ -365,13 +365,13 @@ export default function InquiryCalendlyFlow() {
                     setForm((prev) => ({ ...prev, email: e.target.value }))
                   }
                   placeholder="you@company.com"
-                  className="w-full rounded-xl border border-[#304e42]/18 bg-[#f4f3ee] py-2.5 pl-10 pr-4 text-sm text-[#304e42] placeholder:text-[#52805a]/70 focus:border-[#52805a] focus:outline-none"
+                  className="w-full rounded-xl border border-[#14230d]/15 bg-[#faf8ef] py-2.5 pl-10 pr-4 text-sm text-[#14230d] placeholder:text-[#7c8c71] focus:border-[#4c881c] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-[#304e42]">
+              <label className="mb-1.5 block text-xs font-semibold text-[#14230d]">
                 Discussion Focus
               </label>
               <select
@@ -379,7 +379,7 @@ export default function InquiryCalendlyFlow() {
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, topic: e.target.value }))
                 }
-                className="w-full rounded-xl border border-[#304e42]/18 bg-[#f4f3ee] px-4 py-2.5 text-sm text-[#304e42] focus:border-[#52805a] focus:outline-none"
+                className="w-full rounded-xl border border-[#14230d]/15 bg-[#faf8ef] px-4 py-2.5 text-sm text-[#14230d] focus:border-[#4c881c] focus:outline-none"
               >
                 {TOPICS.map((item) => (
                   <option key={item} value={item}>
@@ -391,7 +391,7 @@ export default function InquiryCalendlyFlow() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-[#304e42]">
+            <label className="mb-1.5 block text-xs font-semibold text-[#14230d]">
               Estimated Volume or Project Notes (optional)
             </label>
             <textarea
@@ -401,7 +401,7 @@ export default function InquiryCalendlyFlow() {
                 setForm((prev) => ({ ...prev, notes: e.target.value }))
               }
               placeholder="Interested in 9X & 12X sample kits or 25 kg drums..."
-              className="w-full rounded-xl border border-[#304e42]/18 bg-[#f4f3ee] px-4 py-2.5 text-sm text-[#304e42] placeholder:text-[#52805a]/70 focus:border-[#52805a] focus:outline-none"
+              className="w-full rounded-xl border border-[#14230d]/15 bg-[#faf8ef] px-4 py-2.5 text-sm text-[#14230d] placeholder:text-[#7c8c71] focus:border-[#4c881c] focus:outline-none"
             />
           </div>
 
@@ -414,7 +414,7 @@ export default function InquiryCalendlyFlow() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#304e42] px-6 py-3.5 text-sm font-semibold text-[#f4f3ee] transition-all hover:bg-[#355a42] disabled:opacity-60"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#09160d] px-6 py-3.5 text-sm font-semibold text-[#e8cd8b] transition-all hover:bg-[#19351e] disabled:opacity-60"
           >
             {submitting ? (
               <>
@@ -430,16 +430,16 @@ export default function InquiryCalendlyFlow() {
           </button>
         </form>
       ) : (
-        <div className="space-y-5 rounded-3xl border border-[#52805a]/35 bg-white p-6 shadow-sm sm:p-8">
+        <div className="space-y-5 rounded-3xl border border-[#4c881c]/30 bg-white p-6 shadow-sm sm:p-8">
           {/* Submitted Details Summary Banner */}
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#52805a]/25 bg-[#f4f3ee] p-4 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#4c881c]/20 bg-[#f4f7ec] p-4 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#52805a]" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#3c6e18]" />
               <div className="space-y-1 text-xs">
-                <p className="font-semibold text-[#304e42]">
+                <p className="font-semibold text-[#14230d]">
                   Profile Verified ({referenceId}) — Calendly Scheduler Unlocked
                 </p>
-                <p className="text-[#355a42]">
+                <p className="text-[#4c5d41]">
                   <strong>{form.name}</strong> &bull; {form.company} &bull;{" "}
                   {form.phone} &bull;{" "}
                   <span className="underline">{normalizedWebsite}</span>
@@ -453,7 +453,7 @@ export default function InquiryCalendlyFlow() {
                 setCalendlyUnlocked(false);
                 setBookingConfirmed(false);
               }}
-              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#304e42]/20 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#304e42] transition-colors hover:border-[#52805a]"
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#14230d]/20 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#14230d] transition-colors hover:border-[#4c881c]"
             >
               <Edit3 className="h-3.5 w-3.5" />
               Edit Details
@@ -462,8 +462,8 @@ export default function InquiryCalendlyFlow() {
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-[#52805a]" />
-              <h2 className="text-xl font-semibold text-[#304e42]">
+              <Calendar className="h-5 w-5 text-[#3c6e18]" />
+              <h2 className="text-xl font-semibold text-[#14230d]">
                 Select Your Meeting Slot via Calendly
               </h2>
             </div>
@@ -473,7 +473,7 @@ export default function InquiryCalendlyFlow() {
                 href={prefilledCalendlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#304e42]/20 px-3.5 py-1.5 text-xs font-semibold text-[#304e42] transition-colors hover:border-[#52805a] hover:bg-[#f4f3ee]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#14230d]/20 px-3.5 py-1.5 text-xs font-semibold text-[#14230d] transition-colors hover:border-[#4c881c] hover:bg-[#faf8ef]"
               >
                 Open Calendly in New Tab
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -482,14 +482,14 @@ export default function InquiryCalendlyFlow() {
           </div>
 
           {hasLiveCalendlyUrl ? (
-            <div className="relative overflow-hidden rounded-2xl border border-[#304e42]/15 bg-[#f4f3ee]">
+            <div className="relative overflow-hidden rounded-2xl border border-[#14230d]/12 bg-[#faf8ef]">
               {!calendlyLoaded && (
                 <div className="flex h-[540px] flex-col items-center justify-center gap-3 p-6 text-center">
-                  <Sparkles className="h-7 w-7 animate-pulse text-[#52805a]" />
-                  <p className="text-sm font-semibold text-[#304e42]">
+                  <Sparkles className="h-7 w-7 animate-pulse text-[#4c881c]" />
+                  <p className="text-sm font-semibold text-[#14230d]">
                     Loading Live Calendly Scheduler...
                   </p>
-                  <p className="max-w-sm text-xs text-[#355a42]">
+                  <p className="max-w-sm text-xs text-[#4c5d41]">
                     Your details for {form.company} are prefilled automatically.
                   </p>
                 </div>
@@ -502,15 +502,15 @@ export default function InquiryCalendlyFlow() {
               />
             </div>
           ) : bookingConfirmed ? (
-            <div className="rounded-2xl border border-[#52805a]/30 bg-[#dad7ce]/45 p-7 text-center">
-              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#304e42] text-[#dad7ce]">
+            <div className="rounded-2xl border border-[#4c881c]/30 bg-[#f6f8f1] p-7 text-center">
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#09160d] text-[#e8cd8b]">
                 <CalendarCheck2 className="h-6 w-6" />
               </div>
-              <h3 className="text-lg font-semibold text-[#304e42]">
+              <h3 className="text-lg font-semibold text-[#14230d]">
                 Consultation Reserved for {selectedDayObj?.day},{" "}
                 {selectedDayObj?.date} at {selectedTime}
               </h3>
-              <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-[#355a42]">
+              <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-[#4c5d41]">
                 Booking reference <strong>{referenceId}</strong> for{" "}
                 <strong>{form.company}</strong>. Our specialist will reach out to{" "}
                 <strong>{form.phone}</strong> with your tasting & sourcing agenda.
@@ -518,30 +518,30 @@ export default function InquiryCalendlyFlow() {
               <button
                 type="button"
                 onClick={() => setBookingConfirmed(false)}
-                className="mt-5 cursor-pointer rounded-full border border-[#304e42]/20 bg-white px-5 py-2 text-xs font-semibold text-[#304e42] hover:border-[#52805a]"
+                className="mt-5 cursor-pointer rounded-full border border-[#14230d]/20 bg-white px-5 py-2 text-xs font-semibold text-[#14230d] hover:border-[#4c881c]"
               >
                 Reschedule Time Slot
               </button>
             </div>
           ) : (
-            <div className="space-y-6 rounded-2xl border border-[#304e42]/15 bg-[#f4f3ee] p-5 sm:p-6">
-              <div className="flex flex-col justify-between gap-2 border-b border-[#304e42]/12 pb-4 sm:flex-row sm:items-center">
+            <div className="space-y-6 rounded-2xl border border-[#14230d]/12 bg-[#faf8ef] p-5 sm:p-6">
+              <div className="flex flex-col justify-between gap-2 border-b border-[#14230d]/10 pb-4 sm:flex-row sm:items-center">
                 <div>
-                  <p className="text-sm font-semibold text-[#304e42]">
+                  <p className="text-sm font-semibold text-[#14230d]">
                     Bamu Trade & Sourcing Desk &bull; 20 Min Video Call
                   </p>
-                  <p className="text-xs text-[#355a42]">
+                  <p className="text-xs text-[#4c5d41]">
                     Topic: {form.topic}
                   </p>
                 </div>
-                <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#dad7ce] px-3 py-1 text-[11px] font-semibold text-[#304e42]">
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#e3efc9] px-3 py-1 text-[11px] font-semibold text-[#24460d]">
                   <Clock className="h-3.5 w-3.5" />
                   20 min &bull; Pacific Time
                 </span>
               </div>
 
               <div>
-                <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#304e42]">
+                <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#2e4819]">
                   1. Pick a Date
                 </p>
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
@@ -554,8 +554,8 @@ export default function InquiryCalendlyFlow() {
                         onClick={() => setSelectedDay(day.key)}
                         className={`cursor-pointer rounded-xl border px-3 py-2.5 text-center transition-all ${
                           active
-                            ? "border-[#304e42] bg-[#304e42] text-[#dad7ce] shadow-xs"
-                            : "border-[#304e42]/18 bg-white text-[#304e42] hover:border-[#52805a]"
+                            ? "border-[#09160d] bg-[#09160d] text-[#e8cd8b] shadow-xs"
+                            : "border-[#14230d]/15 bg-white text-[#14230d] hover:border-[#4c881c]"
                         }`}
                       >
                         <span className="block text-[11px] opacity-80">
@@ -571,7 +571,7 @@ export default function InquiryCalendlyFlow() {
               </div>
 
               <div>
-                <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#304e42]">
+                <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#2e4819]">
                   2. Choose Available Time
                 </p>
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -584,8 +584,8 @@ export default function InquiryCalendlyFlow() {
                         onClick={() => setSelectedTime(slot)}
                         className={`cursor-pointer rounded-xl border px-3 py-2.5 text-xs font-semibold transition-all ${
                           active
-                            ? "border-[#52805a] bg-[#a1b18c]/35 text-[#304e42]"
-                            : "border-[#304e42]/18 bg-white text-[#304e42] hover:border-[#52805a]"
+                            ? "border-[#4c881c] bg-[#e3efc9] text-[#1c3809]"
+                            : "border-[#14230d]/15 bg-white text-[#14230d] hover:border-[#4c881c]"
                         }`}
                       >
                         {slot}
@@ -595,10 +595,10 @@ export default function InquiryCalendlyFlow() {
                 </div>
               </div>
 
-              <div className="flex flex-col items-start justify-between gap-3 border-t border-[#304e42]/12 pt-4 sm:flex-row sm:items-center">
-                <p className="text-[11px] text-[#52805a]">
+              <div className="flex flex-col items-start justify-between gap-3 border-t border-[#14230d]/10 pt-4 sm:flex-row sm:items-center">
+                <p className="text-[11px] text-[#566b46]">
                   Live Calendly widget activates automatically when{" "}
-                  <code className="rounded bg-[#dad7ce] px-1 py-0.5 text-[10px]">
+                  <code className="rounded bg-[#ebe6d3] px-1 py-0.5 text-[10px]">
                     NEXT_PUBLIC_CALENDLY_URL
                   </code>{" "}
                   is configured.
@@ -606,7 +606,7 @@ export default function InquiryCalendlyFlow() {
                 <button
                   type="button"
                   onClick={() => setBookingConfirmed(true)}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[#304e42] px-6 py-3 text-xs font-semibold text-[#f4f3ee] transition-colors hover:bg-[#355a42]"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[#09160d] px-6 py-3 text-xs font-semibold text-[#e8cd8b] transition-colors hover:bg-[#19351e]"
                 >
                   Confirm Meeting Slot
                   <ArrowRight className="h-3.5 w-3.5" />

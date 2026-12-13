@@ -63,13 +63,13 @@ export default function AboutPage() {
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-14 sm:px-8 sm:py-18">
         {/* Metrics Bar */}
-        <div className="grid gap-4 rounded-3xl border border-[#a1b18c]/30 bg-[#304e42] p-7 text-[#f4f3ee] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 rounded-3xl border border-[#d8b36a]/25 bg-[#09160d] p-7 text-[#f7f3da] sm:grid-cols-2 lg:grid-cols-4">
           {METRICS.map((item) => (
             <div key={item.value} className="space-y-1">
-              <p className="text-2xl font-bold tracking-tight text-[#dad7ce] sm:text-3xl">
+              <p className="text-2xl font-bold tracking-tight text-[#e8cd8b] sm:text-3xl">
                 {item.value}
               </p>
-              <p className="text-xs leading-relaxed text-[#a1b18c]">
+              <p className="text-xs leading-relaxed text-[#b9c6a3]">
                 {item.label}
               </p>
             </div>
@@ -78,7 +78,7 @@ export default function AboutPage() {
 
         {/* Company Story Grid */}
         <section className="mt-14 grid items-center gap-10 lg:grid-cols-12">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#304e42]/15 bg-[#304e42] shadow-md lg:col-span-6">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#14230d]/10 bg-[#09160d] shadow-md lg:col-span-6">
             <Image
               src="/images/craft-kiln.webp"
               alt="Bamu pinewood kiln bamboo salt roasting house"
@@ -89,21 +89,21 @@ export default function AboutPage() {
           </div>
 
           <div className="space-y-5 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#52805a]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#3d6a22]">
               <Award className="h-4 w-4" />
               Who We Are
             </div>
-            <h2 className="text-3xl font-semibold tracking-tight text-[#304e42]">
+            <h2 className="text-3xl font-semibold tracking-tight text-[#14230d]">
               Patient Craftsmanship Guided by Fire, Clay, and Time
             </h2>
-            <p className="text-sm leading-relaxed text-[#355a42] sm:text-base">
+            <p className="text-sm leading-relaxed text-[#425537] sm:text-base">
               Founded around traditional bamboo forests and solar salt pans,
               Bamu preserves the authentic multi-firing method known as Jugyeom.
               Sun-dried West Sea crystals cured for 36 months are packed tightly
               into hollow wild bamboo, sealed with red Hwangto mountain clay,
               and roasted repeatedly inside pinewood kilns.
             </p>
-            <p className="text-sm leading-relaxed text-[#355a42] sm:text-base">
+            <p className="text-sm leading-relaxed text-[#425537] sm:text-base">
               Whether crafted for everyday seasoning (3X and 6X) or pushed past
               1,350°C–1,500°C into molten amethyst-purple fusion (9X and 12X),
               every crystal is inspected and milled cleanly into both{" "}
@@ -114,14 +114,14 @@ export default function AboutPage() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/craft"
-                className="inline-flex items-center gap-2 rounded-full bg-[#304e42] px-6 py-3 text-xs font-semibold text-[#f4f3ee] transition-colors hover:bg-[#355a42]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#09160d] px-6 py-3 text-xs font-semibold text-[#e8cd8b] transition-colors hover:bg-[#1a3720]"
               >
                 Explore Our 9-Stage Craft
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href="/insights"
-                className="inline-flex items-center gap-2 rounded-full border border-[#304e42]/20 px-6 py-3 text-xs font-semibold text-[#304e42] transition-colors hover:border-[#52805a]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#14230d]/20 px-6 py-3 text-xs font-semibold text-[#14230d] transition-colors hover:border-[#4c881c]"
               >
                 Read Kiln Research Insights
               </Link>
@@ -134,10 +134,10 @@ export default function AboutPage() {
         {/* Four Company Pillars */}
         <section>
           <div className="mb-8 max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#52805a]">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3d6a22]">
               Operating Principles
             </span>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#304e42] sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#14230d] sm:text-3xl">
               Four Standards Behind Every Jar
             </h2>
           </div>
@@ -148,15 +148,15 @@ export default function AboutPage() {
               return (
                 <div
                   key={pillar.title}
-                  className="rounded-3xl border border-[#304e42]/12 bg-white p-7 shadow-xs"
+                  className="rounded-3xl border border-[#14230d]/10 bg-white p-7 shadow-xs"
                 >
-                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#304e42] text-[#dad7ce]">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#09160d] text-[#e8cd8b]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="text-lg font-semibold text-[#304e42]">
+                  <h3 className="text-lg font-semibold text-[#14230d]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#355a42]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#4c5d41]">
                     {pillar.body}
                   </p>
                 </div>
@@ -166,9 +166,9 @@ export default function AboutPage() {
         </section>
 
         {/* Bottom CTA */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#a1b18c]/35 bg-[#304e42] p-8 text-[#f4f3ee] sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#d8b36a]/30 bg-[#09160d] p-8 text-[#f7f3da] sm:flex-row sm:items-center">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#a1b18c]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#e8cd8b]">
               <CheckCircle2 className="h-4 w-4" />
               Retail & Trade Partnerships
             </div>
@@ -179,14 +179,14 @@ export default function AboutPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/shop"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#dad7ce] px-6 py-3 text-sm font-semibold text-[#304e42] transition-colors hover:bg-[#a1b18c]"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#e8cd8b] px-6 py-3 text-sm font-semibold text-[#09160d] transition-colors hover:bg-[#cbe970]"
             >
               Visit Shop
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/inquiry"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#dad7ce]/35 px-6 py-3 text-sm font-semibold text-[#f4f3ee] transition-colors hover:bg-white/10"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#e8cd8b]/35 px-6 py-3 text-sm font-semibold text-[#f7f3da] transition-colors hover:bg-white/10"
             >
               <Calendar className="h-4 w-4" />
               Book Consultation

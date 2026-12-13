@@ -151,16 +151,16 @@ export default function HomeExperience() {
       )}
 
       <div
-        className={`site-main-shell relative min-h-screen bg-[#304e42] text-white transition-opacity duration-700 ease-out ${
+        className={`site-main-shell relative min-h-screen bg-[#2f3e2b] text-white transition-opacity duration-700 ease-out ${
           revealed ? "opacity-100" : "opacity-0"
         }`}
       >
         <HeroNavbar onReplayIntro={handleReplay} />
 
         {/* Foreground Curtain Wrapper (z-10) ending cleanly at FAQs to reveal Footer behind */}
-        <div className="relative z-10 bg-[#f4f3ee] shadow-[0_24px_60px_rgba(30,51,42,0.4)]">
+        <div className="relative z-10 bg-[#faf8f0] shadow-[0_24px_60px_rgba(0,0,0,0.4)]">
           {/* 310vh Scroll Stage for calm, unhurried Hero -> About transition */}
-          <div ref={scrollContainerRef} className="relative h-[310vh] bg-[#1e332a]">
+          <div ref={scrollContainerRef} className="relative h-[310vh] bg-[#0c0805]">
             <div className="sticky top-0 h-screen w-full overflow-hidden">
               {/* Looping Furnace Background Video */}
               <video
@@ -190,7 +190,7 @@ export default function HomeExperience() {
               {/* Scroll-driven darkening layer */}
               <div
                 ref={dimLayerRef}
-                className="pointer-events-none absolute inset-0 bg-[#1e332a] will-change-[opacity]"
+                className="pointer-events-none absolute inset-0 bg-[#080905] will-change-[opacity]"
                 style={{ opacity: 0.18 }}
               />
 
@@ -210,10 +210,10 @@ export default function HomeExperience() {
                     href="/shop"
                     className="group inline-flex w-fit items-stretch shadow-2xl"
                   >
-                    <span className="flex items-center bg-[#dad7ce] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#304e42] transition-colors group-hover:bg-[#f4f3ee] sm:px-7">
+                    <span className="flex items-center bg-[#f6efcb] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#0c1907] transition-colors group-hover:bg-white sm:px-7">
                       Explore Collection
                     </span>
-                    <span className="flex items-center justify-center border border-l-0 border-[#dad7ce]/45 bg-[#304e42]/90 px-4 py-4 text-[#f4f3ee] backdrop-blur-xs transition-colors group-hover:bg-[#355a42]">
+                    <span className="flex items-center justify-center border border-l-0 border-[#f6efcb]/40 bg-[#0c1907]/85 px-4 py-4 text-[#f6efcb] backdrop-blur-xs transition-colors group-hover:bg-[#193310]">
                       <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </Link>

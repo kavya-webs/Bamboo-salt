@@ -74,10 +74,10 @@ export default async function InsightArticlePage({
       />
 
       <main className="mx-auto w-full max-w-4xl flex-1 px-5 py-12 sm:px-8 sm:py-16">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#304e42]/12 pb-5 text-xs text-[#355a42]">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#14230d]/10 pb-5 text-xs text-[#4c5d41]">
           <Link
             href="/insights"
-            className="inline-flex items-center gap-1.5 font-semibold text-[#304e42] hover:text-[#52805a]"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#2d5318] hover:text-[#09160d]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             All Insights
@@ -94,7 +94,7 @@ export default async function InsightArticlePage({
           </div>
         </div>
 
-        <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-3xl border border-[#304e42]/12 bg-[#304e42] shadow-md">
+        <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-3xl border border-[#14230d]/10 bg-[#09160d] shadow-md">
           <Image
             src={article.image}
             alt={article.title}
@@ -107,13 +107,13 @@ export default async function InsightArticlePage({
         <div className="space-y-9">
           {article.sections.map((section) => (
             <section key={section.heading} className="space-y-3">
-              <h2 className="text-2xl font-semibold tracking-tight text-[#304e42]">
+              <h2 className="text-2xl font-semibold tracking-tight text-[#14230d]">
                 {section.heading}
               </h2>
               {section.paragraphs.map((p, idx) => (
                 <p
                   key={idx}
-                  className="text-base leading-relaxed text-[#355a42]"
+                  className="text-base leading-relaxed text-[#394b31]"
                 >
                   {p}
                 </p>
@@ -129,7 +129,7 @@ export default async function InsightArticlePage({
           {article.keywords.map((kw) => (
             <span
               key={kw}
-              className="rounded-full border border-[#304e42]/15 bg-white px-3 py-1 text-xs font-medium text-[#355a42]"
+              className="rounded-full border border-[#14230d]/12 bg-white px-3 py-1 text-xs font-medium text-[#4c5d41]"
             >
               #{kw}
             </span>
@@ -137,14 +137,14 @@ export default async function InsightArticlePage({
         </div>
 
         {relatedProduct && (
-          <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#a1b18c]/35 bg-[#304e42] p-7 text-[#f4f3ee] sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#d8b36a]/30 bg-[#09160d] p-7 text-[#f7f3da] sm:flex-row sm:items-center">
             <div className="space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#a1b18c]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#e8cd8b]">
                 <Sparkles className="h-3.5 w-3.5" />
                 Featured Roast
               </span>
               <h3 className="text-xl font-semibold">{relatedProduct.name}</h3>
-              <p className="max-w-lg text-xs text-[#dad7ce]">
+              <p className="max-w-lg text-xs text-[#b9c6a3]">
                 {relatedProduct.subtitle} &bull; {relatedProduct.peakTemp} Kiln
                 &bull; Available in Powder &amp; Granules
               </p>
@@ -152,7 +152,7 @@ export default async function InsightArticlePage({
 
             <Link
               href={`/products/${relatedProduct.slug}`}
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#dad7ce] px-5 py-3 text-sm font-semibold text-[#304e42] transition-colors hover:bg-[#a1b18c]"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#e8cd8b] px-5 py-3 text-sm font-semibold text-[#09160d] transition-colors hover:bg-[#cbe970]"
             >
               Explore {relatedProduct.roastLevel}X Roast
               <ArrowRight className="h-4 w-4" />

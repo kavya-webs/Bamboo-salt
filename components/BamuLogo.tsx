@@ -26,7 +26,7 @@ export default function BamuLogo({
           className="h-16 w-auto object-contain sm:h-24 md:h-28"
         />
         <span
-          className="font-bold leading-none tracking-[-0.03em] text-[#dad7ce]"
+          className="font-bold leading-none tracking-[-0.03em] text-[#f6efcb]"
           style={{ fontSize: "clamp(3rem, 7vw, 5.5rem)" }}
         >
           Bamu
@@ -52,7 +52,7 @@ export default function BamuLogo({
       />
       <span
         className={`text-xl font-bold leading-none tracking-[-0.03em] sm:text-2xl ${
-          isDarkTone ? "text-[#304e42]" : "text-[#f4f3ee]"
+          isDarkTone ? "text-[#0d1e12]" : "text-[#f6efcb]"
         }`}
       >
         Bamu
