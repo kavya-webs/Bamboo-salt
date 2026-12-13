@@ -40,22 +40,22 @@ export default function RevealFooter() {
   };
 
   return (
-    <footer className="sticky bottom-0 z-0 overflow-hidden bg-[#263623] text-[#e8ece1]">
+    <footer className="sticky bottom-0 z-0 overflow-hidden bg-[#304e42] text-[#dad7ce]">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col px-6 pb-20 pt-12 sm:px-10 sm:pt-16 md:pb-4">
         {/* Mobile Giant Brand Wordmark at Top (matches mobile screenshot) */}
         <div className="mb-10 select-none text-center md:hidden">
-          <span className="block font-black leading-[0.85] tracking-[-0.04em] text-[#607259]/75 text-[22vw]">
+          <span className="block font-black leading-[0.85] tracking-[-0.04em] text-[#52805a]/55 text-[22vw]">
             BAMU
           </span>
         </div>
 
         {/* Newsletter — Desktop Top-Left / Mobile Below Links */}
         <div className="order-3 mt-10 md:order-1 md:mb-14 md:mt-0">
-          <p className="mb-3 text-sm font-medium text-[#f1f4ea]">
+          <p className="mb-3 text-sm font-medium text-[#f4f3ee]">
             Subscribe to our newsletter
           </p>
           {subscribed ? (
-            <p className="text-sm font-medium text-[#cbe970]">
+            <p className="text-sm font-medium text-[#a1b18c]">
               Thank you for joining the Bamu kiln journal.
             </p>
           ) : (
@@ -69,11 +69,11 @@ export default function RevealFooter() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="guest@example.com"
-                className="w-full border border-white/25 bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/50 outline-none focus:border-[#cbe970]"
+                className="w-full border border-[#dad7ce]/30 bg-transparent px-4 py-3 text-sm text-[#f4f3ee] placeholder:text-[#dad7ce]/55 outline-none focus:border-[#a1b18c]"
               />
               <button
                 type="submit"
-                className="shrink-0 cursor-pointer bg-[#61735a] px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#73886b]"
+                className="shrink-0 cursor-pointer bg-[#52805a] px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#f4f3ee] transition-colors hover:bg-[#355a42]"
               >
                 Subscribe
               </button>
@@ -81,18 +81,18 @@ export default function RevealFooter() {
           )}
         </div>
 
-        {/* 3 Link Columns (Mobile: Navigation + Social 2-col, Utilities below; Desktop: 3 cols) */}
+        {/* 3 Link Columns (Mobile: Navigation + Connect 2-col, Roasts below; Desktop: 3 cols) */}
         <div className="order-2 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 md:gap-12">
           <div>
-            <h3 className="border-b border-white/20 pb-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+            <h3 className="border-b border-[#dad7ce]/25 pb-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#f4f3ee]">
               Navigation
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#dce2d4]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#dad7ce]">
               {NAV_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="transition-colors hover:text-[#cbe970]"
+                    className="transition-colors hover:text-[#a1b18c]"
                   >
                     {item.label}
                   </Link>
@@ -102,15 +102,15 @@ export default function RevealFooter() {
           </div>
 
           <div className="order-3 col-span-2 md:order-2 md:col-span-1">
-            <h3 className="border-b border-white/20 pb-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+            <h3 className="border-b border-[#dad7ce]/25 pb-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#f4f3ee]">
               Roasts
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#dce2d4]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#dad7ce]">
               {PRODUCT_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="transition-colors hover:text-[#cbe970]"
+                    className="transition-colors hover:text-[#a1b18c]"
                   >
                     {item.label}
                   </Link>
@@ -120,10 +120,10 @@ export default function RevealFooter() {
           </div>
 
           <div className="order-2 md:order-3">
-            <h3 className="border-b border-white/20 pb-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+            <h3 className="border-b border-[#dad7ce]/25 pb-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#f4f3ee]">
               Connect
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#dce2d4]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#dad7ce]">
               {SOCIAL_LINKS.map((item) => (
                 <li key={item.label}>
                   {item.external ? (
@@ -131,14 +131,14 @@ export default function RevealFooter() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="transition-colors hover:text-[#cbe970]"
+                      className="transition-colors hover:text-[#a1b18c]"
                     >
                       {item.label}
                     </a>
                   ) : (
                     <Link
                       href={item.href}
-                      className="transition-colors hover:text-[#cbe970]"
+                      className="transition-colors hover:text-[#a1b18c]"
                     >
                       {item.label}
                     </Link>
@@ -150,13 +150,13 @@ export default function RevealFooter() {
         </div>
 
         {/* Mobile Copyright */}
-        <p className="order-4 mt-10 text-center text-xs text-[#b8c3b1] md:hidden">
+        <p className="order-4 mt-10 text-center text-xs text-[#a1b18c] md:hidden">
           Copyright &copy; 2026 Bamu. All Rights Reserved.
         </p>
 
         {/* Desktop Giant Edge-to-Edge BAMU Wordmark (matches desktop screenshot) */}
         <div className="order-4 mt-10 hidden select-none overflow-hidden md:block">
-          <span className="block text-center font-black leading-[0.82] tracking-[-0.04em] text-[#5e7057]/75 text-[23vw]">
+          <span className="block text-center font-black leading-[0.82] tracking-[-0.04em] text-[#52805a]/55 text-[23vw]">
             BAMU
           </span>
         </div>

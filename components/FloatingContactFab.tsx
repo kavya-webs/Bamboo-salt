@@ -44,7 +44,7 @@ export default function FloatingContactFab() {
       href: CONTACT_CONFIG.emailHref,
       external: false,
       icon: Mail,
-      iconBg: "bg-[#cbe970] text-[#0c1907]",
+      iconBg: "bg-[#a1b18c] text-[#304e42]",
     },
     {
       label: "Call",
@@ -52,7 +52,7 @@ export default function FloatingContactFab() {
       href: CONTACT_CONFIG.phoneHref,
       external: false,
       icon: Phone,
-      iconBg: "bg-[#f6efcb] text-[#0c1907]",
+      iconBg: "bg-[#dad7ce] text-[#304e42]",
     },
   ];
 
@@ -65,7 +65,7 @@ export default function FloatingContactFab() {
         <div
           role="menu"
           aria-label="Quick contact options"
-          className="flex flex-col gap-2 rounded-2xl border border-[#cbe970]/25 bg-[#0c1907]/95 p-2.5 text-[#f7f3da] shadow-2xl backdrop-blur-md"
+          className="flex flex-col gap-2 rounded-2xl border border-[#a1b18c]/35 bg-[#304e42]/95 p-2.5 text-[#f4f3ee] shadow-2xl backdrop-blur-md"
         >
           {actions.map((item) => {
             const Icon = item.icon;
@@ -77,7 +77,7 @@ export default function FloatingContactFab() {
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noopener noreferrer" : undefined}
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-[#193310]"
+                className="flex items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-[#355a42]"
               >
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${item.iconBg}`}
@@ -85,10 +85,10 @@ export default function FloatingContactFab() {
                   <Icon className="h-4 w-4" />
                 </span>
                 <span className="pr-2">
-                  <span className="block text-xs font-semibold text-[#f7f3da]">
+                  <span className="block text-xs font-semibold text-[#f4f3ee]">
                     {item.label}
                   </span>
-                  <span className="block text-[11px] text-[#b9c6a3]">
+                  <span className="block text-[11px] text-[#dad7ce]">
                     {item.sub}
                   </span>
                 </span>
@@ -103,9 +103,9 @@ export default function FloatingContactFab() {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={open ? "Close contact menu" : "Connect with Bamu"}
-        className="inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-[#cbe970]/45 bg-[#0c1907] px-4 py-3 text-xs font-semibold text-[#f6efcb] shadow-xl transition-all hover:border-[#cbe970] hover:bg-[#162d0d] active:scale-95 sm:text-sm"
+        className="inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-[#a1b18c]/45 bg-[#304e42] px-4 py-3 text-xs font-semibold text-[#f4f3ee] shadow-xl transition-all hover:border-[#dad7ce] hover:bg-[#355a42] active:scale-95 sm:text-sm"
       >
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#cbe970] text-[#0c1907]">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#dad7ce] text-[#304e42]">
           {open ? (
             <X className="h-3.5 w-3.5" />
           ) : (

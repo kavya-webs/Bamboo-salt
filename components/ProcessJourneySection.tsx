@@ -118,22 +118,22 @@ export default function ProcessJourneySection() {
     <section
       ref={sectionRef}
       id="process"
-      className="relative overflow-hidden border-t border-white/10 bg-[#080905] pb-20 pt-20 text-white sm:pt-32"
+      className="relative overflow-hidden border-t border-[#dad7ce]/15 bg-[#1e332a] pb-20 pt-20 text-[#f4f3ee] sm:pt-32"
     >
       {/* Ambient Bamboo & Salt Background Motifs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
+          className="absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full opacity-30 blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(215,181,109,0.22) 0%, rgba(12,25,7,0) 70%)",
+              "radial-gradient(circle, rgba(161,177,140,0.28) 0%, rgba(48,78,66,0) 70%)",
           }}
         />
 
         {/* Floating Bamboo Leaf Sprigs (Desktop) */}
         <svg
           viewBox="0 0 120 180"
-          className="animate-bamboo-sway absolute left-3 top-[16%] hidden h-36 w-24 text-[#cbe970]/20 lg:block"
+          className="animate-bamboo-sway absolute left-3 top-[16%] hidden h-36 w-24 text-[#a1b18c]/25 lg:block"
         >
           <path
             d="M15,165 Q45,90 80,15"
@@ -157,7 +157,7 @@ export default function ProcessJourneySection() {
 
         <svg
           viewBox="0 0 120 180"
-          className="animate-bamboo-sway absolute right-4 top-[52%] hidden h-40 w-24 text-[#d7b56d]/20 lg:block"
+          className="animate-bamboo-sway absolute right-4 top-[52%] hidden h-40 w-24 text-[#dad7ce]/20 lg:block"
           style={{ animationDelay: "1.6s" }}
         >
           <path
@@ -179,7 +179,7 @@ export default function ProcessJourneySection() {
         {/* Floating Faceted Salt Crystals */}
         <svg
           viewBox="0 0 64 64"
-          className="animate-crystal-float absolute right-10 top-[14%] hidden h-10 w-10 text-[#f6efcb]/25 md:block"
+          className="animate-crystal-float absolute right-10 top-[14%] hidden h-10 w-10 text-[#dad7ce]/30 md:block"
         >
           <polygon
             points="32,4 56,22 48,56 16,56 8,22"
@@ -205,7 +205,7 @@ export default function ProcessJourneySection() {
 
         <svg
           viewBox="0 0 64 64"
-          className="animate-crystal-float absolute left-10 top-[74%] hidden h-12 w-12 text-[#a87cc3]/30 md:block"
+          className="animate-crystal-float absolute left-10 top-[74%] hidden h-12 w-12 text-[#a1b18c]/35 md:block"
           style={{ animationDelay: "1.2s" }}
         >
           <polygon
@@ -227,27 +227,27 @@ export default function ProcessJourneySection() {
       <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-6">
         {/* Top vertical dashed stem on mobile matching reference */}
         <div className="mx-auto mb-5 flex flex-col items-center md:hidden">
-          <span className="h-8 border-l border-dashed border-[#d7b56d]/45" />
-          <span className="mt-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#d7b56d]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#d7b56d]" />
+          <span className="h-8 border-l border-dashed border-[#a1b18c]/45" />
+          <span className="mt-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#a1b18c]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#a1b18c]" />
           </span>
         </div>
 
-        <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.24em] text-[#d7b56d]">
+        <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.24em] text-[#a1b18c]">
           <span>02</span>
-          <span className="h-1 w-1 rounded-full bg-[#d7b56d]" />
+          <span className="h-1 w-1 rounded-full bg-[#a1b18c]" />
           <span>Process</span>
         </div>
-        <h2 className="mt-4 text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+        <h2 className="mt-4 text-4xl font-medium leading-[1.1] tracking-tight text-[#f4f3ee] sm:text-5xl lg:text-[3.5rem]">
           How 9X Bamboo Salt Moves
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#a8ad9d] sm:text-base">
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#dad7ce]/85 sm:text-base">
           Five stages of sea, wild bamboo, red mountain clay, and 1,500°C
           pinewood fire.
         </p>
 
         {/* Starting Crest Badge (Desktop) */}
-        <div className="mx-auto mt-10 hidden h-14 w-14 items-center justify-center rounded-full border border-[#d7b56d]/45 bg-[#18170f] text-[#d7b56d] shadow-[0_0_28px_rgba(215,181,109,0.22)] md:flex">
+        <div className="mx-auto mt-10 hidden h-14 w-14 items-center justify-center rounded-full border border-[#a1b18c]/45 bg-[#304e42] text-[#dad7ce] shadow-[0_0_28px_rgba(161,177,140,0.28)] md:flex">
           <Leaf className="h-5 w-5" />
         </div>
       </div>
@@ -263,19 +263,19 @@ export default function ProcessJourneySection() {
           className="pointer-events-none absolute bottom-6 left-9 top-2 w-px md:hidden"
         >
           {/* Faint dashed guide rail */}
-          <div className="absolute inset-0 border-l border-dashed border-[#d7b56d]/30" />
+          <div className="absolute inset-0 border-l border-dashed border-[#a1b18c]/35" />
 
-          {/* Scroll-drawn solid glowing golden rail */}
+          {/* Scroll-drawn solid glowing rail */}
           <div
             ref={mobileLineRef}
-            className="absolute left-0 top-0 w-[2px] -translate-x-[0.5px] bg-[#d7b56d] shadow-[0_0_10px_rgba(215,181,109,0.6)]"
+            className="absolute left-0 top-0 w-[2px] -translate-x-[0.5px] bg-[#a1b18c] shadow-[0_0_10px_rgba(161,177,140,0.65)]"
             style={{ height: "0%" }}
           />
 
           {/* Mobile Traveling Circular Crest Badge */}
           <div
             ref={mobileTravelerRef}
-            className="absolute left-0 z-20 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#f6efcb]/80 bg-[#d7b56d] text-[#14130a] shadow-[0_0_22px_rgba(215,181,109,0.65)]"
+            className="absolute left-0 z-20 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#dad7ce]/80 bg-[#a1b18c] text-[#304e42] shadow-[0_0_22px_rgba(161,177,140,0.65)]"
             style={{ top: "0%" }}
           >
             <MobileActiveIcon className="h-4 w-4" />
@@ -292,7 +292,7 @@ export default function ProcessJourneySection() {
           <path
             d={JOURNEY_PATH_D}
             fill="none"
-            stroke="rgba(215, 181, 109, 0.22)"
+            stroke="rgba(161, 177, 140, 0.25)"
             strokeWidth="2"
             strokeDasharray="6 8"
           />
@@ -300,11 +300,11 @@ export default function ProcessJourneySection() {
             ref={activePathRef}
             d={JOURNEY_PATH_D}
             fill="none"
-            stroke="#d7b56d"
+            stroke="#a1b18c"
             strokeWidth="2.5"
             strokeLinecap="round"
             style={{
-              filter: "drop-shadow(0 0 8px rgba(215,181,109,0.45))",
+              filter: "drop-shadow(0 0 8px rgba(161,177,140,0.5))",
             }}
           />
         </svg>
@@ -313,10 +313,10 @@ export default function ProcessJourneySection() {
         <div
           ref={travelerRef}
           aria-hidden="true"
-          className="pointer-events-none absolute z-20 hidden h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#f6efcb]/70 bg-[#1c190f] text-[#f6efcb] shadow-[0_0_24px_rgba(215,181,109,0.55)] md:flex"
+          className="pointer-events-none absolute z-20 hidden h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#dad7ce]/75 bg-[#304e42] text-[#dad7ce] shadow-[0_0_24px_rgba(161,177,140,0.55)] md:flex"
           style={{ left: "50%", top: "1.36%" }}
         >
-          <span className="h-2.5 w-2.5 rounded-full bg-[#cbe970] shadow-[0_0_10px_#cbe970]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#dad7ce] shadow-[0_0_10px_#dad7ce]" />
         </div>
 
         {/* Desktop Station Rings anchored along S-Curve */}
@@ -330,8 +330,8 @@ export default function ProcessJourneySection() {
               aria-hidden="true"
               className={`pointer-events-none absolute z-10 hidden h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-all duration-500 md:flex ${
                 reached
-                  ? "scale-105 border-[#d7b56d] bg-[#1a180d] text-[#d7b56d] shadow-[0_0_22px_rgba(215,181,109,0.4)]"
-                  : "scale-95 border-white/15 bg-[#0e100b] text-white/30"
+                  ? "scale-105 border-[#a1b18c] bg-[#304e42] text-[#dad7ce] shadow-[0_0_22px_rgba(161,177,140,0.45)]"
+                  : "scale-95 border-[#dad7ce]/20 bg-[#253b32] text-[#dad7ce]/35"
               }`}
               style={{ left: `${node.xPct}%`, top: `${node.yPct}%` }}
             >
@@ -379,8 +379,8 @@ export default function ProcessJourneySection() {
                       aria-hidden="true"
                       className={`absolute -left-8 top-1.5 flex h-3 w-3 -translate-x-1/2 items-center justify-center rounded-full border transition-all duration-300 md:hidden ${
                         isActive
-                          ? "border-[#d7b56d] bg-[#d7b56d] shadow-[0_0_10px_rgba(215,181,109,0.8)]"
-                          : "border-[#d7b56d]/40 bg-[#080905]"
+                          ? "border-[#a1b18c] bg-[#a1b18c] shadow-[0_0_10px_rgba(161,177,140,0.8)]"
+                          : "border-[#a1b18c]/40 bg-[#1e332a]"
                       }`}
                     />
 
@@ -389,23 +389,23 @@ export default function ProcessJourneySection() {
                         isTextLeft ? "md:justify-start" : "md:justify-end"
                       }`}
                     >
-                      <span className="text-xs font-semibold tracking-[0.2em] text-[#d7b56d] tabular-nums">
+                      <span className="text-xs font-semibold tracking-[0.2em] text-[#a1b18c] tabular-nums">
                         {item.step}
                       </span>
-                      <span className="text-[11px] font-medium uppercase tracking-wider text-[#9ba889]">
+                      <span className="text-[11px] font-medium uppercase tracking-wider text-[#dad7ce]/75">
                         {item.meta}
                       </span>
                     </div>
 
-                    <h3 className="text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
+                    <h3 className="text-3xl font-medium tracking-tight text-[#f4f3ee] sm:text-4xl lg:text-[2.65rem]">
                       {item.title}
                     </h3>
 
-                    <p className="text-xs font-medium text-[#cbe970]/90">
+                    <p className="text-xs font-medium text-[#a1b18c]">
                       {item.subtitle}
                     </p>
 
-                    <p className="text-sm leading-relaxed text-[#b5baa8]">
+                    <p className="text-sm leading-relaxed text-[#dad7ce]/90">
                       {item.description}
                     </p>
                   </div>
@@ -421,7 +421,7 @@ export default function ProcessJourneySection() {
                     <div
                       className={`group relative aspect-[16/10] overflow-hidden rounded-2xl border transition-all duration-700 ${
                         isActive
-                          ? "scale-100 border-[#d7b56d]/35 shadow-[0_18px_50px_rgba(0,0,0,0.65)]"
+                          ? "scale-100 border-[#a1b18c]/40 shadow-[0_18px_50px_rgba(0,0,0,0.55)]"
                           : "scale-[0.98] border-white/15 md:scale-[0.96] md:border-white/10"
                       }`}
                     >
@@ -432,7 +432,7 @@ export default function ProcessJourneySection() {
                         sizes="(max-width: 768px) 90vw, 34vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1e332a]/50 via-transparent to-transparent" />
                     </div>
                   </div>
                 </div>
@@ -443,37 +443,37 @@ export default function ProcessJourneySection() {
       </div>
 
       {/* Kinetic Journey Marquee */}
-      <div className="relative mt-20 overflow-hidden border-y border-white/10 py-6">
-        <div className="animate-journey-marquee flex w-max items-center gap-10 whitespace-nowrap text-3xl font-normal tracking-tight text-white/90 sm:text-5xl">
+      <div className="relative mt-20 overflow-hidden border-y border-[#dad7ce]/15 py-6">
+        <div className="animate-journey-marquee flex w-max items-center gap-10 whitespace-nowrap text-3xl font-normal tracking-tight text-[#f4f3ee]/90 sm:text-5xl">
           <span>From sea to sacred purple</span>
-          <span className="text-[#d7b56d]">→</span>
+          <span className="text-[#a1b18c]">→</span>
           <span>Nine times pinewood fired</span>
-          <span className="text-[#d7b56d]">→</span>
+          <span className="text-[#a1b18c]">→</span>
           <span>Pure alkaline mineral vitality</span>
-          <span className="text-[#d7b56d]">→</span>
+          <span className="text-[#a1b18c]">→</span>
           <span>From sea to sacred purple</span>
-          <span className="text-[#d7b56d]">→</span>
+          <span className="text-[#a1b18c]">→</span>
           <span>Nine times pinewood fired</span>
-          <span className="text-[#d7b56d]">→</span>
+          <span className="text-[#a1b18c]">→</span>
           <span>Pure alkaline mineral vitality</span>
-          <span className="text-[#d7b56d]">→</span>
+          <span className="text-[#a1b18c]">→</span>
         </div>
       </div>
 
       {/* Bottom CTA into Shop */}
       <div className="mx-auto mt-14 flex max-w-4xl flex-col items-center justify-center gap-4 px-6 text-center">
-        <p className="text-sm text-[#a8ad9d]">
-          Experience 3X, 6X, and Master 9X Roasted Bamboo Salt in Powder or
+        <p className="text-sm text-[#dad7ce]/85">
+          Experience 3X, 6X, 9X, and 12X Roasted Bamboo Salt in Powder or
           Granules.
         </p>
         <Link
           href="/shop"
           className="group inline-flex items-stretch shadow-2xl"
         >
-          <span className="flex items-center bg-[#f6efcb] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#0c1907] transition-colors group-hover:bg-white">
+          <span className="flex items-center bg-[#dad7ce] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#304e42] transition-colors group-hover:bg-[#f4f3ee]">
             Explore Collection
           </span>
-          <span className="flex items-center justify-center border border-l-0 border-[#f6efcb]/40 bg-[#15240d] px-4 py-3.5 text-[#f6efcb] transition-colors group-hover:bg-[#223915]">
+          <span className="flex items-center justify-center border border-l-0 border-[#dad7ce]/40 bg-[#355a42] px-4 py-3.5 text-[#f4f3ee] transition-colors group-hover:bg-[#52805a]">
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </Link>

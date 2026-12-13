@@ -80,7 +80,7 @@ function GalleryLoopStrip({
             {images.map((img, idx) => (
               <div
                 key={`${prefix}-${dup}-${idx}`}
-                className={`relative aspect-[16/10] shrink-0 overflow-hidden bg-[#0c1907] ${cardWidthClass}`}
+                className={`relative aspect-[16/10] shrink-0 overflow-hidden bg-[#304e42] ${cardWidthClass}`}
               >
                 <Image
                   src={img.src}
@@ -102,7 +102,7 @@ export default function GalleryWallSection() {
   return (
     <section
       id="gallery"
-      className="scroll-mt-20 overflow-hidden bg-[#faf8f0] py-16 text-[#14230d] sm:py-24"
+      className="scroll-mt-20 overflow-hidden bg-[#f4f3ee] py-16 text-[#304e42] sm:py-24"
     >
       {/* Row 1: Top Horizontal Photo Strip (continuous right-to-left loop) */}
       <GalleryLoopStrip
@@ -112,10 +112,10 @@ export default function GalleryWallSection() {
         prefix="top"
       />
 
-      {/* Row 2: Middle Feature Band (Left Photo | Center Sand Title Card | Right Photo) */}
+      {/* Row 2: Middle Feature Band (Left Photo | Center Stone Title Card | Right Photo) */}
       <div className="my-3.5 grid gap-3.5 sm:my-5 sm:gap-5 md:grid-cols-12">
         {/* Left Feature Photo (desktop) */}
-        <div className="relative hidden aspect-[4/3] overflow-hidden bg-[#0c1907] md:col-span-4 md:block md:aspect-auto md:min-h-[340px] lg:min-h-[400px]">
+        <div className="relative hidden aspect-[4/3] overflow-hidden bg-[#304e42] md:col-span-4 md:block md:aspect-auto md:min-h-[340px] lg:min-h-[400px]">
           <Image
             src="/images/forest-backdrop.webp"
             alt="Sunbeams shining through Bamu emerald bamboo grove"
@@ -125,19 +125,18 @@ export default function GalleryWallSection() {
           />
         </div>
 
-        {/* Center Warm Sand Title Card (full-width on mobile, center column on desktop) */}
-        <div className="relative flex min-h-[320px] items-center justify-center bg-[#ebe3c9] px-8 py-20 text-center sm:min-h-[360px] md:col-span-4 lg:min-h-[400px]">
-          {/* Subtle corner notches matching reference wall card */}
-          <span className="pointer-events-none absolute left-3 top-3 h-2 w-2 rounded-full bg-[#faf8f0]" />
-          <span className="pointer-events-none absolute right-3 top-3 h-2 w-2 rounded-full bg-[#faf8f0]" />
-          <span className="pointer-events-none absolute bottom-3 left-3 h-2 w-2 rounded-full bg-[#faf8f0]" />
-          <span className="pointer-events-none absolute bottom-3 right-3 h-2 w-2 rounded-full bg-[#faf8f0]" />
+        {/* Center Mineral Stone Title Card (#dad7ce) */}
+        <div className="relative flex min-h-[320px] items-center justify-center bg-[#dad7ce] px-8 py-20 text-center sm:min-h-[360px] md:col-span-4 lg:min-h-[400px]">
+          <span className="pointer-events-none absolute left-3 top-3 h-2 w-2 rounded-full bg-[#f4f3ee]" />
+          <span className="pointer-events-none absolute right-3 top-3 h-2 w-2 rounded-full bg-[#f4f3ee]" />
+          <span className="pointer-events-none absolute bottom-3 left-3 h-2 w-2 rounded-full bg-[#f4f3ee]" />
+          <span className="pointer-events-none absolute bottom-3 right-3 h-2 w-2 rounded-full bg-[#f4f3ee]" />
 
           <div className="space-y-3">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.24em] text-[#4c6930]">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.24em] text-[#355a42]">
               Bamu Gallery
             </span>
-            <h2 className="text-3xl font-normal leading-[1.16] tracking-tight text-[#14230d] sm:text-4xl">
+            <h2 className="text-3xl font-normal leading-[1.16] tracking-tight text-[#304e42] sm:text-4xl">
               A Living Wall
               <br />
               of Bamboo &amp; Fire
@@ -146,7 +145,7 @@ export default function GalleryWallSection() {
         </div>
 
         {/* Right Feature Photo (desktop) */}
-        <div className="relative hidden aspect-[4/3] overflow-hidden bg-[#0c1907] md:col-span-4 md:block md:aspect-auto md:min-h-[340px] lg:min-h-[400px]">
+        <div className="relative hidden aspect-[4/3] overflow-hidden bg-[#304e42] md:col-span-4 md:block md:aspect-auto md:min-h-[340px] lg:min-h-[400px]">
           <Image
             src="/images/craft-kiln.webp"
             alt="Roasting bamboo salt cylinders inside a pinewood kiln"

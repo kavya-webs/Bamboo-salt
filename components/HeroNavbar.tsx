@@ -101,15 +101,15 @@ export default function HeroNavbar({
         }`}
       >
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-4 py-4 sm:px-6 md:px-8 lg:px-10 lg:py-5">
-          {/* Brand Logo (frosted dark pill only when scrolled over light pages) */}
+          {/* Brand Logo (frosted pine pill only when scrolled over light pages) */}
           <Link
             href="/"
             className={`inline-flex shrink-0 items-center gap-2 rounded-full transition-all duration-300 hover:opacity-90 ${
               scrolled
-                ? "border border-[#d8b36a]/20 bg-[#09160d]/65 px-3.5 py-1.5 text-[#f7f3da] backdrop-blur-md shadow-md"
+                ? "border border-[#a1b18c]/30 bg-[#304e42]/80 px-3.5 py-1.5 text-[#f4f3ee] backdrop-blur-md shadow-md"
                 : lightTopInk
-                  ? "text-[#0d1e12]"
-                  : "text-[#f7f3da] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
+                  ? "text-[#304e42]"
+                  : "text-[#f4f3ee] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
             }`}
           >
             <BamuLogo tone={lightTopInk ? "dark" : "light"} />
@@ -120,10 +120,10 @@ export default function HeroNavbar({
             aria-label="Desktop primary navigation"
             className={`hidden md:flex items-center rounded-full transition-all duration-300 md:gap-1 lg:gap-2 ${
               scrolled
-                ? "border border-[#d8b36a]/20 bg-[#09160d]/68 px-3 py-1.5 backdrop-blur-md shadow-lg"
+                ? "border border-[#a1b18c]/30 bg-[#304e42]/82 px-3 py-1.5 backdrop-blur-md shadow-lg"
                 : lightTopInk
                   ? "bg-transparent px-2 py-1"
-                  : "bg-[#09160d]/25 px-3 py-1.5 backdrop-blur-[2px]"
+                  : "bg-[#304e42]/38 px-3 py-1.5 backdrop-blur-[2px]"
             }`}
           >
             {DESKTOP_NAV_LINKS.map((link) => {
@@ -137,11 +137,11 @@ export default function HeroNavbar({
                   className={`rounded-full px-2.5 py-1 text-xs font-medium tracking-wide transition-colors lg:px-3.5 lg:text-sm ${
                     active
                       ? lightTopInk
-                        ? "bg-[#0d1e12]/10 font-semibold text-[#2e5d18]"
-                        : "bg-white/12 font-semibold text-[#e8cd8b]"
+                        ? "bg-[#304e42]/12 font-semibold text-[#304e42]"
+                        : "bg-white/15 font-semibold text-[#dad7ce]"
                       : lightTopInk
-                        ? "text-[#14230d]/85 hover:bg-[#14230d]/8 hover:text-[#14230d]"
-                        : "text-[#f7f3da]/90 hover:bg-white/10 hover:text-[#e8cd8b]"
+                        ? "text-[#304e42]/85 hover:bg-[#304e42]/8 hover:text-[#304e42]"
+                        : "text-[#f4f3ee]/90 hover:bg-white/10 hover:text-[#dad7ce]"
                   }`}
                 >
                   {link.label}
@@ -159,11 +159,11 @@ export default function HeroNavbar({
                 aria-label={`Open bag with ${totalCount} items`}
                 className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold backdrop-blur-md transition-colors ${
                   lightTopInk
-                    ? "border-[#14230d]/20 bg-white/80 text-[#14230d] hover:bg-white"
-                    : "border-[#d8b36a]/30 bg-[#09160d]/60 text-[#f7f3da] hover:bg-[#09160d]/85"
+                    ? "border-[#304e42]/20 bg-white/85 text-[#304e42] hover:bg-white"
+                    : "border-[#a1b18c]/35 bg-[#304e42]/75 text-[#f4f3ee] hover:bg-[#355a42]"
                 }`}
               >
-                <ShoppingBag className="h-3.5 w-3.5 text-[#d8b36a]" />
+                <ShoppingBag className="h-3.5 w-3.5 text-[#a1b18c]" />
                 <span className="tabular-nums">{totalCount}</span>
               </button>
             )}
@@ -173,10 +173,10 @@ export default function HeroNavbar({
               href="/inquiry"
               className={`hidden md:inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold tracking-wide transition-all lg:px-4 ${
                 pathname === "/inquiry"
-                  ? "bg-[#cbe970] text-[#09160d] shadow-md"
+                  ? "bg-[#a1b18c] text-[#304e42] shadow-md"
                   : lightTopInk
-                    ? "bg-[#0d1e12] text-[#f6efcb] hover:bg-[#23431c]"
-                    : "border border-[#e8cd8b]/40 bg-[#e8cd8b] text-[#09160d] shadow-md hover:bg-[#cbe970]"
+                    ? "bg-[#304e42] text-[#f4f3ee] hover:bg-[#355a42]"
+                    : "border border-[#dad7ce]/40 bg-[#dad7ce] text-[#304e42] shadow-md hover:bg-[#a1b18c]"
               }`}
             >
               <Calendar className="h-3.5 w-3.5" />
@@ -190,8 +190,8 @@ export default function HeroNavbar({
               aria-label="Open navigation menu"
               className={`inline-flex cursor-pointer items-center justify-center rounded-full border p-2 backdrop-blur-md transition-all md:hidden ${
                 scrolled || !lightTopInk
-                  ? "border-[#d8b36a]/25 bg-[#09160d]/55 text-[#f7f3da] hover:bg-[#09160d]/85"
-                  : "border-[#14230d]/20 bg-white/75 text-[#14230d] hover:bg-white"
+                  ? "border-[#a1b18c]/30 bg-[#304e42]/75 text-[#f4f3ee] hover:bg-[#355a42]"
+                  : "border-[#304e42]/20 bg-white/80 text-[#304e42] hover:bg-white"
               }`}
             >
               <Menu className="h-5 w-5" />
@@ -218,7 +218,7 @@ export default function HeroNavbar({
 
         <nav
           aria-label="Mobile navigation slider"
-          className={`fixed bottom-0 right-0 top-0 z-10 flex w-[86vw] max-w-sm flex-col justify-between overflow-hidden border-l border-[#d8b36a]/20 bg-[#09160d] p-7 text-[#f7f3da] shadow-2xl transition-transform duration-300 ease-out ${
+          className={`fixed bottom-0 right-0 top-0 z-10 flex w-[86vw] max-w-sm flex-col justify-between overflow-hidden border-l border-[#a1b18c]/25 bg-[#304e42] p-7 text-[#f4f3ee] shadow-2xl transition-transform duration-300 ease-out ${
             menuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
@@ -234,13 +234,13 @@ export default function HeroNavbar({
           />
 
           <div className="relative z-10">
-            <div className="flex items-center justify-between border-b border-[#d8b36a]/15 pb-5">
+            <div className="flex items-center justify-between border-b border-[#dad7ce]/20 pb-5">
               <BamuLogo tone="light" />
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="cursor-pointer rounded-full border border-[#d8b36a]/30 p-2 text-[#f7f3da] transition-colors hover:bg-[#193310]"
+                className="cursor-pointer rounded-full border border-[#dad7ce]/30 p-2 text-[#f4f3ee] transition-colors hover:bg-[#355a42]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -258,8 +258,8 @@ export default function HeroNavbar({
                       onClick={() => setMenuOpen(false)}
                       className={`flex items-center justify-between rounded-xl px-3 py-2 text-lg font-medium tracking-tight transition-colors ${
                         active
-                          ? "bg-white/10 text-[#e8cd8b]"
-                          : "text-[#f7f3da] hover:bg-white/5 hover:text-[#cbe970]"
+                          ? "bg-white/12 text-[#dad7ce]"
+                          : "text-[#f4f3ee] hover:bg-white/8 hover:text-[#a1b18c]"
                       }`}
                     >
                       <span>{link.label}</span>
@@ -270,11 +270,11 @@ export default function HeroNavbar({
             </ul>
           </div>
 
-          <div className="relative z-10 space-y-3 border-t border-[#d8b36a]/15 pt-5">
+          <div className="relative z-10 space-y-3 border-t border-[#dad7ce]/20 pt-5">
             <Link
               href="/inquiry"
               onClick={() => setMenuOpen(false)}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#e8cd8b] px-5 py-3 text-sm font-semibold text-[#09160d] transition-colors hover:bg-[#cbe970]"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#dad7ce] px-5 py-3 text-sm font-semibold text-[#304e42] transition-colors hover:bg-[#a1b18c]"
             >
               <Calendar className="h-4 w-4" />
               Book Inquiry Meeting
@@ -286,10 +286,10 @@ export default function HeroNavbar({
                 setMenuOpen(false);
                 openCart();
               }}
-              className="flex w-full cursor-pointer items-center justify-between rounded-full border border-[#d8b36a]/25 bg-[#122616] px-5 py-3 text-sm font-semibold text-[#f7f3da] transition-colors hover:bg-[#1b3620]"
+              className="flex w-full cursor-pointer items-center justify-between rounded-full border border-[#a1b18c]/35 bg-[#355a42] px-5 py-3 text-sm font-semibold text-[#f4f3ee] transition-colors hover:bg-[#52805a]"
             >
               <span className="inline-flex items-center gap-2">
-                <ShoppingBag className="h-4 w-4 text-[#cbe970]" />
+                <ShoppingBag className="h-4 w-4 text-[#a1b18c]" />
                 Shopping Bag
               </span>
               <span className="tabular-nums">{totalCount}</span>
@@ -302,7 +302,7 @@ export default function HeroNavbar({
                   setMenuOpen(false);
                   onReplayIntro();
                 }}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#cbe970]/25 px-5 py-2.5 text-xs font-medium text-[#cbe970] transition-colors hover:bg-[#162d0d]"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#a1b18c]/35 px-5 py-2.5 text-xs font-medium text-[#dad7ce] transition-colors hover:bg-[#355a42]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Replay Bamboo Forest Intro

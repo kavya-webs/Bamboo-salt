@@ -16,9 +16,9 @@ export default function PageShell({
   topTheme = "dark",
 }: PageShellProps) {
   return (
-    <div className="relative min-h-screen bg-[#263623] text-[#14230d]">
+    <div className="relative min-h-screen bg-[#304e42] text-[#304e42]">
       <HeroNavbar topTheme={topTheme} />
-      <div className="relative z-10 flex min-h-screen flex-col bg-[#faf8ef] shadow-[0_24px_60px_rgba(0,0,0,0.38)]">
+      <div className="relative z-10 flex min-h-screen flex-col bg-[#f4f3ee] shadow-[0_24px_60px_rgba(30,51,42,0.35)]">
         {children}
       </div>
       <RevealFooter />
