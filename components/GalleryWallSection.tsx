@@ -162,9 +162,18 @@ export default function GalleryWallSection() {
         <BambooNodeDivider tone="dark" className="mb-8 md:mb-0" />
       </div>
 
-      {/* Mobile Compact Editorial Intro + Feature Bento Pair (< md) */}
-      <div className="mx-auto mb-4 max-w-xl px-4 md:hidden">
-        <div className="apple-liquid-glass rounded-3xl p-5 text-center">
+      {/* Row 1: Top Horizontal Photo Strip (continuous right-to-left loop) */}
+      <GalleryLoopStrip
+        images={TOP_STRIP_IMAGES}
+        direction="rtl"
+        cardWidthClass="w-[58vw] sm:w-[36vw] lg:w-[23vw]"
+        prefix="top"
+        onSelect={setActivePhoto}
+      />
+
+      {/* Row 2 Mobile: Compact Liquid Glass Title Card between the two photo strips */}
+      <div className="mx-auto my-3.5 max-w-xl px-4 md:hidden">
+        <div className="apple-liquid-glass rounded-3xl px-5 py-5 text-center">
           <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8df542]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#8df542]" />
             05 &bull; Bamu Gallery
@@ -175,45 +184,11 @@ export default function GalleryWallSection() {
           >
             A Living Wall of Bamboo &amp; Fire
           </h2>
-          <p className="mt-1.5 text-xs text-[#cde4c6]">
-            Tap any moment from wild harvest to amethyst crystal to inspect.
+          <p className="mt-1 text-xs text-[#cde4c6]">
+            Tap any frame from harvest to amethyst crystal to inspect.
           </p>
         </div>
-
-        {/* Side-by-Side Balanced Mobile Bento Feature Duo */}
-        <div className="mt-3 grid grid-cols-2 gap-3">
-          {[forestFeature, kilnFeature].map((feat) => (
-            <button
-              key={feat.src}
-              type="button"
-              onClick={() => setActivePhoto(feat)}
-              aria-label={`Inspect ${feat.caption}`}
-              className="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-2xl border border-white/15 bg-[#04140a] text-left shadow-md"
-            >
-              <Image
-                src={feat.src}
-                alt={feat.alt}
-                fill
-                sizes="48vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04140a]/85 via-transparent to-transparent" />
-              <span className="pointer-events-none absolute bottom-2.5 left-3 right-3 text-[11px] font-semibold leading-tight text-white">
-                {feat.caption}
-              </span>
-            </button>
-          ))}
-        </div>
       </div>
-
-      {/* Row 1: Top Horizontal Photo Strip (continuous right-to-left loop) */}
-      <GalleryLoopStrip
-        images={TOP_STRIP_IMAGES}
-        direction="rtl"
-        cardWidthClass="w-[58vw] sm:w-[36vw] lg:w-[23vw]"
-        prefix="top"
-        onSelect={setActivePhoto}
-      />
 
       {/* Row 2: Desktop Feature Band (Left Forest Photo | Center Liquid Glass Wall Card | Right Kiln Photo) */}
       <div className="mx-auto my-5 hidden max-w-[1440px] gap-5 px-5 md:grid md:grid-cols-12">
@@ -276,15 +251,13 @@ export default function GalleryWallSection() {
       </div>
 
       {/* Row 3: Bottom Horizontal Photo Strip (continuous left-to-right loop) */}
-      <div className="mt-3 md:mt-0">
-        <GalleryLoopStrip
-          images={BOTTOM_STRIP_IMAGES}
-          direction="ltr"
-          cardWidthClass="w-[58vw] sm:w-[36vw] lg:w-[24vw]"
-          prefix="bot"
-          onSelect={setActivePhoto}
-        />
-      </div>
+      <GalleryLoopStrip
+        images={BOTTOM_STRIP_IMAGES}
+        direction="ltr"
+        cardWidthClass="w-[58vw] sm:w-[36vw] lg:w-[24vw]"
+        prefix="bot"
+        onSelect={setActivePhoto}
+      />
 
       {/* Fullscreen Lightbox Modal */}
       {activePhoto && (
