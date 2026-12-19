@@ -13,23 +13,24 @@ export interface ProcessStepData {
 export const BAMBU_PROCESS_STEPS: ProcessStepData[] = [
   {
     step: "01",
-    title: "Harvest & Cure",
-    subtitle: "West Sea Solar Salt & 3-Year Wild Bamboo",
+    title: "Cut & Harvest",
+    subtitle: "Felling 3-Year Wild Bamboo & Curing Sea Salt",
     description:
-      "Tidal sea salt is sun-dried and aged three years to drain bitter bittern, then paired with late-autumn 3-year-old bamboo trunks rich in natural silica and sap.",
-    meta: "3-Year Cured Salt • Mature Bamboo",
-    image: "/images/process-01-harvest.webp",
-    imageAlt: "Sun-dried sea salt crystals beside freshly cut green 3-year bamboo stalks",
+      "At dawn inside wild mountain groves, artisans harvest mature three-year-old emerald bamboo culms cleanly at their base and pair them with 3-year sun-cured West Sea solar salt.",
+    meta: "Bamboo Harvest • 3-Year Cured Salt",
+    image: "/images/process-01-cut.webp",
+    imageAlt:
+      "Artisan cutting down thick mature 3-year green bamboo stalks inside a sunlit misty forest",
     align: "left",
     threshold: 0.12,
   },
   {
     step: "02",
     title: "Pack & Clay-Seal",
-    subtitle: "Air-Tight Bamboo Compression & Hwangto Mountain Clay",
+    subtitle: "Hand-Tamped Salt & Hwangto Mountain Red Clay",
     description:
-      "Aged sea salt is hand-tamped tightly into hollow bamboo cylinders with zero air pockets, then capped airtight with iron-rich Hwangto mountain red clay.",
-    meta: "Zero Air Pockets • Hwangto Clay Seal",
+      "Cured sea salt crystals are packed tightly inside the freshly cut hollow bamboo cylinders and sealed airtight with iron-rich red Hwangto clay.",
+    meta: "Hand-Tamped • Hwangto Clay Seal",
     image: "/images/process-02-pack.webp",
     imageAlt: "Hollow green bamboo trunks tightly packed with white sea salt and red mountain clay caps",
     align: "right",
@@ -37,13 +38,13 @@ export const BAMBU_PROCESS_STEPS: ProcessStepData[] = [
   },
   {
     step: "03",
-    title: "Eight-Fold Fire",
-    subtitle: "8 Kiln Cycles Over Resinous Pinewood",
+    title: "Roast in Pinewood",
+    subtitle: "Multi-Cycle Firing Inside Earthen Kilns",
     description:
-      "Stacked inside earthen kilns and fired solely with dried Korean pinewood at 800°C–1,000°C. Each cycle burns away the bamboo, leaving salt pillars that are crushed, repacked into fresh bamboo, and re-roasted eight times.",
-    meta: "800°C–1,000°C • 8 Consecutive Firings",
+      "Clay-sealed bamboo trunks are stacked inside pinewood-fed earthen kilns at 800°C–1,000°C. As bamboo burns completely away, the remaining salt columns are crushed, repacked into fresh bamboo, and roasted repeatedly.",
+    meta: "800°C–1,000°C • Pinewood Kiln",
     image: "/images/craft-kiln.webp",
-    imageAlt: "Bamboo cylinders packed with salt and red clay caps inside a pinewood kiln",
+    imageAlt: "Bamboo cylinders packed with salt and red clay caps inside a blazing pinewood kiln",
     align: "left",
     threshold: 0.50,
   },

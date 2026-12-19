@@ -65,7 +65,7 @@ export default function FloatingContactFab() {
         <div
           role="menu"
           aria-label="Quick contact options"
-          className="flex flex-col gap-2 rounded-2xl border border-[#cbe970]/25 bg-[#0c1907]/95 p-2.5 text-[#f7f3da] shadow-2xl backdrop-blur-md"
+          className="apple-liquid-glass flex flex-col gap-2 rounded-3xl p-2.5 text-[#f7f3da]"
         >
           {actions.map((item) => {
             const Icon = item.icon;
@@ -77,7 +77,7 @@ export default function FloatingContactFab() {
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noopener noreferrer" : undefined}
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-[#193310]"
+                className="flex items-center gap-3 rounded-2xl px-3 py-2 text-left transition-colors hover:bg-white/15"
               >
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${item.iconBg}`}
@@ -103,7 +103,7 @@ export default function FloatingContactFab() {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={open ? "Close contact menu" : "Connect with Bamu"}
-        className="inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-[#cbe970]/45 bg-[#0c1907] px-4 py-3 text-xs font-semibold text-[#f6efcb] shadow-xl transition-all hover:border-[#cbe970] hover:bg-[#162d0d] active:scale-95 sm:text-sm"
+        className="apple-liquid-glass inline-flex cursor-pointer items-center gap-2.5 rounded-full px-4 py-2.5 text-xs font-semibold text-[#f6efcb] transition-all hover:scale-[1.02] active:scale-95 sm:text-sm"
       >
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#cbe970] text-[#0c1907]">
           {open ? (

@@ -92,7 +92,7 @@ export default function HeroNavbar({
 
   return (
     <>
-      {/* Transparent Header (non-sticky: slides out on scroll-down, returns on scroll-up) */}
+      {/* Transparent Apple Liquid Glass Header (non-sticky: hides on down-scroll, appears on up-scroll) */}
       <header
         className={`fixed left-0 right-0 top-0 z-40 bg-transparent transition-all duration-300 ${
           showNavbar
@@ -101,12 +101,12 @@ export default function HeroNavbar({
         }`}
       >
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-4 py-4 sm:px-6 md:px-8 lg:px-10 lg:py-5">
-          {/* Brand Logo (frosted dark pill only when scrolled over light pages) */}
+          {/* Brand Logo wrapped in subtle Liquid Glass pill on scroll */}
           <Link
             href="/"
             className={`inline-flex shrink-0 items-center gap-2 rounded-full transition-all duration-300 hover:opacity-90 ${
               scrolled
-                ? "border border-[#d8b36a]/20 bg-[#09160d]/65 px-3.5 py-1.5 text-[#f7f3da] backdrop-blur-md shadow-md"
+                ? "apple-liquid-glass px-3.5 py-1.5 text-[#f7f3da]"
                 : lightTopInk
                   ? "text-[#0d1e12]"
                   : "text-[#f7f3da] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
@@ -115,15 +115,13 @@ export default function HeroNavbar({
             <BamuLogo tone={lightTopInk ? "dark" : "light"} />
           </Link>
 
-          {/* Desktop & Tablet Inline Nav Items (hidden on mobile; mobile uses slider) */}
+          {/* Desktop & Tablet Liquid Glass Capsule Navigation */}
           <nav
             aria-label="Desktop primary navigation"
-            className={`hidden md:flex items-center rounded-full transition-all duration-300 md:gap-1 lg:gap-2 ${
-              scrolled
-                ? "border border-[#d8b36a]/20 bg-[#09160d]/68 px-3 py-1.5 backdrop-blur-md shadow-lg"
-                : lightTopInk
-                  ? "bg-transparent px-2 py-1"
-                  : "bg-[#09160d]/25 px-3 py-1.5 backdrop-blur-[2px]"
+            className={`hidden md:flex items-center rounded-full transition-all duration-300 md:gap-1 lg:gap-1.5 ${
+              lightTopInk && !scrolled
+                ? "apple-liquid-glass-light px-2.5 py-1.5"
+                : "apple-liquid-glass px-2.5 py-1.5"
             }`}
           >
             {DESKTOP_NAV_LINKS.map((link) => {
@@ -134,14 +132,14 @@ export default function HeroNavbar({
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`rounded-full px-2.5 py-1 text-xs font-medium tracking-wide transition-colors lg:px-3.5 lg:text-sm ${
+                  className={`rounded-full px-3 py-1.5 text-xs font-medium tracking-wide transition-all lg:px-3.5 lg:text-[13px] ${
                     active
-                      ? lightTopInk
-                        ? "bg-[#0d1e12]/10 font-semibold text-[#2e5d18]"
-                        : "bg-white/12 font-semibold text-[#e8cd8b]"
-                      : lightTopInk
-                        ? "text-[#14230d]/85 hover:bg-[#14230d]/8 hover:text-[#14230d]"
-                        : "text-[#f7f3da]/90 hover:bg-white/10 hover:text-[#e8cd8b]"
+                      ? lightTopInk && !scrolled
+                        ? "bg-[#09160d]/10 font-semibold text-[#09160d]"
+                        : "bg-white/20 font-semibold text-[#f7f3da] shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]"
+                      : lightTopInk && !scrolled
+                        ? "text-[#14230d]/85 hover:bg-black/5 hover:text-[#14230d]"
+                        : "text-[#f7f3da]/90 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   {link.label}
@@ -150,20 +148,20 @@ export default function HeroNavbar({
             })}
           </nav>
 
-          {/* Right Actions: Inquiry CTA (Desktop/Tablet), Bag, Mobile Slider Trigger */}
+          {/* Right Actions: Liquid Glass Bag + Inquiry CTA + Mobile Slider Trigger */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             {totalCount > 0 && (
               <button
                 type="button"
                 onClick={openCart}
                 aria-label={`Open bag with ${totalCount} items`}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold backdrop-blur-md transition-colors ${
-                  lightTopInk
-                    ? "border-[#14230d]/20 bg-white/80 text-[#14230d] hover:bg-white"
-                    : "border-[#d8b36a]/30 bg-[#09160d]/60 text-[#f7f3da] hover:bg-[#09160d]/85"
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-all ${
+                  lightTopInk && !scrolled
+                    ? "apple-liquid-glass-light text-[#14230d] hover:bg-white"
+                    : "apple-liquid-glass text-[#f7f3da] hover:bg-white/15"
                 }`}
               >
-                <ShoppingBag className="h-3.5 w-3.5 text-[#d8b36a]" />
+                <ShoppingBag className="h-3.5 w-3.5 text-[#cbe970]" />
                 <span className="tabular-nums">{totalCount}</span>
               </button>
             )}
@@ -171,15 +169,15 @@ export default function HeroNavbar({
             {/* Inquiry CTA (Desktop & Tablet) */}
             <Link
               href="/inquiry"
-              className={`hidden md:inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold tracking-wide transition-all lg:px-4 ${
+              className={`hidden md:inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all ${
                 pathname === "/inquiry"
                   ? "bg-[#cbe970] text-[#09160d] shadow-md"
-                  : lightTopInk
+                  : lightTopInk && !scrolled
                     ? "bg-[#0d1e12] text-[#f6efcb] hover:bg-[#23431c]"
-                    : "border border-[#e8cd8b]/40 bg-[#e8cd8b] text-[#09160d] shadow-md hover:bg-[#cbe970]"
+                    : "apple-liquid-glass text-[#f7f3da] hover:bg-white/22"
               }`}
             >
-              <Calendar className="h-3.5 w-3.5" />
+              <Calendar className="h-3.5 w-3.5 text-[#cbe970]" />
               <span>Inquiry</span>
             </Link>
 
@@ -188,10 +186,10 @@ export default function HeroNavbar({
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Open navigation menu"
-              className={`inline-flex cursor-pointer items-center justify-center rounded-full border p-2 backdrop-blur-md transition-all md:hidden ${
+              className={`inline-flex cursor-pointer items-center justify-center rounded-full p-2.5 transition-all md:hidden ${
                 scrolled || !lightTopInk
-                  ? "border-[#d8b36a]/25 bg-[#09160d]/55 text-[#f7f3da] hover:bg-[#09160d]/85"
-                  : "border-[#14230d]/20 bg-white/75 text-[#14230d] hover:bg-white"
+                  ? "apple-liquid-glass text-[#f7f3da]"
+                  : "apple-liquid-glass-light text-[#14230d]"
               }`}
             >
               <Menu className="h-5 w-5" />
