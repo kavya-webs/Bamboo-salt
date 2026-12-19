@@ -148,23 +148,21 @@ export default function HeroNavbar({
             })}
           </nav>
 
-          {/* Right Actions: Liquid Glass Bag + Inquiry CTA + Mobile Slider Trigger */}
+          {/* Right Actions: Permanent Liquid Glass Bag + Inquiry CTA + Mobile Slider Trigger */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-            {totalCount > 0 && (
-              <button
-                type="button"
-                onClick={openCart}
-                aria-label={`Open bag with ${totalCount} items`}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-all ${
-                  lightTopInk && !scrolled
-                    ? "apple-liquid-glass-light text-[#14230d] hover:bg-white"
-                    : "apple-liquid-glass text-[#f7f3da] hover:bg-white/15"
-                }`}
-              >
-                <ShoppingBag className="h-3.5 w-3.5 text-[#8df542]" />
-                <span className="tabular-nums">{totalCount}</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={openCart}
+              aria-label={`Open bag with ${totalCount} items`}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-all ${
+                lightTopInk && !scrolled
+                  ? "apple-liquid-glass-light text-[#14230d] hover:bg-white"
+                  : "apple-liquid-glass text-[#f7f3da] hover:bg-white/15"
+              }`}
+            >
+              <ShoppingBag className="h-3.5 w-3.5 text-[#8df542]" />
+              <span className="tabular-nums">{totalCount}</span>
+            </button>
 
             {/* Inquiry CTA (Desktop & Tablet) */}
             <Link

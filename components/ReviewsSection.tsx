@@ -5,6 +5,8 @@ import {
   Building2,
   Camera,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Loader2,
   Lock,
   Send,
@@ -43,7 +45,6 @@ export default function ReviewsSection() {
   // Submission form state
   const [name, setName] = useState("");
   const [buyerType, setBuyerType] = useState<BuyerType>("retail");
-  const [locationOrRole, setLocationOrRole] = useState("");
   const [productBought, setProductBought] = useState<string>(
     ALLOWED_REVIEW_PRODUCTS[0]
   );
@@ -58,6 +59,9 @@ export default function ReviewsSection() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const previewUrlsRef = useRef<string[]>([]);
+  const mobileRailRef = useRef<HTMLDivElement>(null);
+  const railPausedRef = useRef(false);
+  const resumeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const urls = previewUrlsRef.current;
@@ -70,6 +74,53 @@ export default function ReviewsSection() {
     if (filter === "all") return reviews;
     return reviews.filter((r) => r.buyerType === filter);
   }, [filter, reviews]);
+
+  // Auto-gliding + natively swipeable horizontal loop for mobile/tablet (< lg)
+  useEffect(() => {
+    const rail = mobileRailRef.current;
+    if (!rail) return;
+
+    let rafId = 0;
+    const stepGlide = () => {
+      if (!railPausedRef.current && rail.offsetParent !== null) {
+        rail.scrollLeft += 0.55;
+        const half = rail.scrollWidth / 2;
+        if (half > 0 && rail.scrollLeft >= half) {
+          rail.scrollLeft -= half;
+        }
+      }
+      rafId = requestAnimationFrame(stepGlide);
+    };
+
+    rafId = requestAnimationFrame(stepGlide);
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (resumeTimerRef.current) window.clearTimeout(resumeTimerRef.current);
+    };
+  }, [filteredReviews.length, filter]);
+
+  const pauseMobileGlide = () => {
+    railPausedRef.current = true;
+    if (resumeTimerRef.current) {
+      window.clearTimeout(resumeTimerRef.current);
+      resumeTimerRef.current = null;
+    }
+  };
+
+  const scheduleResumeMobileGlide = () => {
+    if (resumeTimerRef.current) window.clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = window.setTimeout(() => {
+      railPausedRef.current = false;
+    }, 2200);
+  };
+
+  const nudgeMobileRail = (dir: -1 | 1) => {
+    const rail = mobileRailRef.current;
+    if (!rail) return;
+    pauseMobileGlide();
+    rail.scrollBy({ left: dir * 290, behavior: "smooth" });
+    scheduleResumeMobileGlide();
+  };
 
   const averageRating = useMemo(() => {
     if (reviews.length === 0) return "5.0";
@@ -125,7 +176,6 @@ export default function ReviewsSection() {
       const payload = new FormData();
       payload.set("name", name.trim());
       payload.set("buyerType", buyerType);
-      payload.set("locationOrRole", locationOrRole.trim());
       payload.set("productBought", productBought);
       payload.set("rating", String(rating));
       payload.set("review", reviewText.trim());
@@ -160,7 +210,6 @@ export default function ReviewsSection() {
       for (const item of pendingPhotos) URL.revokeObjectURL(item.previewUrl);
       setPendingPhotos([]);
       setName("");
-      setLocationOrRole("");
       setReviewText("");
       setRating(5);
       setSubmittedNotice(true);
@@ -249,10 +298,112 @@ export default function ReviewsSection() {
           </div>
         </div>
 
-        {/* Main 12-Col Layout: Reviews Grid (7) + Secure Review Submission Card (5) */}
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Left: Reviews Feed */}
-          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+        {/* Main 12-Col Layout: Reviews Carousel (mobile) / Grid (desktop) + Professional Review Desk */}
+        <div className="grid min-w-0 gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Mobile & Tablet (< lg): Compact Auto-Gliding + Touch-Swipeable Review Carousel */}
+          <div className="min-w-0 w-full overflow-hidden lg:hidden">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#b4d6b0]">
+                Swipe to explore reviews
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => nudgeMobileRail(-1)}
+                  aria-label="Scroll reviews left"
+                  className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/8 text-white/80 transition-colors hover:bg-white/20"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => nudgeMobileRail(1)}
+                  aria-label="Scroll reviews right"
+                  className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/8 text-white/80 transition-colors hover:bg-white/20"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+
+            <div
+              ref={mobileRailRef}
+              onTouchStart={pauseMobileGlide}
+              onTouchEnd={scheduleResumeMobileGlide}
+              onPointerDown={pauseMobileGlide}
+              onPointerUp={scheduleResumeMobileGlide}
+              onMouseEnter={pauseMobileGlide}
+              onMouseLeave={scheduleResumeMobileGlide}
+              className="no-scrollbar flex cursor-grab gap-4 overflow-x-auto pb-2 active:cursor-grabbing"
+              style={{ WebkitOverflowScrolling: "touch" }}
+            >
+              {[...filteredReviews, ...filteredReviews].map((item, dupIdx) => {
+                const isBulk = item.buyerType === "bulk";
+                const isDuplicate = dupIdx >= filteredReviews.length;
+                return (
+                  <article
+                    key={`mobile-${dupIdx}-${item.id}`}
+                    aria-hidden={isDuplicate}
+                    className={`flex w-[80vw] max-w-[318px] shrink-0 flex-col justify-between rounded-3xl p-5 shadow-md ${
+                      isBulk
+                        ? "apple-liquid-glass border-[#ffd966]/45 bg-[#123c20]/75 text-[#fcfbf5]"
+                        : "apple-liquid-glass text-[#fcfbf5]"
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-0.5">
+                          {Array.from({ length: 5 }).map((_, starIdx) => (
+                            <Star
+                              key={starIdx}
+                              className={`h-3.5 w-3.5 ${
+                                starIdx < item.rating
+                                  ? isBulk
+                                    ? "fill-[#ffd966] text-[#ffd966]"
+                                    : "fill-[#8df542] text-[#8df542]"
+                                  : "text-white/25"
+                              }`}
+                            />
+                          ))}
+                        </div>
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
+                            isBulk
+                              ? "border border-[#ffd966]/40 bg-[#1a4a2a] text-[#ffd966]"
+                              : "border border-[#8df542]/30 bg-[#10381e]/80 text-[#8df542]"
+                          }`}
+                        >
+                          {isBulk ? "Bulk Partner" : "Verified"}
+                        </span>
+                      </div>
+
+                      <p
+                        className={`mt-2.5 text-[11px] font-semibold ${
+                          isBulk ? "text-[#ffd966]" : "text-[#9cf542]"
+                        }`}
+                      >
+                        {item.productBought}
+                      </p>
+
+                      <p className="mt-2 line-clamp-4 text-[13px] leading-relaxed text-[#ecf7dc]">
+                        &ldquo;{item.review}&rdquo;
+                      </p>
+                    </div>
+
+                    <div className="mt-4 flex items-center justify-between border-t border-white/12 pt-3 text-xs text-[#bce0b8]">
+                      <p className="font-semibold text-white">{item.name}</p>
+                      <span className="text-[11px] tabular-nums text-[#a5c8a2]">
+                        {item.createdAt}
+                      </span>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Desktop (lg+): Clean 2-Col Reviews Grid */}
+          <div className="hidden gap-5 sm:grid-cols-2 lg:col-span-7 lg:grid">
             {filteredReviews.map((item) => {
               const isBulk = item.buyerType === "bulk";
               return (
@@ -342,9 +493,11 @@ export default function ReviewsSection() {
                   <div className="mt-5 flex items-center justify-between border-t border-white/12 pt-3.5 text-xs text-[#bce0b8]">
                     <div>
                       <p className="font-semibold text-white">{item.name}</p>
-                      <p className="text-[11px] text-[#b4d6b0]">
-                        {item.locationOrRole}
-                      </p>
+                      {item.locationOrRole && (
+                        <p className="text-[11px] text-[#b4d6b0]">
+                          {item.locationOrRole}
+                        </p>
+                      )}
                     </div>
                     <span className="text-[11px] tabular-nums text-[#a5c8a2]">
                       {item.createdAt}
@@ -355,28 +508,36 @@ export default function ReviewsSection() {
             })}
           </div>
 
-          {/* Right: Compact Security-Hardened Review Submission Form */}
-          <aside className="apple-liquid-glass rounded-3xl p-6 shadow-xl sm:p-7 lg:col-span-5">
-            <div className="mb-4 flex items-start justify-between gap-3">
-              <div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8df542]">
+          {/* Right: Professional Verified Review Desk Submission Card */}
+          <aside className="relative min-w-0 overflow-hidden rounded-[30px] border border-white/18 bg-gradient-to-b from-[#113a20]/90 via-[#082513]/95 to-[#06180c] p-6 shadow-[0_28px_72px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:p-8 lg:col-span-5">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8df542]/45 to-transparent"
+            />
+
+            <div className="mb-6 border-b border-white/12 pb-5">
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8df542]/30 bg-[#10381e] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8df542]">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   Verified Review Desk
                 </span>
-                <h3 className="mt-1 text-xl font-semibold text-white">
-                  Share Your Bamu Experience
-                </h3>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#b4d6b0]">
+                  <Lock aria-hidden="true" className="h-3.5 w-3.5 text-[#ffd966]" />
+                  Encrypted &amp; Sanitized
+                </span>
               </div>
-              <Lock
-                aria-hidden="true"
-                className="h-4 w-4 shrink-0 text-[#ffd966]"
-              />
+              <h3 className="mt-3 text-xl font-semibold tracking-tight text-white sm:text-2xl">
+                Submit a Product Review
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#b4d6b0]">
+                All feedback undergoes automatic content &amp; photo integrity verification.
+              </p>
             </div>
 
             {submittedNotice && (
               <div
                 role="status"
-                className="mb-4 flex items-center gap-2.5 rounded-2xl border border-[#8df542]/40 bg-[#10381e]/85 px-4 py-3 text-xs font-medium text-[#e4f8d4]"
+                className="mb-5 flex items-center gap-2.5 rounded-2xl border border-[#8df542]/40 bg-[#10381e]/90 px-4 py-3 text-xs font-medium text-[#e4f8d4]"
               >
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8df542]" />
                 <span>
@@ -388,7 +549,7 @@ export default function ReviewsSection() {
             {errorMsg && (
               <div
                 role="alert"
-                className="mb-4 rounded-2xl border border-red-400/35 bg-red-950/60 px-4 py-3 text-xs font-medium text-red-200"
+                className="mb-5 rounded-2xl border border-red-400/35 bg-red-950/60 px-4 py-3 text-xs font-medium text-red-200"
               >
                 {errorMsg}
               </div>
@@ -408,13 +569,13 @@ export default function ReviewsSection() {
                 />
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3.5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="review-name"
-                    className="mb-1 block text-xs font-semibold text-[#e4f3dc]"
+                    className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#b4d6b0]"
                   >
-                    Your Name *
+                    Full Name *
                   </label>
                   <input
                     id="review-name"
@@ -425,16 +586,16 @@ export default function ReviewsSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Aria Chen"
-                    className="w-full rounded-xl border border-white/15 bg-[#061b0e]/75 px-3.5 py-2 text-sm text-white placeholder:text-white/40 focus:border-[#8df542] focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-[#05170b]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 transition-colors focus:border-[#8df542] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="review-buyer-type"
-                    className="mb-1 block text-xs font-semibold text-[#e4f3dc]"
+                    className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#b4d6b0]"
                   >
-                    Order Type
+                    Customer Type
                   </label>
                   <select
                     id="review-buyer-type"
@@ -442,7 +603,7 @@ export default function ReviewsSection() {
                     onChange={(e) =>
                       setBuyerType(e.target.value === "bulk" ? "bulk" : "retail")
                     }
-                    className="w-full rounded-xl border border-white/15 bg-[#061b0e]/90 px-3 py-2 text-sm text-white focus:border-[#8df542] focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-[#05170b]/95 px-3 py-2.5 text-sm text-white transition-colors focus:border-[#8df542] focus:outline-none"
                   >
                     <option value="retail">Retail E-Commerce</option>
                     <option value="bulk">Bulk / Wholesale</option>
@@ -450,19 +611,19 @@ export default function ReviewsSection() {
                 </div>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3.5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="review-product"
-                    className="mb-1 block text-xs font-semibold text-[#e4f3dc]"
+                    className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#b4d6b0]"
                   >
-                    Product Bought *
+                    Product Purchased *
                   </label>
                   <select
                     id="review-product"
                     value={productBought}
                     onChange={(e) => setProductBought(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-[#061b0e]/90 px-3 py-2 text-xs font-medium text-white focus:border-[#8df542] focus:outline-none sm:text-sm"
+                    className="w-full rounded-xl border border-white/15 bg-[#05170b]/95 px-3 py-2.5 text-xs font-medium text-white transition-colors focus:border-[#8df542] focus:outline-none sm:text-sm"
                   >
                     {ALLOWED_REVIEW_PRODUCTS.map((item) => (
                       <option key={item} value={item}>
@@ -473,17 +634,17 @@ export default function ReviewsSection() {
                 </div>
 
                 <div>
-                  <span className="mb-1 block text-xs font-semibold text-[#e4f3dc]">
-                    Rating
+                  <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#b4d6b0]">
+                    Rating &bull; {rating}.0 / 5
                   </span>
-                  <div className="flex items-center gap-1 rounded-xl border border-white/15 bg-[#061b0e]/75 px-3 py-1.5">
+                  <div className="flex h-[42px] items-center justify-between rounded-xl border border-white/15 bg-[#05170b]/80 px-3">
                     {([1, 2, 3, 4, 5] as const).map((starVal) => (
                       <button
                         key={starVal}
                         type="button"
                         onClick={() => setRating(starVal)}
                         aria-label={`Rate ${starVal} stars`}
-                        className="cursor-pointer p-0.5 transition-transform hover:scale-110"
+                        className="cursor-pointer p-0.5 transition-transform hover:scale-115"
                       >
                         <Star
                           className={`h-4 w-4 ${
@@ -499,32 +660,14 @@ export default function ReviewsSection() {
               </div>
 
               <div>
-                <label
-                  htmlFor="review-role"
-                  className="mb-1 block text-xs font-semibold text-[#e4f3dc]"
-                >
-                  City or Company Name (optional)
-                </label>
-                <input
-                  id="review-role"
-                  maxLength={70}
-                  type="text"
-                  value={locationOrRole}
-                  onChange={(e) => setLocationOrRole(e.target.value)}
-                  placeholder="Portland, OR or Harbor Kitchen"
-                  className="w-full rounded-xl border border-white/15 bg-[#061b0e]/75 px-3.5 py-2 text-sm text-white placeholder:text-white/40 focus:border-[#8df542] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <div className="mb-1 flex items-center justify-between text-xs">
+                <div className="mb-1.5 flex items-center justify-between text-[11px]">
                   <label
                     htmlFor="review-body"
-                    className="font-semibold text-[#e4f3dc]"
+                    className="font-semibold uppercase tracking-wider text-[#b4d6b0]"
                   >
-                    Your Review *
+                    Experience &amp; Notes *
                   </label>
-                  <span className="text-[11px] text-[#b4d6b0] tabular-nums">
+                  <span className="text-[#a5c8a2] tabular-nums">
                     {reviewText.length}/800
                   </span>
                 </div>
@@ -536,8 +679,8 @@ export default function ReviewsSection() {
                   rows={3}
                   value={reviewText}
                   onChange={(e) => setReviewText(e.target.value)}
-                  placeholder="Share flavor, alkalinity, solubility, or bulk delivery experience..."
-                  className="w-full rounded-xl border border-white/15 bg-[#061b0e]/75 px-3.5 py-2 text-sm text-white placeholder:text-white/40 focus:border-[#8df542] focus:outline-none"
+                  placeholder="Comment on mineral flavor, alkalinity, packaging, or wholesale fulfillment..."
+                  className="w-full rounded-xl border border-white/15 bg-[#05170b]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 transition-colors focus:border-[#8df542] focus:outline-none"
                 />
               </div>
 
@@ -545,11 +688,11 @@ export default function ReviewsSection() {
               <div>
                 <label
                   htmlFor="review-photos"
-                  className="mb-1.5 flex items-center justify-between text-xs font-semibold text-[#e4f3dc]"
+                  className="mb-1.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#b4d6b0]"
                 >
-                  <span>Photos (optional — max 3)</span>
-                  <span className="text-[10px] font-normal text-[#b4d6b0]">
-                    JPEG / PNG / WebP &le; 2 MB
+                  <span>Attachments (Optional)</span>
+                  <span className="text-[10px] font-normal normal-case tracking-normal text-[#a5c8a2]">
+                    Max 3 &bull; JPEG / PNG / WebP &le; 2 MB
                   </span>
                 </label>
 
@@ -568,16 +711,16 @@ export default function ReviewsSection() {
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={pendingPhotos.length >= MAX_PHOTOS}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-dashed border-[#8df542]/35 bg-[#061b0e]/60 px-3.5 py-2 text-xs font-semibold text-[#e4f3dc] transition-colors hover:border-[#8df542] hover:bg-[#0b2b16] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[#8df542]/35 bg-[#05170b]/70 px-4 py-2.5 text-xs font-semibold text-[#e4f3dc] transition-colors hover:border-[#8df542] hover:bg-[#0d331b] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <Camera className="h-3.5 w-3.5 text-[#8df542]" />
-                    Attach Photo
+                    Attach Photos
                   </button>
 
                   {pendingPhotos.map((p, idx) => (
                     <div
                       key={p.previewUrl}
-                      className="relative h-12 w-12 overflow-hidden rounded-xl border border-white/25"
+                      className="relative h-11 w-11 overflow-hidden rounded-xl border border-white/25"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -601,25 +744,20 @@ export default function ReviewsSection() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#8df542] px-5 py-3 text-sm font-bold text-[#082412] transition-colors hover:bg-[#b5ff73] disabled:opacity-60"
+                className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#8df542] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-[#082412] shadow-lg transition-all hover:bg-[#b5ff73] disabled:opacity-60"
               >
                 {submitting ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    Verifying &amp; Submitting...
+                    Verifying Submission...
                   </>
                 ) : (
                   <>
-                    <Send className="h-4 w-4" />
+                    <Send className="h-3.5 w-3.5" />
                     Submit Verified Review
                   </>
                 )}
               </button>
-
-              <p className="text-[11px] leading-relaxed text-[#b4d6b0]">
-                Protected by magic-byte image verification, rate limiting, and
-                strict plain-text sanitization.
-              </p>
             </form>
           </aside>
         </div>
