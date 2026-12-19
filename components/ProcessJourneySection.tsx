@@ -118,15 +118,15 @@ export default function ProcessJourneySection() {
     <section
       ref={sectionRef}
       id="process"
-      className="relative overflow-hidden border-t border-white/10 bg-[#080905] pb-20 pt-20 text-white sm:pt-32"
+      className="relative overflow-hidden bg-[#09160d] pb-20 pt-8 text-[#f7f3da] sm:pt-14"
     >
-      {/* Ambient Bamboo & Salt Background Motifs */}
+      {/* Ambient Bamboo Forest & Warm Ember Aura (Seamless from Hero #09160d) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
+          className="absolute left-1/2 top-28 h-[480px] w-[820px] -translate-x-1/2 rounded-full opacity-35 blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(215,181,109,0.22) 0%, rgba(12,25,7,0) 70%)",
+              "radial-gradient(circle, rgba(76,136,28,0.28) 0%, rgba(215,181,109,0.16) 40%, rgba(9,22,13,0) 72%)",
           }}
         />
 
@@ -223,11 +223,11 @@ export default function ProcessJourneySection() {
         </svg>
       </div>
 
-      {/* Section Header */}
+      {/* Section Header with Continuous Descending Forest Thread */}
       <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-6">
-        {/* Top vertical dashed stem on mobile matching reference */}
-        <div className="mx-auto mb-5 flex flex-col items-center md:hidden">
-          <span className="h-8 border-l border-dashed border-[#d7b56d]/45" />
+        {/* Continuous vertical dashed stem bridging Hero/About seamlessly into Process */}
+        <div className="mx-auto mb-6 flex flex-col items-center">
+          <span className="h-10 border-l border-dashed border-[#d7b56d]/50 sm:h-14" />
           <span className="mt-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#d7b56d]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#d7b56d]" />
           </span>
@@ -241,13 +241,13 @@ export default function ProcessJourneySection() {
         <h2 className="mt-4 text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
           How 9X Bamboo Salt Moves
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#a8ad9d] sm:text-base">
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#b9c6a3] sm:text-base">
           Five stages of sea, wild bamboo, red mountain clay, and 1,500°C
           pinewood fire.
         </p>
 
         {/* Starting Crest Badge (Desktop) */}
-        <div className="mx-auto mt-10 hidden h-14 w-14 items-center justify-center rounded-full border border-[#d7b56d]/45 bg-[#18170f] text-[#d7b56d] shadow-[0_0_28px_rgba(215,181,109,0.22)] md:flex">
+        <div className="mx-auto mt-10 hidden h-14 w-14 items-center justify-center rounded-full border border-[#d7b56d]/45 bg-[#122616] text-[#d7b56d] shadow-[0_0_28px_rgba(215,181,109,0.22)] md:flex">
           <Leaf className="h-5 w-5" />
         </div>
       </div>
@@ -313,7 +313,7 @@ export default function ProcessJourneySection() {
         <div
           ref={travelerRef}
           aria-hidden="true"
-          className="pointer-events-none absolute z-20 hidden h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#f6efcb]/70 bg-[#1c190f] text-[#f6efcb] shadow-[0_0_24px_rgba(215,181,109,0.55)] md:flex"
+          className="pointer-events-none absolute z-20 hidden h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#f6efcb]/70 bg-[#122616] text-[#f6efcb] shadow-[0_0_24px_rgba(215,181,109,0.55)] md:flex"
           style={{ left: "50%", top: "1.36%" }}
         >
           <span className="h-2.5 w-2.5 rounded-full bg-[#cbe970] shadow-[0_0_10px_#cbe970]" />
@@ -330,8 +330,8 @@ export default function ProcessJourneySection() {
               aria-hidden="true"
               className={`pointer-events-none absolute z-10 hidden h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-all duration-500 md:flex ${
                 reached
-                  ? "scale-105 border-[#d7b56d] bg-[#1a180d] text-[#d7b56d] shadow-[0_0_22px_rgba(215,181,109,0.4)]"
-                  : "scale-95 border-white/15 bg-[#0e100b] text-white/30"
+                  ? "scale-105 border-[#d7b56d] bg-[#132917] text-[#d7b56d] shadow-[0_0_22px_rgba(215,181,109,0.4)]"
+                  : "scale-95 border-[#cbe970]/20 bg-[#0d1e12] text-white/30"
               }`}
               style={{ left: `${node.xPct}%`, top: `${node.yPct}%` }}
             >
@@ -380,7 +380,7 @@ export default function ProcessJourneySection() {
                       className={`absolute -left-8 top-1.5 flex h-3 w-3 -translate-x-1/2 items-center justify-center rounded-full border transition-all duration-300 md:hidden ${
                         isActive
                           ? "border-[#d7b56d] bg-[#d7b56d] shadow-[0_0_10px_rgba(215,181,109,0.8)]"
-                          : "border-[#d7b56d]/40 bg-[#080905]"
+                          : "border-[#d7b56d]/40 bg-[#09160d]"
                       }`}
                     />
 
