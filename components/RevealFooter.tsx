@@ -40,18 +40,18 @@ export default function RevealFooter() {
   };
 
   return (
-    <footer className="sticky bottom-0 z-0 overflow-hidden bg-[#0a2815] text-[#eef6e6]">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col px-6 pb-20 pt-12 sm:px-10 sm:pt-16 md:pb-4">
-        {/* Mobile Giant Brand Wordmark at Top (matches mobile screenshot) */}
-        <div className="mb-10 select-none text-center md:hidden">
-          <span className="block font-black leading-[0.85] tracking-[-0.04em] text-[#8df542]/25 text-[22vw]">
+    <footer className="relative z-0 overflow-hidden bg-[#0a2815] text-[#eef6e6] md:sticky md:bottom-0">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col px-5 pb-20 pt-9 sm:px-10 sm:pt-14 md:pb-4 md:pt-16">
+        {/* Mobile Giant Brand Wordmark at Top */}
+        <div className="mb-6 select-none text-center md:hidden">
+          <span className="block font-black leading-[0.84] tracking-[-0.04em] text-[#8df542]/28 text-[18vw]">
             BAMU
           </span>
         </div>
 
         {/* Newsletter — Desktop Top-Left / Mobile Below Links */}
-        <div className="order-3 mt-10 md:order-1 md:mb-14 md:mt-0">
-          <p className="mb-3 text-sm font-medium text-[#f1f4ea]">
+        <div className="order-3 mt-7 md:order-1 md:mb-14 md:mt-0">
+          <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#f1f4ea] sm:text-sm sm:normal-case sm:tracking-normal">
             Subscribe to our newsletter
           </p>
           {subscribed ? (
@@ -69,11 +69,11 @@ export default function RevealFooter() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="guest@example.com"
-                className="w-full rounded-xl border border-[#8df542]/25 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/55 outline-none focus:border-[#8df542]"
+                className="w-full rounded-xl border border-[#8df542]/25 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-white/55 outline-none focus:border-[#8df542] sm:py-3"
               />
               <button
                 type="submit"
-                className="shrink-0 cursor-pointer rounded-xl bg-[#8df542] px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#082412] transition-colors hover:bg-[#ffd966]"
+                className="shrink-0 cursor-pointer rounded-xl bg-[#8df542] px-7 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#082412] transition-colors hover:bg-[#ffd966] sm:py-3"
               >
                 Subscribe
               </button>
@@ -81,13 +81,13 @@ export default function RevealFooter() {
           )}
         </div>
 
-        {/* 3 Link Columns (Mobile: Navigation + Social 2-col, Utilities below; Desktop: 3 cols) */}
-        <div className="order-2 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 md:gap-12">
+        {/* 3 Link Columns (Mobile: clean 2-col Navigation + Connect, compact 2x2 Roasts below; Desktop: 3 equal cols) */}
+        <div className="order-2 grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-3 md:gap-12">
           <div>
-            <h3 className="border-b border-white/20 pb-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+            <h3 className="border-b border-white/20 pb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">
               Navigation
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#dce2d4]">
+            <ul className="mt-3 space-y-2 text-[13px] text-[#dce2d4] sm:text-sm md:mt-4 md:space-y-2.5">
               {NAV_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -102,10 +102,10 @@ export default function RevealFooter() {
           </div>
 
           <div className="order-3 col-span-2 md:order-2 md:col-span-1">
-            <h3 className="border-b border-white/20 pb-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+            <h3 className="border-b border-white/20 pb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">
               Roasts
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#dce2d4]">
+            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-[13px] text-[#dce2d4] sm:text-sm md:mt-4 md:grid-cols-1 md:gap-0 md:space-y-2.5">
               {PRODUCT_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -120,10 +120,10 @@ export default function RevealFooter() {
           </div>
 
           <div className="order-2 md:order-3">
-            <h3 className="border-b border-white/20 pb-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+            <h3 className="border-b border-white/20 pb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">
               Connect
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#dce2d4]">
+            <ul className="mt-3 space-y-2 text-[13px] text-[#dce2d4] sm:text-sm md:mt-4 md:space-y-2.5">
               {SOCIAL_LINKS.map((item) => (
                 <li key={item.label}>
                   {item.external ? (
@@ -149,8 +149,8 @@ export default function RevealFooter() {
           </div>
         </div>
 
-        {/* Mobile Copyright */}
-        <p className="order-4 mt-10 text-center text-xs text-[#b8c3b1] md:hidden">
+        {/* Mobile Copyright — padded above fixed bottom-right Connect button */}
+        <p className="order-4 mt-7 pr-24 text-left text-xs text-[#b8c3b1] md:hidden">
           Copyright &copy; 2026 Bamu. All Rights Reserved.
         </p>
 

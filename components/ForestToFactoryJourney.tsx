@@ -349,7 +349,7 @@ export default function ForestToFactoryJourney() {
         <section className="pointer-events-none absolute inset-0 flex flex-col justify-end">
           <div
             ref={heroRef}
-            className="pointer-events-auto mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-6 px-5 pb-16 pt-28 will-change-[transform,opacity] sm:px-10 sm:pb-20 md:flex-row md:items-end"
+            className="pointer-events-auto mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-5 px-5 pb-20 pt-24 will-change-[transform,opacity] sm:gap-6 sm:px-10 sm:pb-20 sm:pt-28 md:flex-row md:items-end"
           >
             <div className="max-w-2xl space-y-4">
               <span className="apple-liquid-glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f8f6eb]">
@@ -419,12 +419,13 @@ export default function ForestToFactoryJourney() {
         </section>
 
         {/* STAGE 02: COMPACT TRAIL COMPASS HUD (Responsive Desktop + Mobile) */}
+        {/* STAGE 02: COMPACT TRAIL COMPASS HUD (Responsive Desktop + Mobile, positioned below navbar) */}
         <div
           ref={hudRef}
-          className="pointer-events-none fixed left-0 right-0 top-[4.6rem] z-30 flex justify-center px-4 will-change-opacity sm:top-24"
+          className="pointer-events-none absolute left-0 right-0 top-[4.5rem] z-30 flex justify-center px-3 will-change-opacity sm:top-[5.25rem] sm:px-4"
           style={{ opacity: 0 }}
         >
-          <div className="apple-liquid-glass inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full px-3 py-1.5 sm:gap-2 sm:px-4">
+          <div className="apple-liquid-glass inline-flex flex-wrap items-center justify-center gap-1 rounded-full px-2.5 py-1 sm:gap-2 sm:px-4 sm:py-1.5">
             {BAMBU_PROCESS_STEPS.map((s, idx) => {
               const active = activeIndex === idx;
               return (
@@ -435,7 +436,7 @@ export default function ForestToFactoryJourney() {
                   className={`cursor-pointer rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wider transition-all sm:px-3 sm:text-[11px] ${
                     active
                       ? `${STEP_META[idx].badgeBg} shadow-sm`
-                      : "text-white/75 hover:bg-white/15 hover:text-white"
+                      : "text-white/80 hover:bg-white/15 hover:text-white"
                   }`}
                 >
                   <span className="sm:hidden">{s.step}</span>
@@ -460,7 +461,7 @@ export default function ForestToFactoryJourney() {
               ref={(el) => {
                 stepRefs.current[idx] = el;
               }}
-              className="pointer-events-none absolute inset-0 flex items-center justify-center px-4 pb-16 pt-28 will-change-[transform,opacity] sm:px-10 sm:pt-32"
+              className="pointer-events-none absolute inset-0 flex items-start justify-center px-4 pb-20 pt-[7.5rem] will-change-[transform,opacity] sm:items-center sm:px-10 sm:pb-16 sm:pt-36"
               style={{ opacity: 0 }}
             >
               {/* Atmospheric Glow Behind Active Process Stage */}
@@ -472,36 +473,38 @@ export default function ForestToFactoryJourney() {
                 }}
               />
 
-              <div className="relative mx-auto grid w-full max-w-6xl items-center gap-5 sm:gap-8 lg:grid-cols-12">
+              <div className="relative mx-auto grid w-full max-w-6xl items-center gap-3 sm:gap-7 lg:grid-cols-12 lg:gap-8">
                 {/* Step Narrative Card (Liquid Glass) */}
                 <div
                   className={`order-2 lg:col-span-5 ${
                     isPhotoLeft ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
-                  <div className="apple-liquid-glass rounded-[28px] p-5 sm:p-8">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="apple-liquid-glass rounded-[22px] p-4 sm:rounded-[28px] sm:p-8">
+                    <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${meta.badgeBg}`}
+                        className={`inline-flex max-w-full items-center gap-1.5 truncate rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider sm:px-3 sm:py-1 sm:text-[11px] ${meta.badgeBg}`}
                       >
-                        <Icon className="h-3.5 w-3.5" />
-                        Step {item.step} &bull; {meta.zone}
+                        <Icon className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+                        <span className="truncate">
+                          Step {item.step} &bull; {meta.zone}
+                        </span>
                       </span>
                     </div>
 
-                    <h2 className="mt-4 text-2xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
+                    <h2 className="mt-2.5 text-xl font-semibold leading-tight tracking-tight text-white sm:mt-4 sm:text-4xl">
                       {item.title}
                     </h2>
 
-                    <p className="mt-1.5 text-xs font-semibold tracking-wide text-[#9cf542] sm:text-sm">
+                    <p className="mt-1 text-xs font-semibold tracking-wide text-[#9cf542] sm:mt-1.5 sm:text-sm">
                       {item.subtitle}
                     </p>
 
-                    <p className="mt-3 text-xs leading-relaxed text-[#ecf7dc]/95 sm:text-base">
+                    <p className="mt-2 text-[13px] leading-snug text-[#ecf7dc]/95 sm:mt-3 sm:text-base sm:leading-relaxed">
                       {item.description}
                     </p>
 
-                    <p className="mt-4 border-t border-white/15 pt-3 text-[11px] font-medium uppercase tracking-widest text-[#ffd966]">
+                    <p className="mt-2.5 border-t border-white/15 pt-2 text-[10px] font-medium uppercase tracking-widest text-[#ffd966] sm:mt-4 sm:pt-3 sm:text-[11px]">
                       {item.meta}
                     </p>
                   </div>
@@ -513,8 +516,8 @@ export default function ForestToFactoryJourney() {
                     isPhotoLeft ? "lg:order-1" : "lg:order-2"
                   }`}
                 >
-                  <div className="apple-liquid-glass overflow-hidden rounded-[28px] p-2 shadow-[0_28px_72px_rgba(0,0,0,0.45)] sm:p-2.5">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[#082412]">
+                  <div className="apple-liquid-glass overflow-hidden rounded-[22px] p-1.5 shadow-[0_28px_72px_rgba(0,0,0,0.45)] sm:rounded-[28px] sm:p-2.5">
+                    <div className="relative h-[22vh] min-h-[145px] max-h-[195px] w-full overflow-hidden rounded-[16px] bg-[#082412] sm:aspect-[16/10] sm:h-auto sm:max-h-none sm:min-h-0 sm:rounded-[20px]">
                       <Image
                         src={item.image}
                         alt={item.imageAlt}
