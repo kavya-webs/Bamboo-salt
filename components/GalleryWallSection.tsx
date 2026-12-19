@@ -102,7 +102,7 @@ export default function GalleryWallSection() {
   return (
     <section
       id="gallery"
-      className="scroll-mt-20 overflow-hidden bg-[#faf8f0] py-16 text-[#14230d] sm:py-24"
+      className="scroll-mt-20 overflow-hidden bg-[#fcfbf5] py-16 text-[#0a2e16] sm:py-24"
     >
       {/* Row 1: Top Horizontal Photo Strip (continuous right-to-left loop) */}
       <GalleryLoopStrip
@@ -125,19 +125,19 @@ export default function GalleryWallSection() {
           />
         </div>
 
-        {/* Center Warm Sand Title Card (full-width on mobile, center column on desktop) */}
-        <div className="relative flex min-h-[320px] items-center justify-center bg-[#ebe3c9] px-8 py-20 text-center sm:min-h-[360px] md:col-span-4 lg:min-h-[400px]">
+        {/* Center Sunlit Cream Title Card (full-width on mobile, center column on desktop) */}
+        <div className="relative flex min-h-[320px] items-center justify-center bg-[#f2f5de] px-8 py-20 text-center ring-1 ring-[#1b7a34]/12 sm:min-h-[360px] md:col-span-4 lg:min-h-[400px]">
           {/* Subtle corner notches matching reference wall card */}
-          <span className="pointer-events-none absolute left-3 top-3 h-2 w-2 rounded-full bg-[#faf8f0]" />
-          <span className="pointer-events-none absolute right-3 top-3 h-2 w-2 rounded-full bg-[#faf8f0]" />
-          <span className="pointer-events-none absolute bottom-3 left-3 h-2 w-2 rounded-full bg-[#faf8f0]" />
-          <span className="pointer-events-none absolute bottom-3 right-3 h-2 w-2 rounded-full bg-[#faf8f0]" />
+          <span className="pointer-events-none absolute left-3 top-3 h-2 w-2 rounded-full bg-[#1b7a34]/30" />
+          <span className="pointer-events-none absolute right-3 top-3 h-2 w-2 rounded-full bg-[#1b7a34]/30" />
+          <span className="pointer-events-none absolute bottom-3 left-3 h-2 w-2 rounded-full bg-[#1b7a34]/30" />
+          <span className="pointer-events-none absolute bottom-3 right-3 h-2 w-2 rounded-full bg-[#1b7a34]/30" />
 
           <div className="space-y-3">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.24em] text-[#4c6930]">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.24em] text-[#1b7a34]">
               Bamu Gallery
             </span>
-            <h2 className="text-3xl font-normal leading-[1.16] tracking-tight text-[#14230d] sm:text-4xl">
+            <h2 className="text-3xl font-semibold leading-[1.16] tracking-tight text-[#0a2e16] sm:text-4xl">
               A Living Wall
               <br />
               of Bamboo &amp; Fire

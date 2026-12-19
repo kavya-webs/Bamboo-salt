@@ -171,7 +171,7 @@ export default function ReviewsSection() {
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="relative overflow-hidden border-t border-[#14230d]/10 bg-[#f4f1e4] py-20 text-[#14230d] sm:py-28"
+      className="relative overflow-hidden border-t border-[#10381e]/10 bg-[#f3f6e4] py-20 text-[#0a2e16] sm:py-28"
     >
       <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-8">
         <BambooNodeDivider className="mb-12" />
@@ -179,31 +179,31 @@ export default function ReviewsSection() {
         {/* Header + Aggregate Rating + Filter Pills */}
         <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-2.5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#4c881c]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#1b7a34]">
               <span>04</span>
-              <span className="h-1 w-1 rounded-full bg-[#4c881c]" />
+              <span className="h-1 w-1 rounded-full bg-[#1b7a34]" />
               <span>Trusted Voices</span>
             </div>
             <h2
               id="reviews-heading"
-              className="text-3xl font-medium tracking-tight text-[#14230d] sm:text-5xl"
+              className="text-3xl font-semibold tracking-tight text-[#0a2e16] sm:text-5xl"
             >
               Retail &amp; Wholesale Buyer Reviews
             </h2>
-            <p className="text-sm leading-relaxed text-[#4c5d41] sm:text-base">
+            <p className="text-sm leading-relaxed text-[#2f523a] sm:text-base">
               Verified feedback from daily mineral ritualists, Michelin
               kitchens, apothecaries, and global bulk kiln partners.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#d8b36a]/40 bg-[#09160d] px-4 py-2 text-xs font-semibold text-[#f7f3da]">
-              <Star className="h-4 w-4 fill-[#e8cd8b] text-[#e8cd8b]" />
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#ffd966]/45 bg-[#0b2b16] px-4 py-2 text-xs font-semibold text-[#fcfbf5]">
+              <Star className="h-4 w-4 fill-[#ffd966] text-[#ffd966]" />
               <span className="tabular-nums">{averageRating} / 5.0</span>
-              <span className="text-[#b9c6a3]">({reviews.length} Reviews)</span>
+              <span className="text-[#bce8a8]">({reviews.length} Reviews)</span>
             </div>
 
-            <div className="inline-flex rounded-full border border-[#14230d]/15 bg-white p-1">
+            <div className="inline-flex rounded-full border border-[#10381e]/15 bg-white p-1">
               {(
                 [
                   { id: "all", label: "All" },
@@ -219,8 +219,8 @@ export default function ReviewsSection() {
                     onClick={() => setFilter(tab.id)}
                     className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       active
-                        ? "bg-[#09160d] text-[#e8cd8b]"
-                        : "text-[#4c5d41] hover:text-[#14230d]"
+                        ? "bg-[#0b2b16] text-[#8df542]"
+                        : "text-[#2f523a] hover:text-[#0a2e16]"
                     }`}
                   >
                     {tab.label}
@@ -242,8 +242,8 @@ export default function ReviewsSection() {
                   key={item.id}
                   className={`flex flex-col justify-between rounded-3xl border p-6 shadow-xs transition-shadow hover:shadow-md ${
                     isBulk
-                      ? "border-[#d8b36a]/35 bg-[#09160d] text-[#f7f3da]"
-                      : "border-[#14230d]/10 bg-white text-[#14230d]"
+                      ? "border-[#ffd966]/40 bg-[#0b2b16] text-[#fcfbf5]"
+                      : "border-[#10381e]/10 bg-white text-[#0a2e16]"
                   }`}
                 >
                   <div>
@@ -259,8 +259,8 @@ export default function ReviewsSection() {
                             className={`h-3.5 w-3.5 ${
                               starIdx < item.rating
                                 ? isBulk
-                                  ? "fill-[#e8cd8b] text-[#e8cd8b]"
-                                  : "fill-[#4c881c] text-[#4c881c]"
+                                  ? "fill-[#ffd966] text-[#ffd966]"
+                                  : "fill-[#1b7a34] text-[#1b7a34]"
                                 : "text-current opacity-20"
                             }`}
                           />
@@ -270,8 +270,8 @@ export default function ReviewsSection() {
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
                           isBulk
-                            ? "border border-[#d8b36a]/35 bg-[#162d1a] text-[#e8cd8b]"
-                            : "bg-[#eef3e2] text-[#2c5311]"
+                            ? "border border-[#ffd966]/35 bg-[#123d21] text-[#ffd966]"
+                            : "bg-[#eaf8de] text-[#1b7a34]"
                         }`}
                       >
                         {isBulk ? (
@@ -597,7 +597,7 @@ export default function ReviewsSection() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#09160d] px-5 py-3 text-sm font-semibold text-[#e8cd8b] transition-colors hover:bg-[#19351e] disabled:opacity-60"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0b2b16] px-5 py-3 text-sm font-semibold text-[#8df542] transition-colors hover:bg-[#1b7a34] hover:text-white disabled:opacity-60"
               >
                 {submitting ? (
                   <>

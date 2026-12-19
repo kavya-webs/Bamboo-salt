@@ -161,7 +161,7 @@ export default function HeroNavbar({
                     : "apple-liquid-glass text-[#f7f3da] hover:bg-white/15"
                 }`}
               >
-                <ShoppingBag className="h-3.5 w-3.5 text-[#cbe970]" />
+                <ShoppingBag className="h-3.5 w-3.5 text-[#8df542]" />
                 <span className="tabular-nums">{totalCount}</span>
               </button>
             )}
@@ -171,13 +171,13 @@ export default function HeroNavbar({
               href="/inquiry"
               className={`hidden md:inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all ${
                 pathname === "/inquiry"
-                  ? "bg-[#cbe970] text-[#09160d] shadow-md"
+                  ? "bg-[#8df542] text-[#082412] shadow-md"
                   : lightTopInk && !scrolled
-                    ? "bg-[#0d1e12] text-[#f6efcb] hover:bg-[#23431c]"
-                    : "apple-liquid-glass text-[#f7f3da] hover:bg-white/22"
+                    ? "bg-[#0b2b16] text-[#fcfbf5] hover:bg-[#1b7a34]"
+                    : "apple-liquid-glass text-[#fcfbf5] hover:bg-white/22"
               }`}
             >
-              <Calendar className="h-3.5 w-3.5 text-[#cbe970]" />
+              <Calendar className="h-3.5 w-3.5 text-[#8df542]" />
               <span>Inquiry</span>
             </Link>
 
@@ -216,7 +216,7 @@ export default function HeroNavbar({
 
         <nav
           aria-label="Mobile navigation slider"
-          className={`fixed bottom-0 right-0 top-0 z-10 flex w-[86vw] max-w-sm flex-col justify-between overflow-hidden border-l border-[#d8b36a]/20 bg-[#09160d] p-7 text-[#f7f3da] shadow-2xl transition-transform duration-300 ease-out ${
+          className={`fixed bottom-0 right-0 top-0 z-10 flex w-[86vw] max-w-sm flex-col justify-between overflow-hidden border-l border-[#8df542]/25 bg-[#0a2815] p-7 text-[#fcfbf5] shadow-2xl transition-transform duration-300 ease-out ${
             menuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
@@ -272,7 +272,7 @@ export default function HeroNavbar({
             <Link
               href="/inquiry"
               onClick={() => setMenuOpen(false)}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#e8cd8b] px-5 py-3 text-sm font-semibold text-[#09160d] transition-colors hover:bg-[#cbe970]"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#ffd966] px-5 py-3 text-sm font-semibold text-[#082412] transition-colors hover:bg-[#8df542]"
             >
               <Calendar className="h-4 w-4" />
               Book Inquiry Meeting
@@ -284,10 +284,10 @@ export default function HeroNavbar({
                 setMenuOpen(false);
                 openCart();
               }}
-              className="flex w-full cursor-pointer items-center justify-between rounded-full border border-[#d8b36a]/25 bg-[#122616] px-5 py-3 text-sm font-semibold text-[#f7f3da] transition-colors hover:bg-[#1b3620]"
+              className="flex w-full cursor-pointer items-center justify-between rounded-full border border-[#8df542]/30 bg-[#123d21] px-5 py-3 text-sm font-semibold text-[#fcfbf5] transition-colors hover:bg-[#19532d]"
             >
               <span className="inline-flex items-center gap-2">
-                <ShoppingBag className="h-4 w-4 text-[#cbe970]" />
+                <ShoppingBag className="h-4 w-4 text-[#8df542]" />
                 Shopping Bag
               </span>
               <span className="tabular-nums">{totalCount}</span>

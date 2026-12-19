@@ -14,7 +14,7 @@ export default function FaqSection() {
   return (
     <section
       id="faqs"
-      className="relative scroll-mt-20 overflow-hidden border-t border-[#14230d]/10 bg-[#faf8ef] pb-24 pt-16 text-[#14230d] sm:pb-32 sm:pt-24"
+      className="relative scroll-mt-20 overflow-hidden border-t border-[#10381e]/10 bg-[#fcfbf5] pb-24 pt-16 text-[#0a2e16] sm:pb-32 sm:pt-24"
     >
       <BambooStalkDecor
         tone="light"
@@ -31,15 +31,15 @@ export default function FaqSection() {
         <BambooNodeDivider className="mb-10" />
 
         <div className="mb-12 text-center">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#3d6a22]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#1b7a34]">
             <span>06</span>
-            <span className="h-1 w-1 rounded-full bg-[#4c881c]" />
+            <span className="h-1 w-1 rounded-full bg-[#1b7a34]" />
             <span>FAQs</span>
           </div>
-          <h2 className="mt-3 text-3xl font-medium tracking-tight text-[#14230d] sm:text-5xl">
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#0a2e16] sm:text-5xl">
             Frequently Asked Questions
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-[#4c5d41] sm:text-base">
+          <p className="mx-auto mt-3 max-w-xl text-sm text-[#2f523a] sm:text-base">
             Everything you need to know about our roasting tiers, Powder vs.
             Granules textures, and daily mineral rituals.
           </p>
@@ -56,10 +56,10 @@ export default function FaqSection() {
                   aria-expanded={isOpen}
                   className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
                 >
-                  <span className="text-base font-medium text-[#14230d] sm:text-lg">
+                  <span className="text-base font-semibold text-[#0a2e16] sm:text-lg">
                     {item.question}
                   </span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#14230d]/15 text-[#14230d] transition-colors">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#1b7a34]/25 text-[#1b7a34] transition-colors">
                     {isOpen ? (
                       <Minus className="h-4 w-4" />
                     ) : (
@@ -76,7 +76,7 @@ export default function FaqSection() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-3xl text-sm leading-relaxed text-[#4c5d41] sm:text-base">
+                    <p className="max-w-3xl text-sm leading-relaxed text-[#2f523a] sm:text-base">
                       {item.answer}
                     </p>
                   </div>
@@ -89,7 +89,7 @@ export default function FaqSection() {
         <div className="mt-8 flex justify-center">
           <Link
             href="/faqs"
-            className="inline-flex items-center gap-2 rounded-full border border-[#14230d]/20 bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#14230d] transition-colors hover:border-[#4c881c] hover:bg-[#f2efe1]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#10381e]/20 bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#0a2e16] transition-colors hover:border-[#1b7a34] hover:bg-[#eef8e4]"
           >
             View All 12 FAQs
             <ArrowRight className="h-3.5 w-3.5" />

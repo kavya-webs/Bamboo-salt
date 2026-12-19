@@ -40,11 +40,11 @@ export default function RevealFooter() {
   };
 
   return (
-    <footer className="sticky bottom-0 z-0 overflow-hidden bg-[#263623] text-[#e8ece1]">
+    <footer className="sticky bottom-0 z-0 overflow-hidden bg-[#0a2815] text-[#eef6e6]">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col px-6 pb-20 pt-12 sm:px-10 sm:pt-16 md:pb-4">
         {/* Mobile Giant Brand Wordmark at Top (matches mobile screenshot) */}
         <div className="mb-10 select-none text-center md:hidden">
-          <span className="block font-black leading-[0.85] tracking-[-0.04em] text-[#607259]/75 text-[22vw]">
+          <span className="block font-black leading-[0.85] tracking-[-0.04em] text-[#8df542]/25 text-[22vw]">
             BAMU
           </span>
         </div>
@@ -69,11 +69,11 @@ export default function RevealFooter() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="guest@example.com"
-                className="w-full border border-white/25 bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/50 outline-none focus:border-[#cbe970]"
+                className="w-full rounded-xl border border-[#8df542]/25 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/55 outline-none focus:border-[#8df542]"
               />
               <button
                 type="submit"
-                className="shrink-0 cursor-pointer bg-[#61735a] px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#73886b]"
+                className="shrink-0 cursor-pointer rounded-xl bg-[#8df542] px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#082412] transition-colors hover:bg-[#ffd966]"
               >
                 Subscribe
               </button>
@@ -156,7 +156,7 @@ export default function RevealFooter() {
 
         {/* Desktop Giant Edge-to-Edge BAMU Wordmark (matches desktop screenshot) */}
         <div className="order-4 mt-10 hidden select-none overflow-hidden md:block">
-          <span className="block text-center font-black leading-[0.82] tracking-[-0.04em] text-[#5e7057]/75 text-[23vw]">
+          <span className="block text-center font-black leading-[0.82] tracking-[-0.04em] text-[#8df542]/22 text-[23vw]">
             BAMU
           </span>
         </div>
