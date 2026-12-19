@@ -58,8 +58,8 @@ export default function MinimalistProductCard({
     <article
       className={`group flex flex-col overflow-hidden rounded-[28px] transition-all duration-300 ${
         featured
-          ? "bg-[#0b2b16] text-[#fcfbf5] ring-1 ring-[#8df542]/45 shadow-[0_28px_68px_rgba(10,46,22,0.28)] hover:-translate-y-1.5"
-          : "apple-liquid-glass-light text-[#0a2e16] hover:-translate-y-1 hover:shadow-xl"
+          ? "bg-gradient-to-b from-[#133b20]/95 to-[#082412]/95 text-[#fcfbf5] ring-1 ring-[#ffd966]/70 shadow-[0_28px_68px_rgba(0,0,0,0.45)] backdrop-blur-xl hover:-translate-y-1.5"
+          : "apple-liquid-glass text-[#fcfbf5] hover:-translate-y-1 hover:shadow-2xl"
       }`}
     >
       {/* Clean Uncluttered Product Photo */}
@@ -91,15 +91,15 @@ export default function MinimalistProductCard({
               href={`/products/${product.slug}`}
               className={`font-semibold tracking-tight transition-colors ${
                 featured
-                  ? "text-xl text-[#fcfbf5] hover:text-[#8df542]"
-                  : "text-lg text-[#0a2e16] hover:text-[#1b7a34]"
+                  ? "text-xl text-[#fcfbf5] hover:text-[#ffd966]"
+                  : "text-lg text-white hover:text-[#8df542]"
               }`}
             >
               {product.name}
             </Link>
             <span
               className={`shrink-0 font-semibold tracking-tight tabular-nums ${
-                featured ? "text-2xl text-[#ffd966]" : "text-xl text-[#0a2e16]"
+                featured ? "text-2xl text-[#ffd966]" : "text-xl text-[#8df542]"
               }`}
             >
               ${price}
@@ -108,7 +108,7 @@ export default function MinimalistProductCard({
 
           <p
             className={`mt-2.5 line-clamp-2 text-sm leading-relaxed ${
-              featured ? "text-[#e4f3dc]/90" : "text-[#2f523a]"
+              featured ? "text-[#f2efe1]" : "text-[#e4f3dc]/90"
             }`}
           >
             {product.shortDescription}
@@ -122,8 +122,8 @@ export default function MinimalistProductCard({
             onClick={handleBuyNow}
             className={`flex-1 cursor-pointer rounded-full px-5 py-3 text-xs font-semibold tracking-wide transition-all active:scale-[0.98] ${
               featured
-                ? "bg-[#ffd966] text-[#082412] hover:bg-[#8df542]"
-                : "bg-[#0b2b16] text-[#fcfbf5] hover:bg-[#1b7a34]"
+                ? "bg-[#ffd966] text-[#082412] hover:bg-[#ffe899]"
+                : "bg-[#8df542] text-[#082412] hover:bg-[#b5ff73]"
             }`}
           >
             Buy Now
@@ -138,10 +138,10 @@ export default function MinimalistProductCard({
               featured
                 ? added
                   ? "border-[#8df542] bg-[#8df542] text-[#082412]"
-                  : "border-[#8df542]/40 bg-[#123d21] text-[#8df542] hover:bg-[#19532d]"
+                  : "border-[#ffd966]/45 bg-white/10 text-[#ffd966] hover:bg-white/20"
                 : added
-                  ? "border-[#1b7a34] bg-[#1b7a34] text-white"
-                  : "border-[#0b2b16]/20 bg-white/85 text-[#0b2b16] hover:border-[#1b7a34] hover:text-[#1b7a34]"
+                  ? "border-[#8df542] bg-[#8df542] text-[#082412]"
+                  : "border-[#8df542]/40 bg-white/10 text-[#8df542] hover:bg-white/20"
             }`}
           >
             {added ? (

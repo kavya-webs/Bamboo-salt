@@ -6,6 +6,8 @@ import Link from "next/link";
 import {
   ArrowDown,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   Flame,
   Gem,
@@ -19,38 +21,43 @@ import { BambooStalkDecor, SaltCrystalCluster } from "./BambooSaltMotifs";
 const STEP_META = [
   {
     icon: Sparkles,
-    zone: "Damyang Bamboo Grove",
+    zone: "Damyang Grove",
     turnDir: 1, // enters turning right
     glow: "rgba(118, 232, 66, 0.34)",
     badgeBg: "bg-[#8df542] text-[#082412]",
+    alchemyNote: "Silica-rich green sap locks trace minerals inside raw sea salt.",
   },
   {
     icon: Layers,
-    zone: "Hwangto Clay & Packing Workshop",
+    zone: "Hwangto Clay Packing",
     turnDir: -1, // turns left into factory workshop
     glow: "rgba(245, 196, 81, 0.34)",
     badgeBg: "bg-[#ffd966] text-[#1a2208]",
+    alchemyNote: "Iron-dense red Hwangto clay infuses detoxifying bio-elements under heat.",
   },
   {
     icon: Flame,
-    zone: "Pinewood Firing Kilns",
+    zone: "Pinewood Kilns",
     turnDir: 1, // turns right toward blazing kilns
     glow: "rgba(255, 136, 56, 0.38)",
     badgeBg: "bg-[#ff9b42] text-[#1c1004]",
+    alchemyNote: "Repeating 10-hour firings vaporize impurities and sulfur bitter notes.",
   },
   {
     icon: Gem,
-    zone: "1,500°C Lava Fusion Core",
+    zone: "1,500°C Molten Core",
     turnDir: -1, // turns left into molten purple core
     glow: "rgba(192, 118, 255, 0.38)",
     badgeBg: "bg-[#d09aff] text-[#190a29]",
+    alchemyNote: "Pine resin surges heat past 1,350°C to fuse crystal into purple stone.",
   },
   {
     icon: Leaf,
-    zone: "Crystal Grading Atelier",
+    zone: "Crystal Atelier",
     turnDir: 1, // final right turn into finished salt
     glow: "rgba(134, 240, 148, 0.34)",
     badgeBg: "bg-[#a5f584] text-[#082412]",
+    alchemyNote: "Stone ingots are micro-milled into bio-alkaline powder and crystals.",
   },
 ] as const;
 
@@ -93,6 +100,7 @@ export default function ForestToFactoryJourney() {
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const [activeIndex, setActiveIndex] = useState(-1); // -1 = hero/about, 0..4 = step 1..5
+  const [alchemyOpenStep, setAlchemyOpenStep] = useState<number | null>(null);
 
   useEffect(() => {
     let rafId = 0;
@@ -419,13 +427,23 @@ export default function ForestToFactoryJourney() {
         </section>
 
         {/* STAGE 02: COMPACT TRAIL COMPASS HUD (Responsive Desktop + Mobile) */}
-        {/* STAGE 02: COMPACT TRAIL COMPASS HUD (Responsive Desktop + Mobile, positioned below navbar) */}
+        {/* STAGE 02: COMPACT TRAIL COMPASS HUD (Responsive Desktop + Mobile, with Prev/Next controls) */}
         <div
           ref={hudRef}
           className="pointer-events-none absolute left-0 right-0 top-[4.5rem] z-30 flex justify-center px-3 will-change-opacity sm:top-[5.25rem] sm:px-4"
           style={{ opacity: 0 }}
         >
-          <div className="apple-liquid-glass inline-flex flex-wrap items-center justify-center gap-1 rounded-full px-2.5 py-1 sm:gap-2 sm:px-4 sm:py-1.5">
+          <div className="apple-liquid-glass inline-flex flex-wrap items-center justify-center gap-1 rounded-full px-2 py-1 sm:gap-1.5 sm:px-3 sm:py-1.5">
+            <button
+              type="button"
+              onClick={() => jumpToStep(Math.max(0, activeIndex - 1))}
+              disabled={activeIndex <= 0}
+              aria-label="Previous process stage"
+              className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/15 hover:text-white disabled:cursor-not-allowed disabled:opacity-30 sm:h-7 sm:w-7"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+            </button>
+
             {BAMBU_PROCESS_STEPS.map((s, idx) => {
               const active = activeIndex === idx;
               return (
@@ -446,6 +464,20 @@ export default function ForestToFactoryJourney() {
                 </button>
               );
             })}
+
+            <button
+              type="button"
+              onClick={() =>
+                jumpToStep(
+                  Math.min(BAMBU_PROCESS_STEPS.length - 1, Math.max(0, activeIndex + 1))
+                )
+              }
+              disabled={activeIndex >= BAMBU_PROCESS_STEPS.length - 1}
+              aria-label="Next process stage"
+              className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/15 hover:text-white disabled:cursor-not-allowed disabled:opacity-30 sm:h-7 sm:w-7"
+            >
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
           </div>
         </div>
 
@@ -454,6 +486,7 @@ export default function ForestToFactoryJourney() {
           const meta = STEP_META[idx];
           const Icon = meta.icon;
           const isPhotoLeft = idx % 2 === 0;
+          const showingAlchemy = alchemyOpenStep === idx;
 
           return (
             <div
@@ -461,7 +494,7 @@ export default function ForestToFactoryJourney() {
               ref={(el) => {
                 stepRefs.current[idx] = el;
               }}
-              className="pointer-events-none absolute inset-0 flex items-start justify-center px-4 pb-20 pt-[7.5rem] will-change-[transform,opacity] sm:items-center sm:px-10 sm:pb-16 sm:pt-36"
+              className="pointer-events-none absolute inset-0 flex items-start justify-center px-5 pb-20 pt-[7.5rem] will-change-[transform,opacity] sm:items-center sm:px-10 sm:pb-16 sm:pt-36"
               style={{ opacity: 0 }}
             >
               {/* Atmospheric Glow Behind Active Process Stage */}
@@ -473,17 +506,17 @@ export default function ForestToFactoryJourney() {
                 }}
               />
 
-              <div className="relative mx-auto grid w-full max-w-6xl items-center gap-3 sm:gap-7 lg:grid-cols-12 lg:gap-8">
-                {/* Step Narrative Card (Liquid Glass) */}
+              <div className="relative mx-auto grid w-full max-w-[354px] items-center gap-3 sm:max-w-xl sm:gap-7 lg:max-w-6xl lg:grid-cols-12 lg:gap-8">
+                {/* Step Narrative Card (Liquid Glass) — min-w-0 prevents wide pill expansion in CSS Grid */}
                 <div
-                  className={`order-2 lg:col-span-5 ${
+                  className={`order-2 min-w-0 lg:col-span-5 ${
                     isPhotoLeft ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
-                  <div className="apple-liquid-glass rounded-[22px] p-4 sm:rounded-[28px] sm:p-8">
-                    <div className="flex items-center justify-between gap-2">
+                  <div className="apple-liquid-glass min-w-0 overflow-hidden rounded-[22px] p-4 sm:rounded-[28px] sm:p-8">
+                    <div className="flex min-w-0 items-center justify-between gap-2">
                       <span
-                        className={`inline-flex max-w-full items-center gap-1.5 truncate rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider sm:px-3 sm:py-1 sm:text-[11px] ${meta.badgeBg}`}
+                        className={`inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider sm:px-3 sm:py-1 sm:text-[11px] ${meta.badgeBg}`}
                       >
                         <Icon className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
                         <span className="truncate">
@@ -501,22 +534,33 @@ export default function ForestToFactoryJourney() {
                     </p>
 
                     <p className="mt-2 text-[13px] leading-snug text-[#ecf7dc]/95 sm:mt-3 sm:text-base sm:leading-relaxed">
-                      {item.description}
+                      {showingAlchemy ? meta.alchemyNote : item.description}
                     </p>
 
-                    <p className="mt-2.5 border-t border-white/15 pt-2 text-[10px] font-medium uppercase tracking-widest text-[#ffd966] sm:mt-4 sm:pt-3 sm:text-[11px]">
-                      {item.meta}
-                    </p>
+                    <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-white/15 pt-2 sm:mt-4 sm:pt-3">
+                      <span className="min-w-0 truncate text-[10px] font-medium uppercase tracking-widest text-[#ffd966] sm:text-[11px]">
+                        {item.meta}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setAlchemyOpenStep(showingAlchemy ? null : idx)
+                        }
+                        className="shrink-0 cursor-pointer rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white/20"
+                      >
+                        {showingAlchemy ? "Story" : "Alchemy"}
+                      </button>
+                    </div>
                   </div>
                 </div>
 
-                {/* Live Stage Documentary Photograph */}
+                {/* Live Stage Documentary Photograph — min-w-0 ensures symmetric mobile card margins */}
                 <div
-                  className={`order-1 lg:col-span-7 ${
+                  className={`order-1 min-w-0 lg:col-span-7 ${
                     isPhotoLeft ? "lg:order-1" : "lg:order-2"
                   }`}
                 >
-                  <div className="apple-liquid-glass overflow-hidden rounded-[22px] p-1.5 shadow-[0_28px_72px_rgba(0,0,0,0.45)] sm:rounded-[28px] sm:p-2.5">
+                  <div className="apple-liquid-glass min-w-0 overflow-hidden rounded-[22px] p-1.5 shadow-[0_28px_72px_rgba(0,0,0,0.45)] sm:rounded-[28px] sm:p-2.5">
                     <div className="relative h-[22vh] min-h-[145px] max-h-[195px] w-full overflow-hidden rounded-[16px] bg-[#082412] sm:aspect-[16/10] sm:h-auto sm:max-h-none sm:min-h-0 sm:rounded-[20px]">
                       <Image
                         src={item.image}
