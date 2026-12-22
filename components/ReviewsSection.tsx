@@ -31,6 +31,16 @@ import {
 const MAX_PHOTOS = 3;
 const MAX_BYTES = 2 * 1024 * 1024;
 const ACCEPTED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const COVERFLOW_OFFSETS = [-3, -2, -1, 0, 1, 2, 3] as const;
+
+function getReviewBackdrop(item: CustomerReview): string {
+  if (item.photos.length > 0) return item.photos[0];
+  if (item.buyerType === "bulk") return "/images/craft-kiln.webp";
+  if (item.productBought.includes("12X")) return "/images/product-12x.webp";
+  if (item.productBought.includes("9X")) return "/images/product-9x.webp";
+  if (item.productBought.includes("6X")) return "/images/product-6x.webp";
+  return "/images/product-3x.webp";
+}
 
 interface PendingPhoto {
   file: File;
@@ -41,6 +51,8 @@ export default function ReviewsSection() {
   const [reviews, setReviews] = useState<CustomerReview[]>(SEEDED_REVIEWS);
   const [filter, setFilter] = useState<"all" | BuyerType>("all");
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+  const [desktopCursor, setDesktopCursor] = useState(0);
+  const [desktopPaused, setDesktopPaused] = useState(false);
 
   // Submission form state
   const [name, setName] = useState("");
@@ -98,6 +110,15 @@ export default function ReviewsSection() {
       if (resumeTimerRef.current) window.clearTimeout(resumeTimerRef.current);
     };
   }, [filteredReviews.length, filter]);
+
+  // Auto-advance desktop Cover-Flow carousel cleanly every 3.8s unless paused/lightbox open
+  useEffect(() => {
+    if (desktopPaused || lightboxSrc || filteredReviews.length === 0) return;
+    const timer = window.setInterval(() => {
+      setDesktopCursor((prev) => prev + 1);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, [desktopPaused, lightboxSrc, filteredReviews.length]);
 
   const pauseMobileGlide = () => {
     railPausedRef.current = true;
@@ -243,8 +264,8 @@ export default function ReviewsSection() {
       <div className="relative z-10 mx-auto w-full max-w-[1380px] px-5 sm:px-8">
         <BambooNodeDivider tone="dark" className="mb-12" />
 
-        {/* Header + Aggregate Rating + Filter Pills */}
-        <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        {/* Centered Editorial Header + Rating & Filter Controls (Desktop mirrors reference video header) */}
+        <div className="mb-10 flex flex-col items-center justify-between gap-6 text-center">
           <div className="max-w-2xl space-y-2.5">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#8df542]">
               <span>04</span>
@@ -255,15 +276,14 @@ export default function ReviewsSection() {
               id="reviews-heading"
               className="text-3xl font-semibold tracking-tight text-white sm:text-5xl"
             >
-              Retail &amp; Wholesale Buyer Reviews
+              Crafted for Every Daily Ritual &amp; Kitchen
             </h2>
             <p className="text-sm leading-relaxed text-[#e4f3dc]/90 sm:text-base">
-              Verified feedback from daily mineral ritualists, Michelin
-              kitchens, apothecaries, and global bulk kiln partners.
+              Verified feedback from mineral ritualists, fine kitchens, and global bulk kiln partners.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <div className="apple-liquid-glass inline-flex items-center gap-2.5 rounded-full border-[#ffd966]/45 px-4 py-2 text-xs font-semibold text-[#fcfbf5]">
               <Star className="h-4 w-4 fill-[#ffd966] text-[#ffd966]" />
               <span className="tabular-nums">{averageRating} / 5.0</span>
@@ -283,7 +303,10 @@ export default function ReviewsSection() {
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => setFilter(tab.id)}
+                    onClick={() => {
+                      setFilter(tab.id);
+                      setDesktopCursor(0);
+                    }}
                     className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       active
                         ? "bg-[#8df542] text-[#082412]"
@@ -297,9 +320,204 @@ export default function ReviewsSection() {
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Main 12-Col Layout: Reviews Carousel (mobile) / Grid (desktop) + Professional Review Desk */}
-        <div className="grid min-w-0 gap-8 lg:grid-cols-12 lg:items-start">
+      {/* Desktop Full-Bleed 5-Card Cover-Flow Showcase Matching Reference Video (lg+) */}
+      <div
+        className="relative z-10 hidden w-full lg:block"
+        onMouseEnter={() => setDesktopPaused(true)}
+        onMouseLeave={() => setDesktopPaused(false)}
+      >
+        <div
+          className="relative mx-auto h-[490px] w-full overflow-hidden [--cf-step:314px] xl:h-[510px] xl:[--cf-step:346px]"
+          aria-roledescription="carousel"
+          aria-label="Customer reviews cover-flow showcase"
+        >
+          {/* Soft side vignettes echoing edge cards fading smoothly outward */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-40 w-24 bg-gradient-to-r from-[#082412] to-transparent xl:w-36"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-40 w-24 bg-gradient-to-l from-[#082412] to-transparent xl:w-36"
+          />
+
+          {COVERFLOW_OFFSETS.map((offset) => {
+            const k = desktopCursor + offset;
+            const len = filteredReviews.length || 1;
+            const itemIdx = ((k % len) + len) % len;
+            const item = filteredReviews[itemIdx];
+            if (!item) return null;
+
+            const isCenter = offset === 0;
+            const absOff = Math.abs(offset);
+            const scale =
+              isCenter ? 1 : absOff === 1 ? 0.88 : absOff === 2 ? 0.79 : 0.7;
+            const opacity =
+              isCenter ? 1 : absOff === 1 ? 0.92 : absOff === 2 ? 0.68 : 0;
+            const zIndex = 30 - absOff * 10;
+            const isBulk = item.buyerType === "bulk";
+            const backdropSrc = getReviewBackdrop(item);
+
+            return (
+              <article
+                key={k}
+                onClick={() => {
+                  if (!isCenter) setDesktopCursor(k);
+                }}
+                aria-hidden={absOff >= 3}
+                style={{
+                  transform: `translate3d(calc(-50% + var(--cf-step) * ${offset}), -50%, 0) scale(${scale})`,
+                  opacity,
+                  zIndex,
+                  transition:
+                    "transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 520ms ease",
+                }}
+                className={`absolute left-1/2 top-1/2 flex h-[454px] w-[308px] flex-col justify-end overflow-hidden rounded-[26px] border bg-[#06180c] shadow-[0_26px_70px_rgba(0,0,0,0.5)] xl:h-[476px] xl:w-[336px] ${
+                  isCenter
+                    ? "cursor-default border-white/40 ring-1 ring-[#8df542]/45"
+                    : "cursor-pointer border-white/15"
+                }`}
+              >
+                {/* Full-Bleed Portrait Craft / Product Photograph */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={backdropSrc}
+                  alt={item.productBought}
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                />
+
+                {/* Top gradient for visual depth */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-[#04140a]/65"
+                />
+
+                {/* Floating Inset Narrative Card inside bottom half (exact reference video signature) */}
+                <div
+                  className={`relative z-10 mx-3.5 mb-3.5 flex flex-col justify-between rounded-[20px] border p-5 backdrop-blur-md transition-colors duration-500 ${
+                    isCenter
+                      ? "border-white bg-[#fcfbf5]/95 text-[#082412] shadow-[0_14px_34px_rgba(4,20,10,0.3)]"
+                      : "border-white/55 bg-[#eef4ea]/85 text-[#142d1a]"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                          isBulk
+                            ? "bg-[#fff1c2] text-[#7a4b00]"
+                            : "bg-[#e3f8d3] text-[#155a27]"
+                        }`}
+                      >
+                        {isBulk ? (
+                          <Building2 className="h-3 w-3" />
+                        ) : (
+                          <ShoppingBag className="h-3 w-3" />
+                        )}
+                        {isBulk ? "Bulk Partner" : "Verified Buyer"}
+                      </span>
+
+                      <div
+                        className="flex items-center gap-0.5"
+                        aria-label={`${item.rating} out of 5 stars`}
+                      >
+                        {Array.from({ length: 5 }).map((_, starIdx) => (
+                          <Star
+                            key={starIdx}
+                            className={`h-3 w-3 ${
+                              starIdx < item.rating
+                                ? isBulk
+                                  ? "fill-[#d68c00] text-[#d68c00]"
+                                  : "fill-[#1b7a34] text-[#1b7a34]"
+                                : "text-[#082412]/20"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    <h3 className="mt-2.5 text-lg font-bold tracking-tight text-[#082412]">
+                      {item.name}
+                    </h3>
+
+                    <p
+                      className={`text-[11px] font-semibold ${
+                        isBulk ? "text-[#945c00]" : "text-[#1b7a34]"
+                      }`}
+                    >
+                      {item.productBought}
+                    </p>
+
+                    <p className="mt-2 line-clamp-4 text-[13px] leading-relaxed text-[#214229]">
+                      &ldquo;{item.review}&rdquo;
+                    </p>
+                  </div>
+
+                  <div className="mt-3.5 flex items-center justify-between border-t border-[#082412]/10 pt-2.5 text-[11px] text-[#45634b]">
+                    <span className="truncate font-medium">
+                      {item.locationOrRole || "Verified Customer"}
+                    </span>
+                    <div className="flex shrink-0 items-center gap-2">
+                      {item.photos.length > 0 && isCenter && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setLightboxSrc(item.photos[0]);
+                          }}
+                          aria-label={`Inspect photo from ${item.name}`}
+                          className="cursor-pointer rounded-full bg-[#082412]/10 px-2 py-0.5 text-[10px] font-semibold text-[#082412] transition-colors hover:bg-[#082412] hover:text-white"
+                        >
+                          Photo
+                        </button>
+                      )}
+                      <span className="tabular-nums">{item.createdAt}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Frosted Mist Veil dimming side & outer cards while centered card stays crisp */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 z-20 rounded-[26px] transition-opacity duration-500 ${
+                    isCenter
+                      ? "bg-transparent opacity-0"
+                      : absOff === 1
+                        ? "bg-[#0a2916]/42 opacity-100 backdrop-blur-[1px]"
+                        : "bg-[#082412]/62 opacity-100 backdrop-blur-[2px]"
+                  }`}
+                />
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Circular Prev / Next Arrow Buttons centered cleanly right below the active card */}
+        <div className="mt-4 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => setDesktopCursor((prev) => prev - 1)}
+            aria-label="Previous review card"
+            className="apple-liquid-glass flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-white transition-all hover:scale-105 hover:bg-white/25"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setDesktopCursor((prev) => prev + 1)}
+            aria-label="Next review card"
+            className="apple-liquid-glass flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-white transition-all hover:scale-105 hover:bg-white/25"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Lower Band: Mobile Swipeable Carousel + Centered Verified Review Desk */}
+      <div className="relative z-10 mx-auto w-full max-w-[1380px] px-5 sm:px-8">
+        <div className="grid min-w-0 gap-8 lg:mt-14">
           {/* Mobile & Tablet (< lg): Compact Auto-Gliding + Touch-Swipeable Review Carousel */}
           <div className="min-w-0 w-full overflow-hidden lg:hidden">
             <div className="mb-3 flex items-center justify-between gap-2">
@@ -402,114 +620,8 @@ export default function ReviewsSection() {
             </div>
           </div>
 
-          {/* Desktop (lg+): Clean 2-Col Reviews Grid */}
-          <div className="hidden gap-5 sm:grid-cols-2 lg:col-span-7 lg:grid">
-            {filteredReviews.map((item) => {
-              const isBulk = item.buyerType === "bulk";
-              return (
-                <article
-                  key={item.id}
-                  className={`flex flex-col justify-between rounded-3xl p-6 shadow-md transition-all hover:-translate-y-0.5 hover:shadow-xl ${
-                    isBulk
-                      ? "apple-liquid-glass border-[#ffd966]/45 bg-[#123c20]/75 text-[#fcfbf5]"
-                      : "apple-liquid-glass text-[#fcfbf5]"
-                  }`}
-                >
-                  <div>
-                    {/* Top Row: Stars + Buyer Type Pill */}
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div
-                        className="flex items-center gap-0.5"
-                        aria-label={`${item.rating} out of 5 stars`}
-                      >
-                        {Array.from({ length: 5 }).map((_, starIdx) => (
-                          <Star
-                            key={starIdx}
-                            className={`h-3.5 w-3.5 ${
-                              starIdx < item.rating
-                                ? isBulk
-                                  ? "fill-[#ffd966] text-[#ffd966]"
-                                  : "fill-[#8df542] text-[#8df542]"
-                                : "text-white/25"
-                            }`}
-                          />
-                        ))}
-                      </div>
-
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
-                          isBulk
-                            ? "border border-[#ffd966]/40 bg-[#1a4a2a] text-[#ffd966]"
-                            : "border border-[#8df542]/30 bg-[#10381e]/80 text-[#8df542]"
-                        }`}
-                      >
-                        {isBulk ? (
-                          <Building2 className="h-3 w-3" />
-                        ) : (
-                          <ShoppingBag className="h-3 w-3" />
-                        )}
-                        {isBulk ? "Bulk Partner" : "Verified Buyer"}
-                      </span>
-                    </div>
-
-                    {/* Product Bought Tag */}
-                    <p
-                      className={`mt-3 text-[11px] font-semibold ${
-                        isBulk ? "text-[#ffd966]" : "text-[#9cf542]"
-                      }`}
-                    >
-                      {item.productBought}
-                    </p>
-
-                    {/* Plain-text auto-escaped Review Quote */}
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#ecf7dc]">
-                      &ldquo;{item.review}&rdquo;
-                    </p>
-
-                    {/* Optional Safe Photos */}
-                    {item.photos.length > 0 && (
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        {item.photos.map((src, idx) => (
-                          <button
-                            key={`${item.id}-photo-${idx}`}
-                            type="button"
-                            onClick={() => setLightboxSrc(src)}
-                            aria-label={`View photo ${idx + 1} from ${item.name}`}
-                            className="relative h-14 w-14 cursor-pointer overflow-hidden rounded-xl border border-white/20 bg-black/25 transition-transform hover:scale-105"
-                          >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={src}
-                              alt={`Customer upload by ${item.name}`}
-                              className="h-full w-full object-cover"
-                            />
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Author Footer */}
-                  <div className="mt-5 flex items-center justify-between border-t border-white/12 pt-3.5 text-xs text-[#bce0b8]">
-                    <div>
-                      <p className="font-semibold text-white">{item.name}</p>
-                      {item.locationOrRole && (
-                        <p className="text-[11px] text-[#b4d6b0]">
-                          {item.locationOrRole}
-                        </p>
-                      )}
-                    </div>
-                    <span className="text-[11px] tabular-nums text-[#a5c8a2]">
-                      {item.createdAt}
-                    </span>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          {/* Right: Professional Verified Review Desk Submission Card */}
-          <aside className="relative min-w-0 overflow-hidden rounded-[30px] border border-white/18 bg-gradient-to-b from-[#113a20]/90 via-[#082513]/95 to-[#06180c] p-6 shadow-[0_28px_72px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:p-8 lg:col-span-5">
+          {/* Centered Professional Verified Review Desk Submission Card */}
+          <aside className="relative mx-auto w-full max-w-2xl min-w-0 overflow-hidden rounded-[30px] border border-white/18 bg-gradient-to-b from-[#113a20]/90 via-[#082513]/95 to-[#06180c] p-6 shadow-[0_28px_72px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:p-8">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8df542]/45 to-transparent"
